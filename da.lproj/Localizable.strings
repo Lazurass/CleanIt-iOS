@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Gem i Arkiver…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Udeladt: %lu. Disse emner kunne ikke læses, eller de er links eller specielle filer.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Dette er en del af dit foto-, musik- eller ringetonebibliotek. Hvis du sletter det her, kan biblioteket blive beskadiget. Slet det om muligt i appen Fotos eller Musik.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Elementets tilladelser (tilstand %03o) tillader ikke dette, men du kan ændre dem: Hold fingeren på elementet, og vælg derefter %@ → %@ → %03o.";

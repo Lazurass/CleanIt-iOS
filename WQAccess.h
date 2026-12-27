@@ -131,6 +131,9 @@ BOOL wq_copy_to_local(NSString *path, NSString *dest, NSString *_Nullable *_Null
 // When Unix permissions (not the sandbox) keep this app out of `path`: an
 // explanation for the user; nil if the owner and mode allow it.
 NSString *_Nullable wq_permission_hint(NSString *path, BOOL forWriting);
+// How to open an item that belongs to this app's own user but whose mode shuts
+// it out; nil for another owner. `need`: the rwx bits (0-7) the owner lacks.
+NSString *_Nullable wq_own_permissions_hint(mode_t mode, uid_t uid, mode_t need);
 // Whether a save could open the file for writing, tried the way a save does
 // (in place, through its folder, asking for access when refused) without
 // changing anything. nil when it can; otherwise why not (for the Log, not

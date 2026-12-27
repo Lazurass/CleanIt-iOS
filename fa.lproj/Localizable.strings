@@ -1494,3 +1494,4 @@
 "Save to Files…" = "ذخیره در فایل‌ها…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "کنار گذاشته‌شده: %lu. این موارد خوانده نشدند، یا پیوند یا فایل ویژه هستند.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "این بخشی از کتابخانهٔ عکس، موسیقی یا زنگ شماست. حذف آن از اینجا ممکن است به کتابخانه آسیب بزند. در صورت امکان، آن را در برنامهٔ Photos یا Music حذف کنید.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "مجوزهای این مورد (حالت %03o) اجازهٔ این کار را نمی‌دهند، اما می‌توانید آن‌ها را تغییر دهید: مورد را لمس کنید و نگه دارید، سپس %@ → %@ → %03o.";

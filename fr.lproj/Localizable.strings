@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Enregistrer dans Fichiers…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Éléments omis : %lu. Ces éléments n'ont pas pu être lus, ou sont des liens ou des fichiers spéciaux.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Cet élément fait partie de votre bibliothèque de photos, de musique ou de sonneries. Le supprimer ici peut endommager la bibliothèque. Si possible, supprimez-le plutôt dans l’app Photos ou Musique.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Les autorisations de cet élément (mode %03o) ne le permettent pas, mais vous pouvez les modifier : touchez l'élément de façon prolongée, puis %@ → %@ → %03o.";

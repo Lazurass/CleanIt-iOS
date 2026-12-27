@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Зберегти у «Файли»…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Пропущено: %lu. Ці елементи не вдалося прочитати, або це посилання чи спеціальні файли.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Це частина вашої медіатеки фото, музики або рингтонів. Видалення тут може пошкодити медіатеку. Якщо можливо, видаліть це в програмі «Фото» або «Музика».";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Дозволи цього елемента (режим %03o) цього не допускають, але їх можна змінити: торкніться елемента й утримуйте, потім %@ → %@ → %03o.";

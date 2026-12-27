@@ -1490,3 +1490,4 @@
 "Save to Files…" = "Įrašyti į „Failai“…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Praleista: %lu. Šių elementų nepavyko nuskaityti arba tai nuorodos ar specialūs failai.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Tai yra jūsų nuotraukų, muzikos arba skambėjimo tonų bibliotekos dalis. Ištrynus čia, biblioteka gali būti sugadinta. Jei įmanoma, ištrinkite programoje „Photos“ arba „Music“.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Šio elemento leidimai (režimas %03o) to neleidžia, bet galite juos pakeisti: palieskite ir palaikykite elementą, tada %@ → %@ → %03o.";

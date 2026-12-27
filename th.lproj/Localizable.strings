@@ -1494,3 +1494,4 @@
 "Save to Files…" = "บันทึกไปยังแอปไฟล์…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "ไม่ได้รวม: %lu รายการเหล่านี้อ่านไม่ได้ หรือเป็นลิงก์หรือไฟล์พิเศษ";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "รายการนี้เป็นส่วนหนึ่งของคลังรูปภาพ เพลง หรือเสียงเรียกเข้าของคุณ การลบที่นี่อาจทำให้คลังเสียหาย หากเป็นไปได้ ให้ลบในแอปรูปภาพหรือแอปเพลงแทน";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "สิทธิ์ของรายการนี้ (โหมด %03o) ไม่อนุญาตให้ทำสิ่งนี้ แต่คุณเปลี่ยนได้: แตะรายการค้างไว้ แล้วเลือก %@ → %@ → %03o";

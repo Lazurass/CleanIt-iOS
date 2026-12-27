@@ -6622,6 +6622,11 @@ static NSSet<NSString *> *wq_backed_up_bundle_ids(void)
     WQItem *item = _items[index];
     UIViewController *next;
     if (item.unreadable) {
+        NSString *own = wq_own_permissions_hint(item.mode, item.uid, item.isDir ? 5 : 4);
+        if (own) {
+            wq_alert(self, @"No access", WQVerbatim(own));
+            return;
+        }
         NSString *owner = item.uid == 0 ? @"root" : [NSString stringWithFormat:@"uid %u", item.uid];
         wq_alert(self, @"No access",
                  WQVerbatim(WQLocalizedFormat(@"This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can.",

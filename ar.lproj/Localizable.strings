@@ -1490,3 +1490,4 @@
 "Save to Files…" = "حفظ في الملفات…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "تم استبعاد: %lu. تعذّرت قراءة هذه العناصر، أو أنها روابط أو ملفات خاصة.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "هذا جزء من مكتبة الصور أو الموسيقى أو نغمات الرنين لديك. قد يؤدي حذفه من هنا إلى إتلاف المكتبة. إن أمكن، احذفه من تطبيق الصور أو الموسيقى.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "أذونات هذا العنصر (الوضع %03o) لا تسمح بذلك، لكن يمكنك تغييرها: المس العنصر مطولًا، ثم %@ → %@ → %03o.";

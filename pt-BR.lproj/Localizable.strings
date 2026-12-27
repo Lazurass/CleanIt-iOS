@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Salvar em Arquivos…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Itens omitidos: %lu. Não foi possível ler esses itens, ou eles são links ou arquivos especiais.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Isto faz parte da sua biblioteca de fotos, músicas ou toques. Apagar aqui pode danificar a biblioteca. Se possível, apague no app Fotos ou Música.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "As permissões deste item (modo %03o) não permitem isso, mas você pode alterá-las: toque e segure o item e depois %@ → %@ → %03o.";

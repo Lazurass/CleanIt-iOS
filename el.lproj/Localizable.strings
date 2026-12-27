@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Αποθήκευση στα Αρχεία…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Παραλείφθηκαν: %lu. Αυτά τα στοιχεία δεν ήταν δυνατό να διαβαστούν ή είναι σύνδεσμοι ή ειδικά αρχεία.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Αυτό ανήκει στη βιβλιοθήκη φωτογραφιών, μουσικής ή ήχων κλήσης σας. Η διαγραφή του εδώ μπορεί να καταστρέψει τη βιβλιοθήκη. Αν γίνεται, διαγράψτε το από την εφαρμογή Φωτογραφίες ή Μουσική.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Τα δικαιώματα αυτού του στοιχείου (λειτουργία %03o) δεν το επιτρέπουν, αλλά μπορείτε να τα αλλάξετε: αγγίξτε παρατεταμένα το στοιχείο και μετά %@ → %@ → %03o.";

@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Salvează în Fișiere…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Omise: %lu. Aceste elemente nu au putut fi citite sau sunt linkuri ori fișiere speciale.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Acest element face parte din biblioteca ta de poze, muzică sau tonuri de apel. Ștergerea lui aici poate deteriora biblioteca. Dacă se poate, șterge-l în aplicația Poze sau Muzică.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Permisiunile acestui element (mod %03o) nu permit acest lucru, dar le poți schimba: ține apăsat pe element, apoi %@ → %@ → %03o.";

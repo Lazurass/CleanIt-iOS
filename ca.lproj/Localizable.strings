@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Desa a Fitxers…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Omesos: %lu. Aquests elements no s'han pogut llegir, o són enllaços o fitxers especials.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Això forma part de la teva biblioteca de fotos, música o tons. Si ho elimines aquí, la biblioteca es pot malmetre. Si pots, elimina-ho a l'app Fotos o Música.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Els permisos d'aquest element (mode %03o) no ho permeten, però els pots canviar: mantén premut l'element i després %@ → %@ → %03o.";

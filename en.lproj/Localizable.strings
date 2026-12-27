@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Save to Files…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Left out: %lu. These items couldn't be read, or are links or special files.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o.";

@@ -1490,3 +1490,4 @@
 "Save to Files…" = "“ファイル”に保存…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "除外: %lu。これらの項目は読み取れなかったか、リンクまたは特殊ファイルです。";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "これは写真、ミュージック、または着信音のライブラリの一部です。ここで削除するとライブラリが壊れることがあります。可能であれば、写真アプリまたはミュージックアプリで削除してください。";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "この項目のパーミッション（モード %03o）では許可されていませんが、変更できます：項目を長押しし、%@ → %@ → %03o。";

@@ -1494,3 +1494,4 @@
 "Save to Files…" = "फ़ाइल में सेव करें…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "छोड़े गए: %lu। इन आइटम को पढ़ा नहीं जा सका, या ये लिंक या विशेष फ़ाइलें हैं।";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "यह आपकी फ़ोटो, संगीत या रिंगटोन लाइब्रेरी का हिस्सा है। इसे यहाँ मिटाने से लाइब्रेरी ख़राब हो सकती है। हो सके तो इसे फ़ोटो या संगीत ऐप में मिटाएँ।";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "इस आइटम की अनुमतियाँ (मोड %03o) इसकी अनुमति नहीं देतीं, लेकिन आप इन्हें बदल सकते हैं: आइटम को टच करके रखें, फिर %@ → %@ → %03o।";

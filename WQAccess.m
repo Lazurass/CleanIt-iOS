@@ -2419,12 +2419,23 @@ BOOL wq_stat_readable(const struct stat *st)
     return wq_stat_allows(st, S_ISDIR(st->st_mode) ? 5 : 4);   // r-x / r
 }
 
+// Mobile's own item whose mode leaves mobile out, such as a folder with mode
+// 410: no root needed, its owner can change the mode (#152).
+NSString *wq_own_permissions_hint(mode_t mode, uid_t uid, mode_t need)
+{
+    if (uid != getuid()) return nil;
+    return WQLocalizedFormat(@"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o.",
+            mode & 0777, WQLocalized(@"Get Info"), WQLocalized(@"Permissions"), (mode & 0777) | (need & 7) << 6);
+}
+
 NSString *wq_permission_hint(NSString *path, BOOL forWriting)
 {
     struct stat st;
     if (lstat(path.fileSystemRepresentation, &st) != 0) return nil;
     uid_t me = getuid();
     if (wq_stat_allows(&st, forWriting ? 2 : 4)) return nil;   // w / r
+    NSString *own = wq_own_permissions_hint(st.st_mode, st.st_uid, forWriting ? 6 : 4);
+    if (own) return own;
     NSString *owner = st.st_uid == 0 ? @"root" : [NSString stringWithFormat:@"uid %d", (int)st.st_uid];
     return WQLocalizedFormat(@"This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file.",
             owner, st.st_mode & 07777, forWriting ? WQLocalized(@"change") : WQLocalized(@"read"), (int)me, forWriting ? WQLocalized(@"change") : WQLocalized(@"open"));

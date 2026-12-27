@@ -556,6 +556,20 @@ int main(void)
             check(wq_chmod_expecting(modeDir, 0750, wq_item_identity(modeDir), &error) &&
                   lstat(modeDir.fileSystemRepresentation, &modeStat) == 0 && (modeStat.st_mode & 0777) == 0750,
                   @"chmod works on folders");
+            // Our own item shut out by its mode: the hint names the mode that
+            // opens it, and setting that mode works (#152).
+            put([modeDir stringByAppendingPathComponent:@"inside"], @"inside");
+            check(chmod(modeDir.fileSystemRepresentation, 0410) == 0 && lstat(modeDir.fileSystemRepresentation, &modeStat) == 0 &&
+                  !wq_stat_readable(&modeStat), @"folder without owner execute is not readable");
+            NSString *ownHint = wq_own_permissions_hint(modeStat.st_mode, modeStat.st_uid, 5);
+            check([ownHint containsString:@"410"] && [ownHint containsString:@"510"], @"own folder: hint names the mode to set");
+            check(wq_own_permissions_hint(modeStat.st_mode, modeStat.st_uid + 1, 5) == nil, @"no such hint for another owner's item");
+            check(wq_chmod_expecting(modeDir, 0510, wq_item_identity(modeDir), &error) &&
+                  lstat(modeDir.fileSystemRepresentation, &modeStat) == 0 && wq_stat_readable(&modeStat) &&
+                  has([modeDir stringByAppendingPathComponent:@"inside"], @"inside"), @"the suggested mode opens the folder");
+            check(chmod(modeFile.fileSystemRepresentation, 0444) == 0 && wq_permission_hint(modeFile, NO) == nil &&
+                  [wq_permission_hint(modeFile, YES) containsString:@"644"], @"own read-only file: hint names the mode to set");
+            check(chmod(modeFile.fileSystemRepresentation, 0644) == 0, @"reset mode file");
             check(chmod(modeDir.fileSystemRepresentation, 0755) == 0, @"reset mode folder");
             // A different file at the selected path is not touched.
             check([fm removeItemAtPath:modeFile error:nil], @"remove selected mode file");

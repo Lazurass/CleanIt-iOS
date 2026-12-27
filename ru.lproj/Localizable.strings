@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Сохранить в «Файлы»…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Пропущено: %lu. Эти объекты не удалось прочитать, либо это ссылки или специальные файлы.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Это часть медиатеки фото, музыки или рингтонов. Удаление здесь может повредить медиатеку. По возможности удалите это в приложении «Фото» или «Музыка».";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Права доступа этого объекта (режим %03o) этого не позволяют, но их можно изменить: коснитесь объекта и удерживайте, затем %@ → %@ → %03o.";

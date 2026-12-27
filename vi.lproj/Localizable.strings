@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Lưu vào Tệp…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Đã bỏ qua: %lu. Không thể đọc các mục này, hoặc chúng là liên kết hay tệp đặc biệt.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Mục này thuộc thư viện ảnh, nhạc hoặc nhạc chuông của bạn. Xóa ở đây có thể làm hỏng thư viện. Nếu có thể, hãy xóa trong ứng dụng Ảnh hoặc Nhạc.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Quyền của mục này (chế độ %03o) không cho phép điều này, nhưng bạn có thể thay đổi: chạm và giữ mục, rồi %@ → %@ → %03o.";

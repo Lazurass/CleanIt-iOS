@@ -1494,3 +1494,4 @@
 "Save to Files…" = "Salvesta Failidesse…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Välja jäetud: %lu. Neid üksusi ei saanud lugeda või on need lingid või erifailid.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "See on osa sinu fotode, muusika või helinate teegist. Siin kustutamine võib teeki kahjustada. Võimaluse korral kustuta see rakenduses Photos või Music.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Selle üksuse õigused (režiim %03o) ei luba seda, kuid saate neid muuta: hoidke üksusel sõrme ja seejärel %@ → %@ → %03o.";
