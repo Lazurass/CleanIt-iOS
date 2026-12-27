@@ -1312,6 +1312,82 @@ static void wq_media_copy(NSString *path, void (^done)(NSURL *_Nullable local, W
 
 static char kWQMediaSessionLeaseKey;
 
+// A video opens without Apple's controls over it (#144). The first tap brings
+// them, and from then on they behave as usual. They also come by themselves
+// when there is nothing left to watch: at the end, or when it doesn't start.
+@interface WQQuietControls : NSObject <UIGestureRecognizerDelegate>
+- (instancetype)initWithPlayer:(AVPlayerViewController *)player;
+- (void)show;
+@end
+
+@implementation WQQuietControls {
+    __weak AVPlayerViewController *_player;
+    NSArray<UIGestureRecognizer *> *_gestures;
+}
+
+- (instancetype)initWithPlayer:(AVPlayerViewController *)player
+{
+    if ((self = [super init])) {
+        _player = player;
+        player.showsPlaybackControls = NO;
+        UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(show)];
+        // Without its controls the player can't be pulled down to close.
+        UISwipeGestureRecognizer *down = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(close)];
+        down.direction = UISwipeGestureRecognizerDirectionDown;
+        _gestures = @[tap, down];
+        for (UIGestureRecognizer *gesture in _gestures) {
+            gesture.delegate = self;
+            [player.view addGestureRecognizer:gesture];
+        }
+        NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
+        for (NSNotificationName name in @[AVPlayerItemDidPlayToEndTimeNotification, AVPlayerItemFailedToPlayToEndTimeNotification])
+            [center addObserver:self selector:@selector(itemStopped:) name:name object:nil];
+        for (NSNotificationName name in @[UIAccessibilityVoiceOverStatusDidChangeNotification, UIAccessibilitySwitchControlStatusDidChangeNotification])
+            [center addObserver:self selector:@selector(show) name:name object:nil];
+        __weak typeof(self) weakSelf = self;
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(4 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ [weakSelf showUnlessPlaying]; });
+    }
+    return self;
+}
+
+// The player listens for taps itself even now: it hid the controls again in
+// the same tap that brought them. Its recognizers wait for these to fail.
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)__unused gesture shouldBeRequiredToFailByGestureRecognizer:(UIGestureRecognizer *)other
+{
+    return ![_gestures containsObject:other];
+}
+
+- (void)show
+{
+    AVPlayerViewController *player = _player;
+    for (UIGestureRecognizer *gesture in _gestures) [gesture.view removeGestureRecognizer:gesture];
+    _gestures = nil;
+    [NSNotificationCenter.defaultCenter removeObserver:self];
+    player.showsPlaybackControls = YES;
+}
+
+- (void)showUnlessPlaying
+{
+    if (_gestures && _player.player.timeControlStatus != AVPlayerTimeControlStatusPlaying) [self show];
+}
+
+- (void)itemStopped:(NSNotification *)note
+{
+    AVPlayerItem *item = note.object;   // can arrive on any thread
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (self->_gestures && item == self->_player.player.currentItem) [self show];
+    });
+}
+
+- (void)close
+{
+    [_player dismissViewControllerAnimated:YES completion:nil];
+}
+
+@end
+
+static char kWQQuietControlsKey;
+
 static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void));
 
 static void wq_open_media(UINavigationController *nav, NSString *path, BOOL (^stillWanted)(void))
@@ -1386,6 +1462,10 @@ static void wq_open_media(UINavigationController *nav, NSString *path, BOOL (^st
             }
             if (fullScreen) {
                 player.modalPresentationStyle = UIModalPresentationFullScreen;
+                // VoiceOver and Switch Control need something to land on.
+                if (!UIAccessibilityIsVoiceOverRunning() && !UIAccessibilityIsSwitchControlRunning())
+                    objc_setAssociatedObject(player, &kWQQuietControlsKey, [[WQQuietControls alloc] initWithPlayer:player],
+                                             OBJC_ASSOCIATION_RETAIN_NONATOMIC);
                 [over presentViewController:player animated:YES completion:^{
                     open = YES;
                     if (waiting) playCopy(waiting);

@@ -42,7 +42,7 @@ static void whenPresented(UIViewController *host, Class type, int tries, dispatc
     if ([wq_presentation_host(host).presentedViewController isKindOfClass:type] || tries <= 0) { next(); return; }
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ whenPresented(host, type, tries - 1, next); });
 }
-// A two-second video of one color.
+// A ten-second video of one color: longer than the viewer test looks at it.
 static void writeVideo(NSString *path)
 {
     AVAssetWriter *writer = [AVAssetWriter assetWriterWithURL:[NSURL fileURLWithPath:path] fileType:AVFileTypeMPEG4 error:nil];
@@ -52,7 +52,7 @@ static void writeVideo(NSString *path)
     [writer addInput:input];
     require([writer startWriting], @"video-fixture-starts");
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for (int i = 0; i < 20; i++) {
+    for (int i = 0; i < 100; i++) {
         while (!input.readyForMoreMediaData) usleep(1000);
         CVPixelBufferRef frame = NULL;
         CVPixelBufferCreate(NULL, 320, 180, kCVPixelFormatType_32BGRA, NULL, &frame);
@@ -833,8 +833,12 @@ static void runWifiUploadTest(void)
                                                         AVPlayerViewController *player = (AVPlayerViewController *)tabs.presentedViewController;
                                                         require([player isKindOfClass:AVPlayerViewController.class] && nav.topViewController == folder, @"video-opens-in-full-screen");
                                                         require(player.player.currentItem.status == AVPlayerItemStatusReadyToPlay && player.player.error == nil, @"video-plays");
+                                                        // Nothing over it until the first tap (#144).
+                                                        require(player.showsPlaybackControls == UIAccessibilityIsVoiceOverRunning(), @"video-opens-without-controls");
                                                         mark(@"viewer-video");
+                                                        later(1.1, ^{ [NSNotificationCenter.defaultCenter postNotificationName:AVPlayerItemDidPlayToEndTimeNotification object:player.player.currentItem]; });
                                                         later(1.5, ^{
+                                                            require(player.showsPlaybackControls, @"controls-come-at-the-end");
                                                             [player dismissViewControllerAnimated:YES completion:nil];
                                                             later(1.5, ^{
                                                                 require(!tabs.presentedViewController && nav.topViewController == folder && !nav.navigationBarHidden, @"video-closes-in-one-step");
