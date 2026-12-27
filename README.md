@@ -98,8 +98,11 @@ there, and WQ Files shows a notice instead of scanning.
   app's name; also from Apps: long-press an app → **Open App Bundle**. Shown
   only where iOS lets WQ Files open these folders (the startup check tries;
   iOS 26 and 27.0.1 don't).
-- **System Data**: `/var/containers/Data/System` (listing only; its contents
-  are owned by root).
+- **System Data**: `/var/containers/Data/System` (read-only at best). Much of it
+  belongs to root. Files that belong to mobile can open, but iOS's sandbox
+  refuses changes to them whatever their permissions say; reported for
+  `com.apple.geod` on iPadOS 27.3.1
+  ([#146](https://github.com/kolbicz/WQFiles/issues/146)).
 - **System Groups**: the parent cannot be listed on 27.0.1, so known container
   names are tried one by one; tap **+** to try another name. Covers the
   MobileGestalt cache and the configuration-profiles (Supervision) folder.
