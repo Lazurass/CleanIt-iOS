@@ -1331,11 +1331,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ingen udelukkede apps. Hvis du vil holde en app ude af Apps og Cacheoprydning, skal du holde fingeren på den der og vælge Udelad.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Apps vises ikke: På denne iOS-version er hotd0g den eneste adgangsvej, og den kunne ikke vise dem (%@). Brug Indstillinger → Fejlfinding → Lokal opsætning af hotd0g, og se Log.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Apps vises ikke: På denne iOS-version er hotd0g den eneste adgangsvej, og den kunne ikke vise dem (%@). Brug Indstillinger → Fejlfinding → Kontroller hotd0g, og se Log.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Mangler, så worse_query kan ikke køre: WQ Files bruger i stedet hotd0g, som ikke bruger App Group.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Ikke nødvendig: På denne iOS-version bruger WQ Files hotd0g, som ikke bruger App Group.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri-genveje-tjenesten, som hotd0g går igennem, svarer ikke: Den kører ikke eller sidder fast (f.eks. efter at mange mapper er blevet åbnet). Genstart enheden, og åbn derefter WQ Files igen. På en jailbreaket enhed har det samme effekt at afslutte siriactionsd (f.eks. med CocoaTop): Den starter igen ved næste forbindelse.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g er den eneste adgangsvej på denne iOS-version og kunne ikke vise dem: %@. Åbn Indstillinger → Fejlfinding → Lokal opsætning af hotd0g, og se Log.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g er den eneste adgangsvej på denne iOS-version og kunne ikke vise dem: %@. Åbn Indstillinger → Fejlfinding → Kontroller hotd0g, og se Log.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Ingen af de %lu undersøgte appmapper kunne åbnes. Apple lukkede worse_query i iOS 27.3 beta 2, så denne build (%@) bruger hotd0g, som heller ikke kunne åbne dem. Genstart enheden, og prøv igen; hvis det fortsætter, så send Log.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ via hotd0g (eksperimentel).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple lukkede worse_query i iOS 27.3 beta 2, så WQ Files bruger hotd0g her.";
@@ -1350,10 +1350,10 @@
 "Prefer hotd0g" = "Foretræk hotd0g";
 "worse_query only" = "Kun worse_query";
 "Automatic" = "Automatisk";
-"hotd0g Local Setup" = "Lokal opsætning af hotd0g";
+"Check hotd0g" = "Kontroller hotd0g";
 "Ready" = "Klar";
 "Not checked yet" = "Ikke kontrolleret endnu";
-"Choose On My iPhone folder" = "Vælg mappe på På min iPhone";
+"Not working" = "Virker ikke";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g svarede ikke i tide. Siri-genveje-tjenesten er muligvis langsom eller sidder fast: Genstart enheden (eller afslut siriactionsd, hvis den er jailbreaket), og prøv igen; se Log.";
 "Access Route" = "Adgangsvej";
 
@@ -1362,17 +1362,15 @@
 "hotd0g Can't Connect" = "hotd0g kan ikke oprette forbindelse";
 "%@\n\nSee Log for details." = "%@\n\nSe Log for detaljer.";
 "Using worse_query" = "worse_query bruges";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g kunne ikke liste mapperne uden en bærer, så WQ Files fortsætter med at bruge worse_query, som allerede virker her. Hvis du vil have den hurtigere direkte listning, skal du oprette en mappe i hotd0g Lokal opsætning.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g kunne ikke liste mapperne uden en bærer, så WQ Files fortsætter med at bruge worse_query, som allerede virker her.";
 "Testing hotd0g" = "Tester hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Opretter forbindelse til Siri Shortcuts og lister appmapperne…";
-"Set Up hotd0g Without iCloud" = "Opsæt hotd0g uden iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Vælg en vilkårlig mappe under “På min iPhone”. WQ Files gemmer sit FileProvider-bogmærke til hotd0g; selve mappen læses, kopieres eller ændres ikke. Du behøver kun at gøre dette igen, hvis det gemte bogmærke holder op med at virke.";
 "Choose Folder" = "Vælg mappe";
-"Local Setup Failed" = "Lokal opsætning mislykkedes";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Det valgte element gav ikke et FileProvider-bogmærke. Vælg en mappe under “På min iPhone” eller en anden filudbyder. Se Log for detaljer.";
 "hotd0g Still Can't Connect" = "hotd0g kan stadig ikke oprette forbindelse";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Bæreren er gemt, men hotd0g kunne ikke liste en mappe: %@\n\nSe Log for detaljer.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g Lokal opsætning: på iOS 18 og iOS 27 har hotd0g brug for et FileProvider-bogmærke; iOS 15/16/17 har ikke brug for noget. Med iCloud Drive slået fra vælger du én gang en mappe under “På min iPhone”; den valgte mappe læses ikke. Hvor worse_query allerede virker, er dette valgfrit — kun til hotd0gs hurtigere direkte listning. På iOS 18 og patchet iOS 27.3 lister WQ Files appmapper via hotd0g i stedet for at scanne alle filer.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Kontroller hotd0g: tester, om hotd0g kan åbne appmapperne. WQ Files sætter selv hotd0g op og beder kun om en mappe, hvis det mislykkes.";
 "%@. The previous data was put back.%@" = "%@. De tidligere data blev gendannet.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, og det lykkedes heller ikke at gendanne de tidligere data (%@). De ligger i backup %@; se Log.%@";
 "%@ Some selected backups may still exist." = "%@ Nogle valgte backupper kan stadig findes.";
@@ -1388,8 +1386,8 @@
 "Flow" = "Flydende";
 "Minimal" = "Minimalistisk";
 "WQ Files requires iOS 15 or later." = "WQ Files kræver iOS 15 eller nyere.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ingen FileProvider-bærer; vælg en mappe under “På min iPhone” i hotd0g Lokal opsætning";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ingen FileProvider-bærer, og den almindelige bogmærkevej afvises på denne iOS-version; vælg en mappe under “På min iPhone” i hotd0g Lokal opsætning";
+"no FileProvider carrier" = "ingen FileProvider-bærer";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "ingen FileProvider-bærer, og den almindelige bogmærkevej afvises på denne iOS-version";
 "failed" = "mislykkedes";
 
 /* media errors */
@@ -1434,7 +1432,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu links eller specielle filer er ikke i ZIP-filen; en ZIP kan ikke rumme dem.";
 "%@ (%lu items left out)" = "%@ (%lu emner udeladt)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Egenskabslisten var for stor til at blive givet hel til scriptet; det så kun en del af den.";
-"No folder needed" = "Ingen mappe nødvendig";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Kan ikke vælge en mappe";
@@ -1499,3 +1496,4 @@
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Hvis du kun sletter filen, bliver posten i Fotos. “Slet fra Fotos” flytter i stedet emnet til Slettet for nylig i appen Fotos, og iOS fjerner filen efter ca. 30 dage. Med iCloud-fotos slettes det på alle dine enheder.";
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files kunne ikke finde dette i dit fotobibliotek. Det kan være skjult, allerede ligge i Slettet for nylig i appen Fotos eller være en del af et andet foto, f.eks. et Live Photo.";
 "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "For at slette fra Fotos skal WQ Files have fuld adgang til dit fotobibliotek. Du kan tillade det i appen Indstillinger under WQ Files → Fotos.";
+"hotd0g works on this device." = "hotd0g virker på denne enhed.";

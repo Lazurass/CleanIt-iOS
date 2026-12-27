@@ -138,7 +138,7 @@ NSArray<WQHealthCheck *> *wq_health_run(void (^stage)(NSString *))
             WQLocalized(@"The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection."));
     else if (!containers && !wq_worse_query_available())
         folders = wq_check(@"Other apps' folders", WQHealthFailed,
-            WQLocalizedFormat(@"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log.", wq_hotdog_status()));
+            WQLocalizedFormat(@"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log.", wq_hotdog_status()));
     else if (!containers && wq_full_scan_was_declined())
         folders = wq_check(@"Other apps' folders", WQHealthSkipped, WQLocalized(@"The scan for them was declined; Apps and the Cache Cleaner stay empty until it runs."));
     else if (!containers)

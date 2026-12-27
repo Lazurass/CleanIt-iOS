@@ -911,7 +911,7 @@ static BOOL wq_hd_find_automatic_carrier(NSData **outBM, NSString **outBlob)
 // The last automatic step, when no folder has a FileProvider identifier (iOS
 // 17.0 without iCloud Drive, #107; LiveContainer, where Documents isn't WQ
 // Files' own): WQ Files' own folder with a placeholder. Accepted only after it
-// opened the app folders; otherwise Local Setup asks for a folder as before.
+// opened the app folders; otherwise Check hotd0g asks for a folder.
 static BOOL wq_hd_placeholder_carrier(NSData **outBM, NSString **outBlob)
 {
     NSString *target = [kContainersRoot stringByAppendingPathComponent:@"Data/Application"];
@@ -1034,7 +1034,7 @@ static BOOL wq_hd_carrier_search(NSData **outBM, NSString **outBlob)
             wq_hd_install_carrier(bm, blob, YES);
         } else if (wq_hd_placeholder_carrier(&bm, &blob)) {
             // Not saved: tried again at every launch, so an iOS update that
-            // stops taking it leads to Local Setup and not to empty lists.
+            // stops taking it leads to Check hotd0g and not to empty lists.
             wq_hd_install_carrier(bm, blob, NO);
         }
     }
@@ -1044,7 +1044,7 @@ static BOOL wq_hd_carrier_search(NSData **outBM, NSString **outBlob)
     gHDCarrierSearchFailed = !ok;
     [lock unlock];
     if (!ok) {
-        NSString *reason = WQLocalized(@"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup");
+        NSString *reason = WQLocalized(@"no FileProvider carrier");
         wq_log(@"hotdog: %@", reason);
         wq_hd_set_status(reason);
     } else if (outBM && outBlob) {
@@ -1962,7 +1962,7 @@ int64_t wq_hotdog_token(NSString *path)
         [lock lock];
         NSUInteger count = ++failedWithoutCarrier;
         [lock unlock];
-        wq_hd_set_status(WQLocalized(@"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup"));
+        wq_hd_set_status(WQLocalized(@"no FileProvider carrier, and the plain bookmark route is refused on this iOS version"));
         if (count == 1) wq_log(@"hotdog: %@", detail);
         else if (count % 500 == 0) wq_log(@"hotdog: %lu grants failed without a carrier (latest %@)", (unsigned long)count, canonical);
         return -4;
@@ -1998,6 +1998,19 @@ NSArray<NSString *> *wq_hotdog_list_dir(NSString *path)
     return wq_hd_child_paths(canonical, names);
 }
 
+WQHotdogCheckResult wq_hotdog_check(NSUInteger *count)
+{
+    if (count) *count = 0;
+    NSString *path = [kContainersRoot stringByAppendingPathComponent:@"Data/Application"];
+    wq_hd_clear_failures();
+    int64_t handle = wq_hotdog_token(path);
+    if (handle < 0) return handle == -2 ? WQHotdogCheckNoConnection : WQHotdogCheckNoAccess;
+    NSArray<NSString *> *apps = wq_hotdog_list_dir(path);   // opens under the grant just made
+    wq_hd_release(handle);
+    if (count) *count = apps.count;
+    return apps ? WQHotdogCheckWorks : WQHotdogCheckNoAccess;
+}
+
 #else   // macOS / simulator: the regression fixtures only exercise the blob code.
 
 static id wq_hd_take_connection(void) { return nil; }
@@ -2023,5 +2036,7 @@ WQHotdogServiceState wq_hotdog_probe_service(NSTimeInterval *seconds, NSString *
 int64_t wq_hotdog_token(NSString *path) { (void)path; return -2; }
 
 NSArray<NSString *> *wq_hotdog_list_dir(NSString *path) { (void)path; return nil; }
+
+WQHotdogCheckResult wq_hotdog_check(NSUInteger *count) { if (count) *count = 0; return WQHotdogCheckNoConnection; }
 
 #endif

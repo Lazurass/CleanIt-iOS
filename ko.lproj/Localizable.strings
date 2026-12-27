@@ -1331,11 +1331,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "제외된 앱이 없습니다. 앱과 캐시 정리기에서 앱을 빼려면 해당 앱을 길게 누른 다음 제외를 선택하세요.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "앱이 나열되지 않음: 이 iOS 버전에서는 hotd0g가 유일한 접근 경로인데 앱을 나열하지 못했습니다(%@). 설정 → 문제 해결 → hotd0g 로컬 설정을 사용하고 로그를 확인하십시오.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "앱이 나열되지 않음: 이 iOS 버전에서는 hotd0g가 유일한 접근 경로인데 앱을 나열하지 못했습니다(%@). 설정 → 문제 해결 → hotd0g 확인을 사용하고 로그를 확인하십시오.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "없음, 따라서 worse_query를 실행할 수 없음: WQ Files는 대신 hotd0g를 사용하며, hotd0g는 App Group을 사용하지 않습니다.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "필요 없음: 이 iOS 버전에서 WQ Files는 App Group을 사용하지 않는 hotd0g를 사용합니다.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "hotd0g가 거치는 Siri 단축어 서비스가 응답하지 않습니다. 실행 중이 아니거나 멈췄습니다(예: 많은 폴더를 연 후). 기기를 재시동한 다음 WQ Files를 다시 여십시오. 탈옥된 기기에서는 siriactionsd를 종료해도(예: CocoaTop으로) 같은 효과가 있으며, 다음 연결 시 다시 시작됩니다.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "이 iOS 버전에서는 hotd0g가 유일한 접근 경로인데 이를 나열하지 못했습니다: %@. 설정 → 문제 해결 → hotd0g 로컬 설정을 열고 로그를 확인하십시오.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "이 iOS 버전에서는 hotd0g가 유일한 접근 경로인데 이를 나열하지 못했습니다: %@. 설정 → 문제 해결 → hotd0g 확인을 열고 로그를 확인하십시오.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "샘플링한 앱 폴더 %lu개 중 어느 것도 열 수 없었습니다. Apple이 iOS 27.3 beta 2에서 worse_query를 패치했기 때문에 이 빌드(%@)는 hotd0g를 사용하지만, hotd0g도 열지 못했습니다. 기기를 재시동하고 다시 시도하십시오. 계속 이 상태이면 로그를 보내십시오.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@, hotd0g 사용(실험적).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@(%@): Apple이 iOS 27.3 beta 2에서 worse_query를 패치했기 때문에 여기서는 WQ Files가 hotd0g를 사용합니다.";
@@ -1350,10 +1350,10 @@
 "Prefer hotd0g" = "hotd0g 우선";
 "worse_query only" = "worse_query만";
 "Automatic" = "자동";
-"hotd0g Local Setup" = "hotd0g 로컬 설정";
+"Check hotd0g" = "hotd0g 확인";
 "Ready" = "준비됨";
 "Not checked yet" = "아직 확인되지 않음";
-"Choose On My iPhone folder" = "‘나의 iPhone’ 폴더 선택";
+"Not working" = "작동하지 않음";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g가 제때 응답하지 않았습니다. Siri 단축어 서비스가 느리거나 멈췄을 수 있습니다. 기기를 재시동하고(탈옥된 경우 siriactionsd를 종료하고) 다시 시도하십시오. 로그를 참조하십시오.";
 "Access Route" = "접근 경로";
 
@@ -1362,17 +1362,15 @@
 "hotd0g Can't Connect" = "hotd0g 연결할 수 없음";
 "%@\n\nSee Log for details." = "%@\n\n자세한 내용은 Log를 참조하세요.";
 "Using worse_query" = "worse_query 사용 중";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g가 캐리어 없이 폴더를 나열할 수 없어 WQ Files는 여기서 이미 동작하는 worse_query를 계속 사용합니다. 더 빠른 직접 나열을 원하면 hotd0g 로컬 설정에서 폴더를 설정하세요.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g가 캐리어 없이 폴더를 나열할 수 없어 WQ Files는 여기서 이미 동작하는 worse_query를 계속 사용합니다.";
 "Testing hotd0g" = "hotd0g 테스트 중";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Siri Shortcuts에 연결하고 앱 폴더를 나열하는 중…";
-"Set Up hotd0g Without iCloud" = "iCloud 없이 hotd0g 설정";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "‘나의 iPhone’ 아래에서 아무 폴더나 선택하세요. WQ Files는 hotd0g용 FileProvider 북마크를 저장합니다. 폴더 자체는 읽거나 복사하거나 변경하지 않습니다. 저장된 북마크가 작동하지 않을 때만 다시 이 작업을 하면 됩니다.";
 "Choose Folder" = "폴더 선택";
-"Local Setup Failed" = "로컬 설정 실패";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "선택한 항목이 FileProvider 북마크를 제공하지 않았습니다. ‘나의 iPhone’ 또는 다른 파일 제공자 아래에서 폴더를 선택하세요. 자세한 내용은 Log를 참조하세요.";
 "hotd0g Still Can't Connect" = "hotd0g 여전히 연결할 수 없음";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "캐리어는 저장되었지만 hotd0g가 폴더를 나열하지 못했습니다: %@\n\n자세한 내용은 Log를 참조하세요.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g 로컬 설정: iOS 18 및 iOS 27에서 hotd0g에는 FileProvider 북마크가 필요하며 iOS 15/16/17에서는 필요하지 않습니다. iCloud Drive가 꺼져 있으면 ‘나의 iPhone’ 아래에서 폴더를 한 번 선택하세요. 선택한 폴더는 읽지 않습니다. worse_query가 이미 동작하는 환경에서는 이는 선택 사항이며 hotd0g의 더 빠른 직접 나열을 위한 것입니다. iOS 18 및 패치된 iOS 27.3에서 WQ Files는 모든 파일을 스캔하는 대신 hotd0g를 통해 앱 폴더를 나열합니다.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "hotd0g 확인: hotd0g가 앱 폴더를 열 수 있는지 테스트합니다. hotd0g는 WQ Files가 직접 설정하며, 실패한 경우에만 폴더를 요청합니다.";
 "%@. The previous data was put back.%@" = "%@. 이전 데이터가 복원되었습니다.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, 이전 데이터를 복원하는 것도 실패했습니다(%@). 백업 %@에 있습니다. 로그를 참조하세요.%@";
 "%@ Some selected backups may still exist." = "%@ 선택한 백업 중 일부가 여전히 존재할 수 있습니다.";
@@ -1388,8 +1386,8 @@
 "Flow" = "플로우";
 "Minimal" = "미니멀";
 "WQ Files requires iOS 15 or later." = "WQ Files에는 iOS 15 이상이 필요합니다.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider 캐리어가 없음. hotd0g 로컬 설정에서 ‘나의 iPhone’ 아래 폴더를 선택하세요";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider 캐리어가 없고 이 iOS 버전에서는 일반 북마크 경로가 거부됨. hotd0g 로컬 설정에서 ‘나의 iPhone’ 아래 폴더를 선택하세요";
+"no FileProvider carrier" = "FileProvider 캐리어가 없음";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "FileProvider 캐리어가 없고 이 iOS 버전에서는 일반 북마크 경로가 거부됨";
 "failed" = "실패";
 
 /* media errors */
@@ -1434,7 +1432,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "링크 또는 특수 파일 %lu개는 ZIP에 없습니다. ZIP에는 담을 수 없습니다.";
 "%@ (%lu items left out)" = "%@(%lu개 항목 제외됨)";
 "The property list was too large to pass to the script whole; it saw part of it." = "속성 목록이 너무 커서 스크립트에 전부 전달하지 못했습니다. 스크립트는 일부만 보았습니다.";
-"No folder needed" = "폴더가 필요 없음";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "폴더를 선택할 수 없음";
@@ -1499,3 +1496,4 @@
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "파일만 삭제하면 사진 앱에 항목이 남습니다. ‘사진 앱에서 삭제’를 선택하면 항목이 사진 앱의 최근 삭제된 항목으로 이동하고, 약 30일 후 iOS가 파일을 제거합니다. iCloud 사진을 사용하면 모든 기기에서 삭제됩니다.";
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files가 사진 보관함에서 이 항목을 찾을 수 없습니다. 가려져 있거나, 이미 사진 앱의 최근 삭제된 항목에 있거나, Live Photo 같은 다른 사진의 일부일 수 있습니다.";
 "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "사진 앱에서 삭제하려면 WQ Files에 사진 보관함 전체 접근 권한이 필요합니다. 설정 앱의 WQ Files → 사진에서 허용할 수 있습니다.";
+"hotd0g works on this device." = "이 기기에서 hotd0g가 작동합니다.";

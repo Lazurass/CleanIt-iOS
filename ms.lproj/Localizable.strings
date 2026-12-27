@@ -1331,11 +1331,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Tiada aplikasi dikecualikan. Untuk mengecualikan aplikasi daripada Aplikasi dan Pembersih Cache, sentuh dan tahan aplikasi itu di sana dan pilih Kecualikan.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Aplikasi tidak disenaraikan: pada versi iOS ini hotd0g ialah satu-satunya laluan akses dan ia tidak dapat menyenaraikannya (%@). Gunakan Tetapan → Penyelesaian Masalah → Persediaan Setempat hotd0g, dan lihat Log.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Aplikasi tidak disenaraikan: pada versi iOS ini hotd0g ialah satu-satunya laluan akses dan ia tidak dapat menyenaraikannya (%@). Gunakan Tetapan → Penyelesaian Masalah → Semak hotd0g, dan lihat Log.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Tiada, jadi worse_query tidak boleh berjalan: WQ Files menggunakan hotd0g sebaliknya, yang tidak menggunakan Kumpulan Aplikasi.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Tidak diperlukan: pada versi iOS ini WQ Files menggunakan hotd0g, yang tidak menggunakan Kumpulan Aplikasi.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Perkhidmatan Pintasan Siri, yang dilalui oleh hotd0g, tidak menjawab: ia tidak berjalan atau tersekat (contohnya selepas banyak folder dibuka). Mulakan semula peranti, kemudian buka WQ Files sekali lagi. Pada peranti yang di-jailbreak, menamatkan siriactionsd (contohnya dengan CocoaTop) memberi kesan yang sama: ia bermula semula pada sambungan seterusnya.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g ialah satu-satunya laluan akses pada versi iOS ini dan ia tidak dapat menyenaraikannya: %@. Buka Tetapan → Penyelesaian Masalah → Persediaan Setempat hotd0g, dan lihat Log.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g ialah satu-satunya laluan akses pada versi iOS ini dan ia tidak dapat menyenaraikannya: %@. Buka Tetapan → Penyelesaian Masalah → Semak hotd0g, dan lihat Log.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Tiada satu pun daripada %lu folder aplikasi sampel dapat dibuka. Apple menampal worse_query dalam iOS 27.3 beta 2, jadi binaan ini (%@) menggunakan hotd0g, yang juga tidak dapat membukanya. Mulakan semula peranti dan cuba lagi; jika masih begini, hantar Log.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ melalui hotd0g (percubaan).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple menampal worse_query dalam iOS 27.3 beta 2, jadi WQ Files menggunakan hotd0g di sini.";
@@ -1350,10 +1350,10 @@
 "Prefer hotd0g" = "Utamakan hotd0g";
 "worse_query only" = "worse_query sahaja";
 "Automatic" = "Automatik";
-"hotd0g Local Setup" = "Persediaan Setempat hotd0g";
+"Check hotd0g" = "Semak hotd0g";
 "Ready" = "Sedia";
 "Not checked yet" = "Belum disemak";
-"Choose On My iPhone folder" = "Pilih Folder Pada iPhone Saya";
+"Not working" = "Tidak berfungsi";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g tidak menjawab dalam masa. Perkhidmatan Pintasan Siri mungkin perlahan atau tersekat: mulakan semula peranti (atau, jika di-jailbreak, tamatkan siriactionsd) dan cuba lagi; lihat Log.";
 "Access Route" = "Laluan Akses";
 
@@ -1362,17 +1362,15 @@
 "hotd0g Can't Connect" = "hotd0g Tidak Dapat Menyambung";
 "%@\n\nSee Log for details." = "%@\n\nLihat Log untuk butiran.";
 "Using worse_query" = "Menggunakan worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g tidak dapat menyenaraikan folder tanpa pembawa, jadi WQ Files kekal menggunakan worse_query, yang sudah berfungsi di sini. Untuk penyenaraian langsung yang lebih pantas, sediakan folder dalam hotd0g Local Setup.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g tidak dapat menyenaraikan folder tanpa pembawa, jadi WQ Files kekal menggunakan worse_query, yang sudah berfungsi di sini.";
 "Testing hotd0g" = "Menguji hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Menyambung ke Siri Shortcuts dan menyenaraikan folder aplikasi…";
-"Set Up hotd0g Without iCloud" = "Sediakan hotd0g Tanpa iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pilih mana-mana folder di bawah “Pada iPhone Saya”. WQ Files menyimpan penanda buku FileProvider untuk hotd0g; folder itu sendiri tidak dibaca, disalin atau diubah. Anda hanya perlu melakukan ini semula jika penanda buku yang disimpan tidak lagi berfungsi.";
 "Choose Folder" = "Pilih Folder";
-"Local Setup Failed" = "Persediaan Setempat Gagal";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Item yang dipilih tidak memberikan penanda buku FileProvider. Pilih folder di bawah “Pada iPhone Saya” atau pembekal fail lain. Lihat Log untuk butiran.";
 "hotd0g Still Can't Connect" = "hotd0g Masih Tidak Dapat Menyambung";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Pembawa telah disimpan, tetapi hotd0g tidak dapat menyenaraikan folder: %@\n\nLihat Log untuk butiran.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Persediaan Setempat hotd0g: pada iOS 18 dan iOS 27 hotd0g memerlukan penanda buku FileProvider; iOS 15/16/17 tidak memerlukan. Dengan iCloud Drive dimatikan, pilih folder di bawah “Pada iPhone Saya” sekali; folder yang dipilih tidak dibaca. Di tempat worse_query sudah berfungsi, ini pilihan — hanya untuk penyenaraian langsung hotd0g yang lebih pantas. Pada iOS 18 dan iOS 27.3 yang ditampal, WQ Files menyenaraikan folder aplikasi melalui hotd0g dan bukannya mengimbas semua fail.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Semak hotd0g: menguji sama ada hotd0g boleh membuka folder app. WQ Files menyediakan hotd0g sendiri; folder hanya diminta jika itu gagal.";
 "%@. The previous data was put back.%@" = "%@. Data sebelumnya telah dikembalikan.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, dan mengembalikan data sebelumnya juga gagal (%@). Ia ada dalam sandaran %@; lihat Log.%@";
 "%@ Some selected backups may still exist." = "%@ Sesetengah sandaran yang dipilih mungkin masih wujud.";
@@ -1388,8 +1386,8 @@
 "Flow" = "Aliran";
 "Minimal" = "Minimalis";
 "WQ Files requires iOS 15 or later." = "WQ Files memerlukan iOS 15 atau lebih baru.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "tiada pembawa FileProvider; pilih folder di bawah “Pada iPhone Saya” dalam hotd0g Local Setup";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "tiada pembawa FileProvider, dan laluan penanda buku biasa ditolak pada versi iOS ini; pilih folder di bawah “Pada iPhone Saya” dalam hotd0g Local Setup";
+"no FileProvider carrier" = "tiada pembawa FileProvider";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "tiada pembawa FileProvider, dan laluan penanda buku biasa ditolak pada versi iOS ini";
 "failed" = "gagal";
 
 /* media errors */
@@ -1434,7 +1432,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu pautan atau fail khas tiada dalam ZIP; ZIP tidak dapat menyimpannya.";
 "%@ (%lu items left out)" = "%@ (%lu item ditinggalkan)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Senarai sifat terlalu besar untuk diberikan sepenuhnya kepada skrip; skrip hanya melihat sebahagiannya.";
-"No folder needed" = "Tiada folder diperlukan";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Tidak dapat memilih folder";
@@ -1499,3 +1496,4 @@
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Jika hanya fail dipadamkan, entrinya kekal dalam Foto. “Padam daripada Foto” sebaliknya memindahkan item ke Baru Dipadamkan dalam app Foto, dan iOS membuang fail itu kira-kira 30 hari kemudian. Dengan Foto iCloud, item dipadamkan pada semua peranti anda.";
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files tidak menemui item ini dalam pustaka foto anda. Item mungkin tersembunyi, sudah berada dalam Baru Dipadamkan dalam app Foto, atau sebahagian daripada foto lain, seperti Live Photo.";
 "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Untuk memadam daripada Foto, WQ Files memerlukan akses penuh kepada pustaka foto anda. Anda boleh membenarkannya dalam app Seting, di WQ Files → Foto.";
+"hotd0g works on this device." = "hotd0g berfungsi pada peranti ini.";

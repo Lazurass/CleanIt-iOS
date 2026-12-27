@@ -1331,11 +1331,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "ไม่มีแอปที่ยกเว้น หากต้องการไม่ให้แอปอยู่ในแอปและตัวล้างแคช ให้แตะค้างที่แอปนั้นแล้วเลือก ยกเว้น";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "ไม่แสดงรายการแอป: บน iOS เวอร์ชันนี้ hotd0g เป็นช่องทางเข้าถึงเดียว และแสดงรายการแอปไม่ได้ (%@) ใช้ การตั้งค่า → การแก้ไขปัญหา → ตั้งค่า hotd0g ในเครื่อง และดูบันทึก";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "ไม่แสดงรายการแอป: บน iOS เวอร์ชันนี้ hotd0g เป็นช่องทางเข้าถึงเดียว และแสดงรายการแอปไม่ได้ (%@) ใช้ การตั้งค่า → การแก้ไขปัญหา → ตรวจสอบ hotd0g และดูบันทึก";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "ไม่มี จึงเรียกใช้ worse_query ไม่ได้: WQ Files ใช้ hotd0g แทน ซึ่งไม่ใช้ App Group";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "ไม่จำเป็น: บน iOS เวอร์ชันนี้ WQ Files ใช้ hotd0g ซึ่งไม่ใช้ App Group";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "บริการคำสั่งลัด Siri ที่ hotd0g ทำงานผ่านไม่ตอบสนอง: บริการไม่ได้ทำงานหรือค้างอยู่ (เช่น หลังจากเปิดโฟลเดอร์จำนวนมาก) เริ่มอุปกรณ์ใหม่ แล้วเปิด WQ Files อีกครั้ง บนอุปกรณ์ที่เจลเบรกแล้ว การปิด siriactionsd (เช่น ด้วย CocoaTop) ให้ผลเหมือนกัน: บริการจะเริ่มอีกครั้งเมื่อมีการเชื่อมต่อครั้งถัดไป";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "บน iOS เวอร์ชันนี้ hotd0g เป็นช่องทางเข้าถึงเดียว และแสดงรายการไม่ได้: %@ เปิด การตั้งค่า → การแก้ไขปัญหา → ตั้งค่า hotd0g ในเครื่อง และดูบันทึก";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "บน iOS เวอร์ชันนี้ hotd0g เป็นช่องทางเข้าถึงเดียว และแสดงรายการไม่ได้: %@ เปิด การตั้งค่า → การแก้ไขปัญหา → ตรวจสอบ hotd0g และดูบันทึก";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "เปิดโฟลเดอร์แอปที่สุ่มตรวจ %lu โฟลเดอร์ไม่ได้เลย Apple แพตช์ worse_query ใน iOS 27.3 beta 2 บิลด์นี้ (%@) จึงใช้ hotd0g ซึ่งก็เปิดไม่ได้เช่นกัน เริ่มอุปกรณ์ใหม่แล้วลองอีกครั้ง หากยังเป็นอยู่ ให้ส่งบันทึก";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ ผ่าน hotd0g (ทดลอง)";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple แพตช์ worse_query ใน iOS 27.3 beta 2 ดังนั้น WQ Files จึงใช้ hotd0g ที่นี่";
@@ -1350,10 +1350,10 @@
 "Prefer hotd0g" = "ใช้ hotd0g ก่อน";
 "worse_query only" = "worse_query เท่านั้น";
 "Automatic" = "อัตโนมัติ";
-"hotd0g Local Setup" = "ตั้งค่า hotd0g ในเครื่อง";
+"Check hotd0g" = "ตรวจสอบ hotd0g";
 "Ready" = "พร้อม";
 "Not checked yet" = "ยังไม่ได้ตรวจสอบ";
-"Choose On My iPhone folder" = "เลือกโฟลเดอร์ใน “ใน iPhone ของฉัน”";
+"Not working" = "ไม่ทำงาน";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ไม่ตอบสนองทันเวลา บริการคำสั่งลัด Siri อาจช้าหรือค้าง: เริ่มอุปกรณ์ใหม่ (หรือหากเจลเบรกแล้ว ให้ปิด siriactionsd) แล้วลองอีกครั้ง ดูบันทึก";
 "Access Route" = "ช่องทางเข้าถึง";
 
@@ -1362,17 +1362,15 @@
 "hotd0g Can't Connect" = "hotd0g เชื่อมต่อไม่ได้";
 "%@\n\nSee Log for details." = "%@\n\nดูรายละเอียดได้ที่ Log";
 "Using worse_query" = "กำลังใช้ worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g ไม่สามารถแสดงรายการโฟลเดอร์ได้โดยไม่มี carrier ดังนั้น WQ Files จึงใช้ worse_query ต่อไป ซึ่งทำงานได้อยู่แล้วที่นี่ หากต้องการการแสดงรายการโดยตรงที่เร็วกว่า ให้ตั้งค่าโฟลเดอร์ใน hotd0g Local Setup";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g ไม่สามารถแสดงรายการโฟลเดอร์ได้โดยไม่มี carrier ดังนั้น WQ Files จึงใช้ worse_query ต่อไป ซึ่งทำงานได้อยู่แล้วที่นี่";
 "Testing hotd0g" = "กำลังทดสอบ hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "กำลังเชื่อมต่อกับ Siri Shortcuts และแสดงรายการโฟลเดอร์ของแอป…";
-"Set Up hotd0g Without iCloud" = "ตั้งค่า hotd0g โดยไม่ใช้ iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "เลือกโฟลเดอร์ใดก็ได้ภายใต้ “ใน iPhone ของฉัน” WQ Files จะบันทึก FileProvider bookmark สำหรับ hotd0g โดยโฟลเดอร์นั้นจะไม่ถูกอ่าน คัดลอก หรือแก้ไข คุณจะต้องทำอีกครั้งก็ต่อเมื่อ bookmark ที่บันทึกไว้ใช้งานไม่ได้แล้ว";
 "Choose Folder" = "เลือกโฟลเดอร์";
-"Local Setup Failed" = "การตั้งค่าโลคอลล้มเหลว";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "รายการที่เลือกไม่ได้ให้ FileProvider bookmark โปรดเลือกโฟลเดอร์ภายใต้ “ใน iPhone ของฉัน” หรือผู้ให้บริการไฟล์อื่น ดูรายละเอียดได้ที่ Log";
 "hotd0g Still Can't Connect" = "hotd0g ยังคงเชื่อมต่อไม่ได้";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "บันทึก carrier แล้ว แต่ hotd0g ไม่สามารถแสดงรายการโฟลเดอร์ได้: %@\n\nดูรายละเอียดได้ที่ Log";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "ตั้งค่า hotd0g ในเครื่อง: บน iOS 18 และ iOS 27 hotd0g ต้องมี FileProvider bookmark ส่วน iOS 15/16/17 ไม่ต้อง เมื่อปิด iCloud Drive ให้เลือกโฟลเดอร์ภายใต้ “ใน iPhone ของฉัน” หนึ่งครั้ง โดยโฟลเดอร์ที่เลือกจะไม่ถูกอ่าน ในที่ที่ worse_query ทำงานได้อยู่แล้ว ขั้นตอนนี้เป็นทางเลือก — สำหรับการแสดงรายการโดยตรงที่เร็วกว่าของ hotd0g เท่านั้น บน iOS 18 และ iOS 27.3 ที่แพตช์แล้ว WQ Files จะแสดงรายการโฟลเดอร์ของแอปผ่าน hotd0g แทนการสแกนไฟล์ทั้งหมด";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "ตรวจสอบ hotd0g: ทดสอบว่า hotd0g เปิดโฟลเดอร์ของแอปได้หรือไม่ WQ Files ตั้งค่า hotd0g ให้เอง และจะขอโฟลเดอร์เฉพาะเมื่อตั้งค่าไม่สำเร็จ";
 "%@. The previous data was put back.%@" = "%@. ข้อมูลก่อนหน้าถูกนำกลับคืนแล้ว%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ และการนำข้อมูลก่อนหน้ากลับคืนก็ล้มเหลวเช่นกัน (%@) ข้อมูลอยู่ในแบ็กอัป %@; ดูที่บันทึก%@";
 "%@ Some selected backups may still exist." = "%@ แบ็กอัปที่เลือกไว้อาจยังมีอยู่";
@@ -1388,8 +1386,8 @@
 "Flow" = "โฟลว์";
 "Minimal" = "มินิมอล";
 "WQ Files requires iOS 15 or later." = "WQ Files ต้องใช้ iOS 15 ขึ้นไป";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ไม่มี FileProvider carrier; เลือกโฟลเดอร์ภายใต้ “ใน iPhone ของฉัน” ในการตั้งค่าโลคอลของ hotd0g";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ไม่มี FileProvider carrier และเส้นทาง bookmark แบบธรรมดาถูกปฏิเสธใน iOS เวอร์ชันนี้; เลือกโฟลเดอร์ภายใต้ “ใน iPhone ของฉัน” ในการตั้งค่าโลคอลของ hotd0g";
+"no FileProvider carrier" = "ไม่มี FileProvider carrier";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "ไม่มี FileProvider carrier และเส้นทาง bookmark แบบธรรมดาถูกปฏิเสธใน iOS เวอร์ชันนี้";
 "failed" = "ล้มเหลว";
 
 /* media errors */
@@ -1434,7 +1432,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "ลิงก์หรือไฟล์พิเศษ %lu รายการไม่อยู่ใน ZIP เพราะ ZIP เก็บไว้ไม่ได้";
 "%@ (%lu items left out)" = "%@ (ละไว้ %lu รายการ)";
 "The property list was too large to pass to the script whole; it saw part of it." = "รายการคุณสมบัติใหญ่เกินกว่าจะส่งให้สคริปต์ทั้งหมด สคริปต์จึงเห็นเพียงบางส่วน";
-"No folder needed" = "ไม่ต้องใช้โฟลเดอร์";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "เลือกโฟลเดอร์ไม่ได้";
@@ -1499,3 +1496,4 @@
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "การลบเฉพาะไฟล์จะทิ้งรายการไว้ในแอปรูปภาพ ส่วน “ลบออกจากแอปรูปภาพ” จะย้ายรายการไปยัง “ที่เพิ่งลบ” ในแอปรูปภาพแทน แล้ว iOS จะลบไฟล์ออกในอีกประมาณ 30 วัน หากใช้รูปภาพ iCloud รายการจะถูกลบออกจากอุปกรณ์ทุกเครื่องของคุณ";
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files ไม่พบรายการนี้ในคลังรูปภาพของคุณ รายการอาจถูกซ่อนไว้ อยู่ใน “ที่เพิ่งลบ” ในแอปรูปภาพแล้ว หรือเป็นส่วนหนึ่งของรูปภาพอื่น เช่น Live Photo";
 "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "ในการลบออกจากแอปรูปภาพ WQ Files ต้องเข้าถึงคลังรูปภาพของคุณได้ทั้งหมด คุณอนุญาตได้ในแอปการตั้งค่า ที่ WQ Files → รูปภาพ";
+"hotd0g works on this device." = "hotd0g ทำงานบนอุปกรณ์นี้";

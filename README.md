@@ -727,7 +727,7 @@ and only change what you understand.
   still return the scanned subset, so refresh instead of assuming there are
   no apps. With hotd0g (iOS 15 to 18, no App Group, or patched iOS 27.3+) no scan
   is attempted: the Log says `enumerate …: worse_query is unavailable and
-  hotd0g can't list it` and the Apps screen points to **hotd0g Local Setup**.
+  hotd0g can't list it` and the Apps screen points to **Check hotd0g**.
 - **hotd0g can't connect** (`hotdog: VoiceShortcuts XPC interrupted` three
   times, then `… 4097`): the Siri Shortcuts service only answers apps it can
   match to an installed app. It identifies WQ Files by the bundle ID in its
@@ -768,10 +768,10 @@ and only change what you understand.
 - **hotd0g says a carrier is missing**: a carrier is needed only on iOS 18 and
   later; on iOS 15/16/17 hotd0g reaches the folders without one. Where it is
   needed, WQ Files finds one by itself in most cases (its own Documents
-  folder, iCloud Drive, or a placeholder), so no picker appears. If the Log
-  says that none worked, choose any folder under **On My iPhone** once
-  in **Settings → Troubleshooting → hotd0g Local Setup**; the selected folder
-  is bookmarked, not read, and saving it runs a real test. On iOS 26/27,
+  folder, iCloud Drive, or a placeholder), so no picker appears. **Settings →
+  Troubleshooting → Check hotd0g** runs a real test. Only if none of them
+  worked does it ask for a folder: choose any under **On My iPhone** once; it
+  is bookmarked, not read. On iOS 26/27,
   worse_query already provides access, so a missing carrier is not a problem:
   **Prefer hotd0g** simply keeps using worse_query and does not ask for a
   folder. Set one up only for the faster direct listing.
@@ -875,8 +875,8 @@ iCloud Drive. If neither has a FileProvider identifier, it tries its own
 folder with a placeholder identifier and keeps that only if it really opens
 the app folders (the Log says `hotdog: placeholder carrier …`). Tested on iOS
 15.8.8, 16.4, 17.3.1, 18.5, 26.7.1, 27.2.1 and 27.3.1.
-Otherwise open
-**Settings → Troubleshooting → hotd0g Local Setup** and choose any folder
+Otherwise
+**Settings → Troubleshooting → Check hotd0g** asks for a folder: choose any
 under **On My iPhone** once. The folder is bookmarked, not read. On iOS 26/27
 worse_query already works, so this is optional there — only for hotd0g's
 faster direct listing.

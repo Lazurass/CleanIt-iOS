@@ -1331,11 +1331,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Няма изключени приложения. За да оставите приложение извън Приложения и Почистване на кеша, задръжте върху него и изберете Изключване.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Приложенията не са показани: в тази версия на iOS hotd0g е единственият път за достъп и не успя да ги изброи (%@). Използвайте Настройки → Отстраняване на проблеми → Локална настройка на hotd0g и вижте дневника.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Приложенията не са показани: в тази версия на iOS hotd0g е единственият път за достъп и не успя да ги изброи (%@). Използвайте Настройки → Отстраняване на проблеми → Проверка на hotd0g и вижте дневника.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Липсва, затова worse_query не може да работи: вместо това WQ Files използва hotd0g, който не използва App Group.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Не е необходимо: в тази версия на iOS WQ Files използва hotd0g, който не използва App Group.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Услугата Siri Shortcuts, през която работи hotd0g, не отговаря: не работи или е блокирала (например след отваряне на много папки). Рестартирайте устройството, след това отворете WQ Files отново. На устройство с джейлбрейк прекратяването на siriactionsd (например с CocoaTop) има същия ефект: услугата стартира отново при следващата връзка.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g е единственият път за достъп в тази версия на iOS и не успя да ги изброи: %@. Отворете Настройки → Отстраняване на проблеми → Локална настройка на hotd0g и вижте дневника.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g е единственият път за достъп в тази версия на iOS и не успя да ги изброи: %@. Отворете Настройки → Отстраняване на проблеми → Проверка на hotd0g и вижте дневника.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Нито една от %lu проверени папки на приложения не може да бъде отворена. Apple поправи worse_query в iOS 27.3 beta 2, затова тази компилация (%@) използва hotd0g, който също не успя да ги отвори. Рестартирайте устройството и опитайте отново; ако остане така, изпратете дневника.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ чрез hotd0g (експериментално).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple поправи worse_query в iOS 27.3 beta 2, затова тук WQ Files използва hotd0g.";
@@ -1350,10 +1350,10 @@
 "Prefer hotd0g" = "Предпочитане на hotd0g";
 "worse_query only" = "Само worse_query";
 "Automatic" = "Автоматично";
-"hotd0g Local Setup" = "Локална настройка на hotd0g";
+"Check hotd0g" = "Проверка на hotd0g";
 "Ready" = "Готово";
 "Not checked yet" = "Все още не е проверено";
-"Choose On My iPhone folder" = "Избор на папка в „На iPhone“";
+"Not working" = "Не работи";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g не отговори навреме. Услугата Siri Shortcuts може да е бавна или блокирала: рестартирайте устройството (или, при джейлбрейк, прекратете siriactionsd) и опитайте отново; вижте дневника.";
 "Access Route" = "Път за достъп";
 
@@ -1362,17 +1362,15 @@
 "hotd0g Can't Connect" = "hotd0g не може да се свърже";
 "%@\n\nSee Log for details." = "%@\n\nВижте Log за подробности.";
 "Using worse_query" = "Използва се worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g не можа да изброи папките без носител, затова WQ Files продължава да използва worse_query, който вече работи тук. За по-бързо директно изброяване задайте папка в hotd0g Local Setup.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g не можа да изброи папките без носител, затова WQ Files продължава да използва worse_query, който вече работи тук.";
 "Testing hotd0g" = "Тестване на hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Свързване със Siri Shortcuts и изброяване на папките на приложението…";
-"Set Up hotd0g Without iCloud" = "Настройване на hotd0g без iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Изберете произволна папка в „На iPhone“. WQ Files запазва отметка FileProvider за hotd0g; самата папка не се чете, копира или променя. Трябва да направите това отново само ако запазената отметка спре да работи.";
 "Choose Folder" = "Избор на папка";
-"Local Setup Failed" = "Локалното настройване е неуспешно";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Избраният елемент не предостави отметка FileProvider. Изберете папка в „На iPhone“ или при друг доставчик на файлове. Вижте Log за подробности.";
 "hotd0g Still Can't Connect" = "hotd0g все още не може да се свърже";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Носителят е запазен, но hotd0g не можа да изброи папка: %@\n\nВижте Log за подробности.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Локална настройка на hotd0g: в iOS 18 и iOS 27 hotd0g се нуждае от отметка FileProvider; iOS 15/16/17 не се нуждаят от такава. Когато iCloud Drive е изключен, изберете веднъж папка в „На iPhone“; избраната папка не се чете. Където worse_query вече работи, това е по избор — само за по-бързото директно изброяване на hotd0g. В iOS 18 и в поправения iOS 27.3 WQ Files изброява папките на приложенията чрез hotd0g, вместо да сканира всички файлове.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Проверка на hotd0g: проверява дали hotd0g може да отваря папките на приложенията. WQ Files настройва hotd0g сам и иска папка само ако това не успее.";
 "%@. The previous data was put back.%@" = "%@. Предишните данни бяха възстановени.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, а връщането на предишните данни също е неуспешно (%@). Те са в резервно копие %@; вижте дневника.%@";
 "%@ Some selected backups may still exist." = "%@ Някои избрани резервни копия може все още да съществуват.";
@@ -1388,8 +1386,8 @@
 "Flow" = "Поток";
 "Minimal" = "Минимален";
 "WQ Files requires iOS 15 or later." = "WQ Files изисква iOS 15 или по-нова версия.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "няма носител FileProvider; изберете папка в „На iPhone“ в hotd0g Local Setup";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "няма носител FileProvider и обичайният път през отметки се отхвърля в тази версия на iOS; изберете папка в „На iPhone“ в hotd0g Local Setup";
+"no FileProvider carrier" = "няма носител FileProvider";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "няма носител FileProvider и обичайният път през отметки се отхвърля в тази версия на iOS";
 "failed" = "неуспешно";
 
 /* media errors */
@@ -1434,7 +1432,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu връзки или специални файла не са в ZIP; ZIP не може да ги съдържа.";
 "%@ (%lu items left out)" = "%@ (пропуснати елементи: %lu)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Списъкът със свойства беше твърде голям, за да се подаде цял на скрипта; той видя само част от него.";
-"No folder needed" = "Не е нужна папка";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Не може да се избере папка";
@@ -1499,3 +1496,4 @@
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Ако изтриете само файла, записът му остава в Снимки. „Изтриване от Снимки“ вместо това премества елемента в „Последно изтрити“ в приложението Снимки, а iOS премахва файла след около 30 дни. Със Снимки в iCloud той се изтрива от всичките ви устройства.";
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files не намери това във фотобиблиотеката ви. Може да е скрито, вече да е в „Последно изтрити“ в приложението Снимки или да е част от друга снимка, например Live Photo.";
 "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "За да изтрива от Снимки, WQ Files се нуждае от пълен достъп до фотобиблиотеката ви. Можете да го разрешите в приложението Настройки, в WQ Files → Снимки.";
+"hotd0g works on this device." = "hotd0g работи на това устройство.";
