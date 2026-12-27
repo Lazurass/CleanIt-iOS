@@ -1029,7 +1029,8 @@ static void runWifiUploadTest(void)
                                 ask(@"/private/var/mobile/Media/DCIM/100APPLE/IMG_0001.HEIC", NO);
                                 dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                                     UIAlertController *photo = shown();
-                                    require([photo.message containsString:warning], @"file-in-media-library-warns");
+                                    require([photo.message containsString:@"Photos"] && photo.actions.count == 4 &&
+                                            [photo.actions[1].title isEqualToString:WQLocalized(@"Delete from Photos")], @"file-in-dcim-offers-photos");
                                     [photo dismissViewControllerAnimated:NO completion:^{
                                         ask([dir stringByAppendingPathComponent:@"file-00.txt"], NO);
                                         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{

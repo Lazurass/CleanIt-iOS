@@ -21,6 +21,7 @@
 #import "WQUI.h"
 #import "WQScanJournal.h"
 #import "WQSharing.h"
+#import "WQPhotos.h"
 #import "WQUsageSupport.h"
 #import "WQDir.h"
 #import "WQApps.h"
@@ -2681,6 +2682,9 @@ static NSString *wq_sqlite_set_key(NSString *path)
 // music or ringtone library.
 static NSString *wq_delete_message(NSString *message, NSArray<NSString *> *paths)
 {
+    if (wq_photos_can_delete(paths))   // photos and videos: Delete from Photos is offered (#149)
+        return WQVerbatim([message stringByAppendingFormat:@"\n\n%@",
+            WQLocalized(@"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices.")]);
     for (NSString *path in paths)
         if (wq_is_in_media_library(path))
             return WQVerbatim([message stringByAppendingFormat:@"\n\n%@",
@@ -2847,6 +2851,10 @@ static void wq_confirm_delete_selection(UIViewController *host, NSArray<NSString
         : @"Files are copied to Backups first.", UIAlertControllerStyleAlert);
     alert.message = wq_delete_message(alert.message, paths);
     [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+    if (wq_photos_can_delete(paths) && !special)
+        [alert addAction:wq_alert_action(@"Delete from Photos", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
+            wq_delete_from_photos(host, paths, ^{ leaveSelection(); finished(); });
+        })];
     void (^remove)(BOOL) = ^(BOOL permanently) {
         leaveSelection();
         dispatch_async(wq_io(), ^{
@@ -7059,6 +7067,10 @@ static NSSet<NSString *> *wq_backed_up_bundle_ids(void)
     message = wq_delete_message(message, @[item.path]);
     UIAlertController *alert = wq_alert_controller(WQVerbatim(WQLocalizedFormat(@"Delete \"%@\"?", item.name)), message, UIAlertControllerStyleAlert);
     [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+    if (item.isRegular && !item.isLink && wq_photos_can_delete(@[item.path]))
+        [alert addAction:wq_alert_action(@"Delete from Photos", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
+            wq_delete_from_photos(self, @[item.path], ^{ [self reload]; });
+        })];
     [alert addAction:wq_alert_action(@"Delete", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
         [self runIO:^BOOL(NSString **error) { return wq_delete_set_expecting(item.path, item.identity, NULL, error); } failure:WQLocalizedNullable(@"Cannot delete")];
     })];

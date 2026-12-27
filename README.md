@@ -639,7 +639,12 @@ after saying how many files that is; every file is copied to Backups first
 Deleted. App and system containers themselves (and the folders above them)
 can't be deleted. The same goes for `DCIM`, `PhotoData` and `iTunes_Control` in
 `/private/var/mobile/Media`, which hold your photos, videos, synced music and
-ringtones; what is inside them can be deleted, after a warning. Symbolic links are removed as links. Clearing an app's
+ringtones; what is inside them can be deleted, after a warning. For photos and
+videos in `DCIM`, choose **Delete from Photos**: it deletes the item in the
+Photos library, so no thumbnail stays behind. iOS asks for access to your
+photos the first time and confirms each delete. The item stays in Recently
+Deleted in the Photos app for about 30 days, and its file stays in `DCIM` until
+then; with iCloud Photos it is deleted on all your devices. Symbolic links are removed as links. Clearing an app's
 data and cleaning caches delete without a file-by-file backup; Apps offers to
 back up Documents and Library first, while `tmp` is discarded and cannot be
 restored. Close the target app before backup, restore, or clear. App copies are

@@ -1495,3 +1495,7 @@
 "Left out: %lu. These items couldn't be read, or are links or special files." = "已略过：%lu 个。这些项目无法读取，或是链接或特殊文件。";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "这是照片、音乐或铃声资料库的一部分。在此删除可能会损坏资料库。如有可能，请改在“照片”或“音乐”App 中删除。";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "此项目的权限（模式 %03o）不允许此操作，但您可以更改：长按该项目，然后 %@ → %@ → %03o。";
+"Delete from Photos" = "从“照片”中删除";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "只删除文件会在“照片”中留下它的条目。“从“照片”中删除”则会把该项目移到“照片”App 的“最近删除”中，iOS 会在约 30 天后移除文件。如果使用 iCloud 照片，它会从您的所有设备上删除。";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files 在您的照片图库中找不到此项目。它可能已隐藏、已在“照片”App 的“最近删除”中，或者属于另一张照片，例如实况照片。";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "要从“照片”中删除，WQ Files 需要完全访问您的照片图库。您可以在“设置”App 的 WQ Files → 照片 中允许。";
