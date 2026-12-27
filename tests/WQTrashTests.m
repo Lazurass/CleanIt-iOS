@@ -180,12 +180,38 @@ int main(void)
             error = nil;
             check(!wq_move(folder, data, &error) && [error containsString:@"can't be moved or renamed"], @"media library folder not moved");
             check(!wq_is_protected_folder(inside) && wq_is_in_media_library(inside) &&
-                  wq_is_in_media_library([inside substringFromIndex:@"/private".length]), @"what is inside can be deleted, with a warning");
+                  wq_is_in_media_library([inside substringFromIndex:@"/private".length]), @"what is inside is part of the library");
             check(!wq_is_in_media_library(folder) && !wq_is_in_media_library([folder stringByAppendingString:@"2/x"]) &&
                   !wq_is_protected_folder([folder stringByAppendingString:@"2"]), @"a similar name is not the library");
         }
         check(!wq_is_protected_folder(@"/private/var/mobile/Media/Downloads") && !wq_is_in_media_library(@"/private/var/mobile/Media/Downloads/x"),
               @"other media folders stay as they were");
+        for (NSString *name in @[@"Purchases", @"Recordings", @"Books"]) {
+            NSString *folder = [@"/private/var/mobile/Media" stringByAppendingPathComponent:name];
+            check(wq_is_protected_folder(folder) && !wq_is_protected_folder([folder stringByAppendingPathComponent:@"x"]) &&
+                  !wq_is_in_media_library([folder stringByAppendingPathComponent:@"x"]), @"bought media, recordings and books: protected as a whole");
+        }
+        // On real files: folders inside the library stay, with or without a
+        // backup; a file or a link in them can go.
+        wq_test_media_root = [data stringByAppendingPathComponent:@"Media"];
+        NSString *roll = [wq_test_media_root stringByAppendingPathComponent:@"DCIM/100APPLE"];
+        NSString *tones = [wq_test_media_root stringByAppendingPathComponent:@"iTunes_Control/Ringtones"];
+        for (NSString *folder in @[roll, tones]) {
+            [fm createDirectoryAtPath:folder withIntermediateDirectories:YES attributes:nil error:nil];
+            NSString *kept = [folder stringByAppendingPathComponent:@"kept"], *single = [folder stringByAppendingPathComponent:@"single"];
+            put(kept, @"kept"); put(single, @"single");
+            error = nil;
+            check(!wq_delete_tree(folder, nil, nil, &deleted, NULL, &error) && !deleted && [error containsString:@"can't be deleted"] &&
+                  !wq_delete_tree_permanently(folder, nil, nil, nil, &deleted, &error) && !deleted &&
+                  [fm fileExistsAtPath:kept] && [fm fileExistsAtPath:single], @"a folder inside the library is not deleted");
+            check(wq_delete_tree(single, nil, nil, &deleted, NULL, &error) && deleted == 1 &&
+                  ![fm fileExistsAtPath:single] && [fm fileExistsAtPath:kept], @"a single file inside the library can be deleted");
+        }
+        NSString *rollLink = [wq_test_media_root stringByAppendingPathComponent:@"DCIM/link"];
+        check(symlink(roll.fileSystemRepresentation, rollLink.fileSystemRepresentation) == 0 &&
+              wq_delete_tree(rollLink, nil, nil, NULL, NULL, &error) && [fm fileExistsAtPath:[roll stringByAppendingPathComponent:@"kept"]],
+              @"a link inside the library is removed, not followed");
+        wq_test_media_root = nil;
 
         check(wq_backup_stamp_date(@"20261111-175959-512-1") != nil && wq_backup_stamp_date(@"notastamp") == nil, @"stamp dates");
 

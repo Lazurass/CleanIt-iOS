@@ -139,7 +139,8 @@ used; the Log shows the choice.
 | **worse_query** (default where available) | iOS 26.0–26.7.3, iOS 27.0–27.3 beta 1 | An App Group entitlement |
 | **hotd0g** | iOS 15.0 and later, including iOS 27.3 beta 2+ (tested up to iPadOS 27.0.1, reported working up to 27.4 beta 1) | No special entitlement. A FileProvider carrier on iOS 18 and later (iOS 15/16/17 need none); where worse_query works, the carrier is optional and only speeds up listing |
 
-**Automatic** uses worse_query where it works and falls back to hotd0g.
+**Automatic** uses worse_query where it works and falls back to hotd0g. For
+`/private/var/mobile/Media` (photos and music) it tries hotd0g first.
 **Prefer hotd0g** tries hotd0g first. **worse_query only** disables hotd0g.
 Where worse_query is unavailable (iOS 15 to 18, no App Group, or iOS 27.3 beta 2+),
 hotd0g is the only route and is tried first regardless. On iOS 15 to 18 the
@@ -642,7 +643,9 @@ after saying how many files that is; every file is copied to Backups first
 Deleted. App and system containers themselves (and the folders above them)
 can't be deleted. The same goes for `DCIM`, `PhotoData` and `iTunes_Control` in
 `/private/var/mobile/Media`, which hold your photos, videos, synced music and
-ringtones; what is inside them can be deleted, after a warning. For photos and
+ringtones, and for every folder inside them; single files there can be deleted,
+after a warning. `Purchases`, `Recordings` and `Books` can't be deleted as a
+whole either. This also applies to shortcuts. For photos and
 videos in `DCIM`, choose **Delete from Photos**: it deletes the item in the
 Photos library, so no thumbnail stays behind. iOS asks for access to your
 photos the first time and confirms each delete. The item stays in Recently

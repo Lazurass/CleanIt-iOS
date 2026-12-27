@@ -743,6 +743,13 @@ int main(void)
             wq_test_grant_hook = nil;
             chflags(refusedFile.fileSystemRepresentation, 0);
             [fm removeItemAtPath:refusedFile error:nil];
+            // Photo and music folders: hotd0g first, which needs no link in
+            // the App Group (#147); not right after it failed there.
+            for (NSString *path in @[@"/private/var/mobile", @"/private/var/mobile/Media", @"/var/mobile/Media/DCIM/100APPLE"])
+                check(wq_media_wants_hotdog(path, 0, 1000) && !wq_media_wants_hotdog(path, 990, 1000) &&
+                      wq_media_wants_hotdog(path, 900, 1000), @"media folders ask hotd0g first, unless it just failed");
+            for (NSString *path in @[@"/private/var/mobile/Media2", @"/private/var/mobile/Library", @"/private/var/mobile/Containers/Data/Application"])
+                check(!wq_media_wants_hotdog(path, 0, 1000), @"other folders keep their route");
         } @finally {
             wq_test_grant_hook = nil;
             wq_test_mutation_hook = nil;

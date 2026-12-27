@@ -1647,6 +1647,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
             dispatch_async(dispatch_get_main_queue(), ^{
                 [self setStatus:WQLocalizedFormat(@"Cleaning %lu of %lu: %@", (unsigned long)i, (unsigned long)selected.count, item.name)];
             });
+            unsigned long long freedBefore = freed;
             for (WQCacheTargetRecord *record in item.targetRecords) {
                 if (cancellation.isCancelled) { cancelled = YES; break; }
                 NSString *reason = nil;
@@ -1669,6 +1670,12 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                     if (cancellation.isCancelled) { cancelled = YES; break; }
                 }
             }
+            // What was emptied, for the Log: the total alone couldn't answer
+            // whether a clean had touched something (#147).
+            wq_log(@"clean: %@: %@, freed %@", item.bundleID.length ? item.bundleID : item.name,
+                   item.crashLogs ? [item.targets componentsJoinedByString:@" and "]
+                                  : item.customRelative ?: [WQCacheBuiltInRelatives() componentsJoinedByString:@" and "],
+                   wq_size_text(freed - freedBefore));
             if (validationFailure || cancelled) break;
         }
         wq_log(@"clean: freed %llu bytes, allOk=%d cancelled=%d", freed, allOk, cancelled);

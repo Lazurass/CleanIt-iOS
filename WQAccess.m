@@ -822,6 +822,21 @@ static BOOL wq_grant_store(NSString *key, int64_t handle, uint64_t generation)
     return current;
 }
 
+// While worse_query asks for a folder, Library/Caches in the App Group is a
+// link to it, and stays one if the app is killed right then: whatever empties
+// Caches would empty that folder (#147). For the photo and music folders (and
+// mobile's home, which holds them) hotd0g goes first: it needs no link. Not
+// for a minute after it failed there, so a device where it doesn't work isn't
+// slowed down by every folder.
+static const CFAbsoluteTime kWQMediaHotdogRetry = 60;
+static BOOL wq_media_wants_hotdog(NSString *path, CFAbsoluteTime lastFailure, CFAbsoluteTime now)
+{
+    NSString *p = WQCanonicalVarPath(path);
+    if (![p isEqualToString:@"/private/var/mobile"] && ![p isEqualToString:@"/private/var/mobile/Media"] &&
+        ![p hasPrefix:@"/private/var/mobile/Media/"]) return NO;
+    return !lastFailure || now - lastFailure >= kWQMediaHotdogRetry;
+}
+
 // Requests access to `key`: a handle, or a negative code. Called with
 // gGrantAcquireLock held, never gGrantLock.
 static int64_t wq_grant_acquire(NSString *key)
@@ -854,9 +869,12 @@ static int64_t wq_grant_acquire(NSString *key)
     // On iOS 18/17 (and anywhere worse_query is patched away) hotd0g is the
     // only working route, so try it first and don't spend a query on
     // worse_query. Prefer hotd0g always tries it first.
-    if (hotdog && (route == WQAccessRoutePreferHotdog || !worsened)) {
+    static CFAbsoluteTime mediaHotdogFailed;   // under gGrantAcquireLock
+    BOOL media = hotdog && wq_media_wants_hotdog(key, mediaHotdogFailed, CFAbsoluteTimeGetCurrent());
+    if (hotdog && (route == WQAccessRoutePreferHotdog || !worsened || media)) {
         handle = wq_hotdog_grant_handle(key);
         triedHotdog = YES;
+        if (media) mediaHotdogFailed = handle < 0 ? CFAbsoluteTimeGetCurrent() : 0;
     }
     // iOS 26 needs the alternative query flags; try the likely ones first so
     // a grant costs one query, and the other set only when that fails. A
@@ -2920,15 +2938,28 @@ static BOOL wq_delete_regular_at(int dir, NSString *path, const struct stat *st,
 
 // The photos and videos, the Photos library's database and edits, and synced
 // music and ringtones. Losing one of these folders loses the whole library.
+#ifdef WQ_ACCESS_TESTING
+static NSString *wq_test_media_root;
+#endif
+static NSString *wq_media_root(void)
+{
+#ifdef WQ_ACCESS_TESTING
+    if (wq_test_media_root) return wq_test_media_root;
+#endif
+    return @"/private/var/mobile/Media";
+}
+
 static NSArray<NSString *> *wq_media_library_folders(void)
 {
-    return @[@"/private/var/mobile/Media/DCIM", @"/private/var/mobile/Media/PhotoData",
-             @"/private/var/mobile/Media/iTunes_Control"];
+    return [wq_media_root() stringsByAppendingPaths:@[@"DCIM", @"PhotoData", @"iTunes_Control"]];
 }
 
 BOOL wq_is_media_library_folder(NSString *path)
 {
-    return [wq_media_library_folders() containsObject:WQCanonicalVarPath(path)];
+    NSString *p = WQCanonicalVarPath(path);
+    // Bought music and tones, voice memos and books: the folder as a whole.
+    return [wq_media_library_folders() containsObject:p] ||
+        [[wq_media_root() stringsByAppendingPaths:@[@"Purchases", @"Recordings", @"Books"]] containsObject:p];
 }
 
 BOOL wq_is_in_media_library(NSString *path)
@@ -3161,6 +3192,10 @@ static BOOL wq_delete_tree_stamped(NSString *path, NSDictionary<NSString *, NSNu
         }
     } else if (!wq_identity_matches(identity, &st)) {
         ok = wq_tree_changed(&ctx, path);
+    } else if (S_ISDIR(st.st_mode) && wq_is_in_media_library(path)) {
+        // DCIM/100APPLE or iTunes_Control/Ringtones is as good as the whole
+        // library (#147). Files selected along with folders come here too.
+        ok = wq_tree_fail(&ctx, path, WQLocalized(@"This folder can't be deleted: it holds an app's or the system's data."));
     } else {
         ok = wq_tree_remove(parent, parentPath, &parentSt, path, &st, &ctx);
     }

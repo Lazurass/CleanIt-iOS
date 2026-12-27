@@ -2841,9 +2841,14 @@ static void wq_confirm_delete_folders_flow(UIViewController *host, NSArray<NSStr
                                            void (^finished)(void))
 {
     if (wq_refuse_if_deleting_off(host)) return;
-    for (NSString *path in paths) {
-        if (wq_is_protected_folder(path)) {
-            wq_alert(host, @"Cannot delete", WQVerbatim(WQLocalizedFormat(@"%@\n\nThis folder holds an app's or the system's data and can't be deleted here.", path)));
+    for (NSUInteger i = 0; i < paths.count; i++) {
+        NSString *path = paths[i];
+        struct stat st;
+        BOOL inLibrary = wq_is_in_media_library(path) &&   // only its folders are refused (#147)
+            ((lstat(path.fileSystemRepresentation, &st) != 0 && !wq_stat(path, &st)) || S_ISDIR(st.st_mode));
+        if (inLibrary || wq_is_protected_folder(path)) {
+            NSString *text = WQLocalizedFormat(@"%@\n\nThis folder holds an app's or the system's data and can't be deleted here.", path);
+            wq_alert(host, @"Cannot delete", WQVerbatim(inLibrary ? wq_delete_message(text, @[path]) : text));
             return;
         }
     }

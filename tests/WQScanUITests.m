@@ -1028,7 +1028,8 @@ static void runWifiUploadTest(void)
                         ask(@"/private/var/mobile/Media/DCIM/100APPLE", YES);
                         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                             UIAlertController *question = shown();
-                            require([question.message containsString:warning] && question.actions.count == 3, @"folder-in-media-library-warns");
+                            require([question.title isEqualToString:WQLocalized(@"Cannot delete")] && [question.message containsString:warning] &&
+                                    question.actions.count == 1, @"folder-in-media-library-is-refused");
                             [question dismissViewControllerAnimated:NO completion:^{
                                 ask(@"/private/var/mobile/Media/DCIM/100APPLE/IMG_0001.HEIC", NO);
                                 dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{

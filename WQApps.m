@@ -1593,10 +1593,12 @@ WQShortcutResult *wq_shortcut_clean_all_caches(void)
                 // Cache with the app named still cleans it.
                 if (wq_app_excluded(bundleID)) { excluded++; continue; }
                 BOOL allRemoved = YES;
+                unsigned long long freedBefore = freed;
                 for (NSString *relative in @[@"Library/Caches", @"tmp"]) {
                     if (!wq_validate_container(container, bundleID, st.st_dev, st.st_ino, NULL)) { allRemoved = NO; break; }
                     if (!wq_shortcut_purge_cache_folder(container, relative, &freed)) allRemoved = NO;
                 }
+                if (freed > freedBefore) wq_log(@"shortcut: cleaned %@, freed %@", bundleID, wq_size_text(freed - freedBefore));
                 if (allRemoved) cleaned++;
                 else skipped++;
             } }
