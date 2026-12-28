@@ -667,6 +667,35 @@ static void TestBackupNames(void)
     WQCheck(WQAppsSupportBackupName(damaged) == nil && WQAppsSupportManifestFields(damaged, @"com.example.app", NULL, NULL));
 }
 
+// Favorites follow their app to a new container (#154).
+static void TestMovedFavorites(void)
+{
+    NSString *old = @"/private/var/mobile/Containers/Data/Application/4CE791DB-6B04-4A39-8F59-AF32BA61D494";
+    NSString *new = @"/private/var/mobile/Containers/Data/Application/0093A545-E4E7-4D0F-BCD6-AFF9036CD19B";
+    NSString *container = nil, *relative = nil;
+    WQCheck(WQAppsSupportSplitContainer([old stringByAppendingString:@"/Documents/A b"], &container, &relative));
+    WQCheck([container isEqualToString:old] && [relative isEqualToString:@"Documents/A b"]);
+    WQCheck(WQAppsSupportSplitContainer(old, &container, &relative) && [container isEqualToString:old] && [relative isEqualToString:@""]);
+    WQCheck(WQAppsSupportSplitContainer(@"/private/var/mobile/Containers/Shared/AppGroup/4CE791DB-6B04-4A39-8F59-AF32BA61D494/x", NULL, NULL));
+    for (NSString *other in @[@"/private/var/mobile/Containers/Data/Application", @"/private/var/mobile/Containers/Data/Application/",
+                              @"/private/var/mobile/Containers/Data/Application/NotAContainer/Documents", @"/private/var/mobile/Media/DCIM",
+                              @"/private/var/mobile/Containers/Data/InternalDaemon/4CE791DB-6B04-4A39-8F59-AF32BA61D494", @""])
+        WQCheck(!WQAppsSupportSplitContainer(other, NULL, NULL));
+
+    NSString *was = [old stringByAppendingString:@"/Documents"], *now = [new stringByAppendingString:@"/Documents"];
+    NSDictionary *first = @{@"path": @"/a", @"title": @"A"}, *last = @{@"path": @"/z", @"title": @"Z"};
+    NSDictionary *saves = @{@"path": was, @"title": @"Documents", @"name": @"Saves", @"readOnly": @YES};
+    NSArray *moved = WQAppsSupportFavoritesMoved(@[first, saves, last], was, now, @"com.example.app");
+    NSArray *expected = @[first, @{@"path": now, @"title": @"Documents", @"name": @"Saves", @"readOnly": @YES, @"owner": @"com.example.app"}, last];
+    WQCheck([moved isEqualToArray:expected]);
+    // Only the owner noted; then added again by hand; then removed meanwhile.
+    NSArray *noted = WQAppsSupportFavoritesMoved(@[saves], was, was, @"com.example.app");
+    WQCheck([noted.firstObject[@"path"] isEqualToString:was] && [noted.firstObject[@"owner"] isEqualToString:@"com.example.app"]);
+    NSDictionary *again = @{@"path": now, @"title": @"Again"};
+    WQCheck([WQAppsSupportFavoritesMoved(@[saves, again], was, now, @"com.example.app") isEqualToArray:@[again]]);
+    WQCheck([WQAppsSupportFavoritesMoved(@[first], was, now, @"com.example.app") isEqualToArray:@[first]]);
+}
+
 int main(void)
 {
     @autoreleasepool {
@@ -684,6 +713,7 @@ int main(void)
         TestCompareListingWithTree();
         TestAppGroups();
         TestBackupNames();
+        TestMovedFavorites();
         if (failures) {
             fprintf(stderr, "%d Apps regression check(s) failed\n", failures);
             return 1;

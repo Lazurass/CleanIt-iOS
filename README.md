@@ -371,7 +371,9 @@ between them.
   items are grouped as Other) and **Add to Favorites**. Favorites are listed on the start screen, at the top on new
   installations; the Favorites header's ••• menu moves them under Tools
   (classic design: under Tools). Long-press a Favorite → **Rename** gives it a
-  name of your own; the folder keeps its name.
+  name of your own; the folder keeps its name. A Favorite in an app's data
+  remembers its app: when the app is installed again and gets a new folder,
+  opening the Favorite finds it there.
 - **ZIP**: **Compress** creates a ZIP next to the items. **Extract**
   (long-press a .zip, or tap it → **Extract and Open**) unpacks it into a new
   folder. ZIPs and the files in them can be larger than 4 GB, with up to

@@ -22,6 +22,7 @@
 #include <arpa/inet.h>
 
 UITabBarController *wq_windows_testing_tabs(BOOL atLaunch);
+extern NSDictionary *(^wq_test_locate_favorite)(NSDictionary *favorite);
 
 static void mark(NSString *name)
 {
@@ -1393,7 +1394,27 @@ static void runWifiUploadTest(void)
                                             require([row(favorites).text isEqualToString:@"Saves"] && [row(favorites).secondaryText isEqualToString:backup], @"favorite-shows-its-name");
                                             NSDictionary *entry = [NSUserDefaults.standardUserDefaults arrayForKey:@"WQFavorites"].firstObject;
                                             require([entry[@"title"] isEqual:@"A very long folder name"], @"original-title-kept");
-                                            mark(@"favorite-named");
+                                            // The app's folder was replaced: a tap finds the new one, opens it and
+                                            // remembers it, keeping the name (#154).
+                                            NSString *oldPath = @"/private/var/mobile/Containers/Data/Application/4CE791DB-6B04-4A39-8F59-AF32BA61D494/Documents";
+                                            [NSUserDefaults.standardUserDefaults setObject:@[@{ @"path": oldPath, @"title": @"Documents", @"name": @"Saves", @"owner": @"com.example.named" }]
+                                                                                    forKey:@"WQFavorites"];
+                                            wq_test_locate_favorite = ^NSDictionary *(NSDictionary *favorite) {
+                                                NSMutableDictionary *located = [favorite mutableCopy];
+                                                located[@"path"] = [backup stringByAppendingPathComponent:@"Documents"];
+                                                return located;
+                                            };
+                                            [favorites viewWillAppear:NO];
+                                            [favorites tableView:favorites.tableView didSelectRowAtIndexPath:[NSIndexPath indexPathForRow:0 inSection:0]];
+                                            later(1.5, ^{
+                                                wq_test_locate_favorite = nil;
+                                                NSDictionary *moved = [NSUserDefaults.standardUserDefaults arrayForKey:@"WQFavorites"].firstObject;
+                                                require([moved[@"path"] isEqual:[backup stringByAppendingPathComponent:@"Documents"]] && [moved[@"name"] isEqual:@"Saves"],
+                                                        @"moved-favorite-is-remembered");
+                                                require(nav.topViewController != favorites && [nav.topViewController isKindOfClass:WQDirViewController.class] &&
+                                                        [nav.topViewController.title isEqualToString:@"Saves"], @"moved-favorite-opens");
+                                                mark(@"favorite-named");
+                                            });
                                         });
                                     });
                                 });

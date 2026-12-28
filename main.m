@@ -1728,9 +1728,105 @@ static NSArray<NSDictionary *> *wq_favorites(void)
         if (entry[@"title"] && ![entry[@"title"] isKindOfClass:NSString.class]) continue;
         if (entry[@"readOnly"] && ![entry[@"readOnly"] isKindOfClass:NSNumber.class]) continue;
         if (entry[@"name"] && ![entry[@"name"] isKindOfClass:NSString.class]) continue;
+        if (entry[@"owner"] && ![entry[@"owner"] isKindOfClass:NSString.class]) continue;
         [valid addObject:entry];
     }
     return valid;
+}
+
+#ifdef WQ_SCAN_UI_TESTING
+NSDictionary *(^wq_test_locate_favorite)(NSDictionary *favorite);
+#endif
+
+// The container of `owner` that took the place of `old`: iOS gives an app a
+// new folder when it is installed again, and sometimes when it is updated.
+// From the app database, no scan; the folder has to exist and carry the same
+// identifier. Nil when there is none, or more than one.
+static NSString *wq_container_replacing(NSString *old, NSString *owner)
+{
+    NSString *root = [old.stringByDeletingLastPathComponent stringByAppendingString:@"/"];
+    wq_load_display_names();
+    BOOL groups = [root hasSuffix:@"/AppGroup/"];
+    NSDictionary<NSString *, NSString *> *groupIDs = groups ? wq_ls_group_folders() : nil;
+    NSArray<NSString *> *known = groups ? groupIDs.allKeys
+        : [root hasPrefix:@"/private/var/containers/"] ? wq_ls_bundle_containers() : wq_ls_container_paths(nil);
+    NSString *found = nil;
+    for (NSString *path in known) {
+        if (![path hasPrefix:root] || [path isEqualToString:old]) continue;
+        if (![(groups ? groupIDs[path] : wq_bundle_id_for_container(path)) isEqualToString:owner]) continue;
+        struct stat st;
+        if (!wq_stat(path, &st) || !S_ISDIR(st.st_mode) || ![wq_container_label(path) isEqualToString:owner]) continue;
+        if (found) { wq_log(@"favorite: %@ has more than one container; not choosing", owner); return nil; }
+        found = path;
+    }
+    return found;
+}
+
+// A Favorite in an app's data, where it is now (#154): the same entry, with
+// its app's identifier ("owner") noted, and with the new path when the app's
+// folder was replaced. Opens containers: off the main thread.
+static NSDictionary *wq_favorite_located(NSDictionary *favorite)
+{
+#ifdef WQ_SCAN_UI_TESTING
+    if (wq_test_locate_favorite) return wq_test_locate_favorite(favorite);
+#endif
+    NSString *container = nil, *relative = nil;
+    if (!WQAppsSupportSplitContainer(favorite[@"path"], &container, &relative)) return favorite;
+    NSString *owner = favorite[@"owner"];
+    struct stat st;
+    BOOL there = wq_stat(container, &st);
+    if (there && owner.length) return favorite;
+    // For a folder that is gone, the app database may still know whose it was.
+    if (!owner.length) owner = wq_container_label(container) ?: wq_group_id_for_container(container);
+    if (!owner.length) return favorite;
+    NSMutableDictionary *located = [favorite mutableCopy];
+    located[@"owner"] = owner;
+    NSString *now = there ? nil : wq_container_replacing(container, owner);
+    if (now) {
+        located[@"path"] = relative.length ? [now stringByAppendingPathComponent:relative] : now;
+        wq_log(@"favorite: %@ has a new container: %@ -> %@", owner, container.lastPathComponent, now.lastPathComponent);
+    } else if (!there) {
+        wq_log(@"favorite: the container of %@ is gone (%@) and no other was found", owner, container.lastPathComponent);
+    }
+    return located;
+}
+
+// Saves what wq_favorite_located found. On the main thread, like every change
+// to the Favorites.
+static void wq_save_located_favorite(NSDictionary *favorite, NSDictionary *located)
+{
+    if ([located isEqualToDictionary:favorite]) return;
+    [NSUserDefaults.standardUserDefaults setObject:WQAppsSupportFavoritesMoved(wq_favorites(), favorite[@"path"], located[@"path"], located[@"owner"])
+                                            forKey:kWQFavorites];
+}
+
+// Notes whose app data each Favorite is in, while its folder still exists:
+// what finds it again later. Once per launch, and after one is added.
+static void wq_note_favorite_owners(void)
+{
+    for (NSDictionary *favorite in wq_favorites()) {
+        if ([favorite[@"owner"] length] || !WQAppsSupportSplitContainer(favorite[@"path"], NULL, NULL)) continue;
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+            NSDictionary *located = wq_favorite_located(favorite);
+            dispatch_async(dispatch_get_main_queue(), ^{ wq_save_located_favorite(favorite, located); });
+        });
+    }
+}
+
+// Finds the Favorite's folder, then calls `open` with the entry as it is now,
+// unless the user has gone elsewhere meanwhile.
+static void wq_open_favorite(UIViewController *host, NSDictionary *favorite, void (^open)(NSDictionary *located))
+{
+    if (!WQAppsSupportSplitContainer(favorite[@"path"], NULL, NULL)) { open(favorite); return; }
+    __weak UIViewController *weakHost = host;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        NSDictionary *located = wq_favorite_located(favorite);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            wq_save_located_favorite(favorite, located);
+            UIViewController *shown = weakHost;
+            if (shown && shown.navigationController.topViewController == shown) open(located);
+        });
+    });
 }
 
 static NSUInteger wq_favorite_index(NSArray<NSDictionary *> *favorites, NSString *path);
@@ -1755,6 +1851,7 @@ void wq_set_favorite(NSString *path, NSString *_Nullable title, BOOL readOnly, B
     else if (!add && index != NSNotFound)
         [favorites removeObjectAtIndex:index];
     [NSUserDefaults.standardUserDefaults setObject:favorites forKey:kWQFavorites];
+    if (add) wq_note_favorite_owners();
 }
 
 // What a Favorite is called: the user's name for it (#136), else its folder's.
@@ -9012,17 +9109,19 @@ static UIBarButtonItem *wq_recent_bar_button(UIViewController *host)
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     if (tableView.isEditing) return;
-    NSDictionary *favorite = _favorites[(NSUInteger)indexPath.row];
-    NSString *path = favorite[@"path"];
-    dispatch_async(wq_io(), ^{
-        struct stat st;
-        BOOL directory = wq_stat(path, &st) && S_ISDIR(st.st_mode);
-        dispatch_async(dispatch_get_main_queue(), ^{
-            if (self.navigationController.topViewController != self) return;
-            if (!directory) { wq_alert(self, @"Not found", WQVerbatim(path)); return; }
-            WQDirViewController *folder = [[WQDirViewController alloc] initWithPath:path title:wq_favorite_title(favorite)];
-            folder.readOnly = [favorite[@"readOnly"] boolValue];
-            [self.navigationController pushViewController:folder animated:YES];
+    wq_open_favorite(self, _favorites[(NSUInteger)indexPath.row], ^(NSDictionary *favorite) {
+        [self reloadFavorites];
+        NSString *path = favorite[@"path"];
+        dispatch_async(wq_io(), ^{
+            struct stat st;
+            BOOL directory = wq_stat(path, &st) && S_ISDIR(st.st_mode);
+            dispatch_async(dispatch_get_main_queue(), ^{
+                if (self.navigationController.topViewController != self) return;
+                if (!directory) { wq_alert(self, @"Not found", WQVerbatim(path)); return; }
+                WQDirViewController *folder = [[WQDirViewController alloc] initWithPath:path title:wq_favorite_title(favorite)];
+                folder.readOnly = [favorite[@"readOnly"] boolValue];
+                [self.navigationController pushViewController:folder animated:YES];
+            });
         });
     });
 }
@@ -10519,6 +10618,8 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     [self rebuildFavorites];
     [self rebuildSystem];
     [self updateHealthUI];
+    static dispatch_once_t noted;
+    dispatch_once(&noted, ^{ wq_note_favorite_owners(); });
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(recentsChanged)
                                                name:kWQRecentsChanged object:nil];
 
@@ -11216,13 +11317,14 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     for (NSDictionary *entry in favorites) {
         NSString *path = entry[@"path"];
         if (![path isKindOfClass:NSString.class]) continue;
-        UIAction *tap = [UIAction actionWithHandler:^(UIAction *__unused a) {
-            [weakSelf openPath:path title:wq_favorite_title(entry)];
-        }];
+        dispatch_block_t openEntry = ^{
+            wq_open_favorite(weakSelf, entry, ^(NSDictionary *now) { [weakSelf openPath:now[@"path"] title:wq_favorite_title(now)]; });
+        };
+        UIAction *tap = [UIAction actionWithHandler:^(UIAction *__unused a) { openEntry(); }];
         NSString *rowTitle = wq_favorite_title(entry);
         UIMenu *(^menuFor)(void) = ^UIMenu * {
             UIAction *open = [UIAction actionWithTitle:WQLocalizedNullable(@"Open") image:[UIImage systemImageNamed:@"folder"] identifier:nil
-                                               handler:^(UIAction *__unused a) { [weakSelf openPath:path title:rowTitle]; }];
+                                               handler:^(UIAction *__unused a) { openEntry(); }];
             UIAction *copy = [UIAction actionWithTitle:WQLocalizedNullable(@"Copy Path") image:[UIImage systemImageNamed:@"doc.on.doc"] identifier:nil
                                                handler:^(UIAction *__unused a) { UIPasteboard.generalPasteboard.string = path; }];
             UIAction *remove = [UIAction actionWithTitle:WQLocalized(@"Remove from Favorites") image:[UIImage systemImageNamed:@"star.slash"] identifier:nil
@@ -11232,7 +11334,9 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
             }];
             remove.attributes = UIMenuElementAttributesDestructive;
             UIAction *window = [UIAction actionWithTitle:WQLocalizedNullable(@"Open in New Window") image:[UIImage systemImageNamed:@"plus.square.on.square"]
-                                              identifier:nil handler:^(UIAction *__unused a) { wq_open_in_new_window(weakSelf, path, rowTitle, NO); }];
+                                              identifier:nil handler:^(UIAction *__unused a) {
+                wq_open_favorite(weakSelf, entry, ^(NSDictionary *now) { wq_open_in_new_window(weakSelf, now[@"path"], rowTitle, NO); });
+            }];
             UIAction *rename = [UIAction actionWithTitle:WQLocalizedNullable(@"Rename") image:[UIImage systemImageNamed:@"pencil"] identifier:nil
                                                  handler:^(UIAction *__unused a) {
                 wq_prompt_favorite_name(weakSelf, path, ^{ [weakSelf rebuildFavorites]; });
