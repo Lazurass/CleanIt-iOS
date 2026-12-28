@@ -356,7 +356,9 @@ between them.
   Replace** moves the folder into it by the same rules as for Import Folder.
 - **Long-press menu**: **Duplicate**, **Copy to Folder…** and **Get Info**
   (size, dates, owner, permissions, inode and a file's SHA-256; tap a row to
-  copy it, or tap **Permissions** to change them). Tap **Locked** to lock a
+  copy it, or tap **Permissions** to change them). If an item's own permissions
+  keep WQ Files from opening it, **Change and Open** in the message adds just
+  what is needed. Tap **Locked** to lock a
   file: nothing can change, replace, rename or delete it until you unlock it,
   not even iOS unless it removes the lock itself. iOS may refuse to lock some
   files. Copies and backups of a locked file aren't locked, and the Cache

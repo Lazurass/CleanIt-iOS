@@ -1492,6 +1492,8 @@
 "Left out: %lu. These items couldn't be read, or are links or special files." = "제외됨: %lu. 읽을 수 없거나 링크 또는 특수 파일인 항목입니다.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "사진, 음악 또는 벨소리 보관함의 일부입니다. 여기에서 삭제하면 보관함이 손상될 수 있습니다. 가능하면 사진 앱이나 음악 앱에서 삭제하세요.";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "이 항목의 권한(모드 %03o)으로는 허용되지 않지만 변경할 수 있습니다. 항목을 길게 터치한 다음 %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "이 항목의 권한(모드 %03o) 때문에 WQ Files에서 열 수 없습니다. WQ Files에서 권한을 %03o(으)로 변경하고 열 수 있습니다. 이 항목을 소유한 앱이 의도적으로 설정했을 수 있습니다.";
+"Change and Open" = "변경 후 열기";
 "Delete from Photos" = "사진 앱에서 삭제";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "파일만 삭제하면 사진 앱에 항목이 남습니다. ‘사진 앱에서 삭제’를 선택하면 항목이 사진 앱의 최근 삭제된 항목으로 이동하고, 약 30일 후 iOS가 파일을 제거합니다. iCloud 사진을 사용하면 모든 기기에서 삭제됩니다.";
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files가 사진 보관함에서 이 항목을 찾을 수 없습니다. 가려져 있거나, 이미 사진 앱의 최근 삭제된 항목에 있거나, Live Photo 같은 다른 사진의 일부일 수 있습니다.";

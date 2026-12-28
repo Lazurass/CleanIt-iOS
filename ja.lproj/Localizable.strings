@@ -1488,6 +1488,8 @@
 "Left out: %lu. These items couldn't be read, or are links or special files." = "除外: %lu。これらの項目は読み取れなかったか、リンクまたは特殊ファイルです。";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "これは写真、ミュージック、または着信音のライブラリの一部です。ここで削除するとライブラリが壊れることがあります。可能であれば、写真アプリまたはミュージックアプリで削除してください。";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "この項目のパーミッション（モード %03o）では許可されていませんが、変更できます：項目を長押しし、%@ → %@ → %03o。";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "この項目のパーミッション（モード %03o）では、WQ Filesで開けません。WQ Filesでパーミッションを%03oに変更して開くことができます。この項目を所有するAppが意図的に設定した可能性があります。";
+"Change and Open" = "変更して開く";
 "Delete from Photos" = "写真Appから削除";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "ファイルだけを削除すると、写真Appに項目が残ります。「写真Appから削除」を選ぶと、項目は写真Appの「最近削除した項目」に移動し、約30日後にiOSがファイルを削除します。iCloud写真を使っている場合は、すべてのデバイスから削除されます。";
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Filesは写真ライブラリでこの項目を見つけられませんでした。非表示になっているか、すでに写真Appの「最近削除した項目」にあるか、Live Photosなど別の写真の一部である可能性があります。";

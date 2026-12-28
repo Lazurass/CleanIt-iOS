@@ -6712,9 +6712,46 @@ static NSSet<NSString *> *wq_backed_up_bundle_ids(void)
         [self updateBackupSelectionBar];
         return;
     }
-    WQItem *item = _items[index];
+    [self openListedItem:_items[index]];
+}
+
+// An item of mobile's own whose permissions shut WQ Files out (#152): offers to
+// add just what opening it takes, instead of only naming the mode to type.
+- (void)offerAccessToItem:(WQItem *)item
+{
+    mode_t mode = (item.mode & 0777) | (item.isDir ? S_IRUSR | S_IXUSR : S_IRUSR);
+    UIAlertController *alert = wq_alert_controller(@"No access",
+        WQVerbatim(WQLocalizedFormat(@"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose.",
+                                     item.mode & 0777, mode)), UIAlertControllerStyleAlert);
+    [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+    __weak typeof(self) weakSelf = self;
+    [alert addAction:wq_alert_action(@"Change and Open", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            NSString *error = nil;
+            BOOL ok = wq_chmod_expecting(item.path, mode, item.identity, &error);
+            dispatch_async(dispatch_get_main_queue(), ^{
+                typeof(self) me = weakSelf;
+                if (!me) return;
+                if (!ok) { wq_alert(me, @"Not changed", error); return; }
+                item.mode = (item.mode & ~(mode_t)0777) | mode;
+                item.unreadable = NO;
+                [me reload];
+                if (me.navigationController.topViewController == me) [me openListedItem:item];
+            });
+        });
+    })];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+
+- (void)openListedItem:(WQItem *)item
+{
     UIViewController *next;
     if (item.unreadable) {
+        if (item.uid == getuid() && (item.isDir || item.isRegular) && !item.isLink &&
+            [self canEditHere] && !wq_is_protected_folder(item.path)) {
+            [self offerAccessToItem:item];
+            return;
+        }
         NSString *own = wq_own_permissions_hint(item.mode, item.uid, item.isDir ? 5 : 4);
         if (own) {
             wq_alert(self, @"No access", WQVerbatim(own));

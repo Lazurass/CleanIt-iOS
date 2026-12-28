@@ -738,7 +738,60 @@ static void runWifiUploadTest(void)
                     UIImageView *gifImage = [gifView valueForKey:@"_imageView"];
                     require(gifImage.image.images.count == 3, @"gif-plays-all-frames");
                     require(fabs(gifImage.image.duration - 0.6) < 0.05, @"gif-keeps-its-length");
-                    mark(@"pictures-shown");
+                    // A file and a folder whose own permissions shut the app
+                    // out: one tap in the message changes them and opens (#152).
+                    NSString *shut = [documents stringByAppendingPathComponent:@"Shut"];
+                    NSString *shutFolder = [shut stringByAppendingPathComponent:@"a"], *shutFile = [shut stringByAppendingPathComponent:@"b.txt"];
+                    chmod(shutFolder.fileSystemRepresentation, 0755);
+                    [NSFileManager.defaultManager removeItemAtPath:shut error:nil];
+                    [NSFileManager.defaultManager createDirectoryAtPath:shutFolder withIntermediateDirectories:YES attributes:nil error:nil];
+                    [@"text" writeToFile:shutFile atomically:YES encoding:NSUTF8StringEncoding error:nil];
+                    require(chmod(shutFolder.fileSystemRepresentation, 0410) == 0 && chmod(shutFile.fileSystemRepresentation, 0040) == 0, @"shut-fixtures");
+                    WQDirViewController *list = [[WQDirViewController alloc] initWithPath:shut title:@"Shut"];
+                    UINavigationController *shutNav = [[UINavigationController alloc] initWithRootViewController:list];
+                    self.window.rootViewController = shutNav;
+                    void (^wait)(dispatch_block_t) = ^(dispatch_block_t work) {
+                        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), work);
+                    };
+                    UIAlertController *(^asked)(void) = ^UIAlertController *{
+                        UIViewController *shown = list.presentedViewController ?: shutNav.presentedViewController;
+                        return [shown isKindOfClass:UIAlertController.class] ? (UIAlertController *)shown : nil;
+                    };
+                    mode_t (^modeOf)(NSString *) = ^mode_t(NSString *path) {
+                        struct stat st;
+                        return lstat(path.fileSystemRepresentation, &st) == 0 ? st.st_mode & 0777 : 0;
+                    };
+                    void (^accept)(UIAlertController *) = ^(UIAlertController *alert) {
+                        UIAlertAction *action = alert.actions.lastObject;
+                        void (^handler)(UIAlertAction *) = [action valueForKey:@"handler"];
+                        [alert dismissViewControllerAnimated:NO completion:^{ handler(action); }];
+                    };
+                    wait(^{
+                        [list tableView:list.tableView didSelectRowAtIndexPath:[NSIndexPath indexPathForRow:0 inSection:0]];
+                        wait(^{
+                            UIAlertController *alert = asked();
+                            require(alert.actions.count == 2 && [alert.message containsString:@"410"] && [alert.message containsString:@"510"] &&
+                                    modeOf(shutFolder) == 0410, @"shut-folder-is-offered-not-changed");
+                            accept(alert);
+                            wait(^{
+                                require(modeOf(shutFolder) == 0510 && shutNav.viewControllers.count == 2 &&
+                                        [shutNav.topViewController isKindOfClass:WQDirViewController.class], @"shut-folder-opens");
+                                [shutNav popViewControllerAnimated:NO];
+                                wait(^{
+                                    [list tableView:list.tableView didSelectRowAtIndexPath:[NSIndexPath indexPathForRow:1 inSection:0]];
+                                    wait(^{
+                                        UIAlertController *fileAlert = asked();
+                                        require(fileAlert.actions.count == 2 && [fileAlert.message containsString:@"440"], @"shut-file-is-offered");
+                                        accept(fileAlert);
+                                        wait(^{
+                                            require(modeOf(shutFile) == 0440 && shutNav.viewControllers.count == 2, @"shut-file-opens");
+                                            mark(@"pictures-shown");
+                                        });
+                                    });
+                                });
+                            });
+                        });
+                    });
                 });
             });
         });
