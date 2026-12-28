@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Выберите кэш приложений или журналы сбоев, чтобы увидеть объём удаления. Резервная копия не создаётся.";
 "Select None" = "Снять выделение";
 "Select Large Caches (50 MB+)" = "Выбрать крупные кэши (от 50 МБ)";
+"Minimum Size" = "Минимальный размер";
+"No Minimum" = "Без минимума";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Приложения, в которых можно очистить меньше %@, скрыты и не очищаются (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Сканирование не завершено: %@. См. журнал.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "строки с ограниченным доступом исключены; остальные строки можно очистить";
 "Crash Logs" = "Журналы сбоев";

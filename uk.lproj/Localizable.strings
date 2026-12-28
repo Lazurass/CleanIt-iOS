@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Виберіть кеш програм або журнали збоїв, щоб побачити, що буде видалено. Резервна копія не зберігається.";
 "Select None" = "Нічого не вибирати";
 "Select Large Caches (50 MB+)" = "Вибрати великі кеші (50 МБ+)";
+"Minimum Size" = "Мінімальний розмір";
+"No Minimum" = "Без мінімуму";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Програми, у яких можна очистити менше ніж %@, приховано й не очищаються (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Сканування не завершено: %@. Див. журнал.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "рядки з обмеженим доступом виключено; решту рядків усе ще можна очистити";
 "Crash Logs" = "Журнали збоїв";

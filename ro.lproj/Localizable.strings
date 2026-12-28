@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Selectează cache-urile aplicațiilor sau jurnalele de blocare pentru a vedea ce va fi șters. Nu se păstrează nicio copie de rezervă.";
 "Select None" = "Nu selecta nimic";
 "Select Large Caches (50 MB+)" = "Selectează cache-urile mari (50 MB+)";
+"Minimum Size" = "Dimensiune minimă";
+"No Minimum" = "Fără minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Aplicațiile cu mai puțin de %@ de curățat sunt ascunse și nu sunt curățate (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Scanare incompletă: %@. Consultă Jurnalul.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "rândurile cu acces limitat sunt excluse; celelalte rânduri pot fi curățate în continuare";
 "Crash Logs" = "Jurnale de blocare";

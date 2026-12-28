@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Selecteer app-caches of crashlogboeken om te zien wat er wordt verwijderd. Er wordt geen back-up bewaard.";
 "Select None" = "Niets selecteren";
 "Select Large Caches (50 MB+)" = "Grote caches selecteren (50 MB+)";
+"Minimum Size" = "Minimale grootte";
+"No Minimum" = "Geen minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Apps met minder dan %@ om op te schonen zijn verborgen en worden niet opgeschoond (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Scan onvolledig: %@. Zie het logboek.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "items met beperkte toegang zijn uitgesloten; de overige items kunnen nog steeds worden opgeschoond";
 "Crash Logs" = "Crashlogboeken";

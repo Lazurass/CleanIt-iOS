@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Kustutatava sisu nägemiseks valige rakenduste vahemälud või krahhilogid. Varukoopiat ei säilitata.";
 "Select None" = "Ära vali midagi";
 "Select Large Caches (50 MB+)" = "Vali suured vahemälud (50 MB+)";
+"Minimum Size" = "Minimaalne suurus";
+"No Minimum" = "Miinimumita";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Rakendused, milles on puhastada vähem kui %@, on peidetud ja neid ei puhastata (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Skannimine jäi pooleli: %@. Vaadake logi.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "piiratud juurdepääsuga read jäetakse välja; ülejäänud ridu saab siiski puhastada";
 "Crash Logs" = "Krahhilogid";

@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Atlasiet lietotņu kešatmiņas vai avāriju žurnālus, lai redzētu dzēšanas apjomu. Dublējums netiek saglabāts.";
 "Select None" = "Neatlasīt neko";
 "Select Large Caches (50 MB+)" = "Atlasīt lielas kešatmiņas (50 MB+)";
+"Minimum Size" = "Minimālais lielums";
+"No Minimum" = "Bez minimuma";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Lietotnes, kurās tīrāms mazāk nekā %@, ir paslēptas un netiek tīrītas (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Skenēšana nav pabeigta: %@. Skatiet žurnālu.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "rindas ar ierobežotu piekļuvi ir izslēgtas; pārējās rindas joprojām var tīrīt";
 "Crash Logs" = "Avāriju žurnāli";

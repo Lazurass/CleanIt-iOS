@@ -1573,6 +1573,28 @@ static void runWifiUploadTest(void)
     require(replacement.navigationItem.prompt.length > 0, @"result-timestamp-visible");
     // A clean scan's empty note doesn't blank the selection summary.
     require([replacement valueForKey:@"status"] == nil, @"empty-note-keeps-summary");
+    // Minimum Size (#155): a smaller app is hidden and not selected, and comes
+    // back as it was; what the user added stays.
+    id app = nil;
+    for (id it in [replacement valueForKey:@"items"]) if (![it valueForKey:@"customRelative"]) app = it;
+    [app setValue:@(5000000) forKey:@"cacheBytes"];
+    [app setValue:@0 forKey:@"tempBytes"];
+    [app setValue:@NO forKey:@"limited"];
+    [app setValue:@YES forKey:@"selected"];
+    void (^minimum)(unsigned long long) = ^(unsigned long long bytes) {
+        ((void (*)(id, SEL, unsigned long long))objc_msgSend)(replacement, NSSelectorFromString(@"setMinimumSize:"), bytes);
+    };
+    NSArray *(^rows)(void) = ^NSArray *{ return [replacement valueForKey:@"visibleItems"]; };
+    minimum(10000000);
+    require(app && rows().count == 1 && ![rows() containsObject:app] && ![[app valueForKey:@"selected"] boolValue], @"small-app-hidden-and-not-selected");
+    require([[replacement tableView:replacement.tableView titleForFooterInSection:1] containsString:wq_size_text(10000000)], @"minimum-size-is-said");
+    minimum(50000000);
+    minimum(1000000);
+    require(rows().count == 2 && [[app valueForKey:@"selected"] boolValue], @"large-enough-app-comes-back-selected");
+    minimum(10000000);
+    ((void (*)(id, SEL))objc_msgSend)(replacement, NSSelectorFromString(@"clearSelection"));
+    minimum(0);
+    require(rows().count == 2 && ![[app valueForKey:@"selected"] boolValue], @"select-none-holds-for-hidden-apps");
     // Select Automatically off takes back the automatic selection, on this
     // screen and on a second Cleaner (review of build 142).
     WQCacheCleanerViewController *second = [WQCacheCleanerViewController new];

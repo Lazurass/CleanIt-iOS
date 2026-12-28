@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Chọn bộ đệm ứng dụng hoặc Nhật ký Crash để xem phạm vi xóa. Không có bản sao lưu nào được giữ lại.";
 "Select None" = "Bỏ chọn tất cả";
 "Select Large Caches (50 MB+)" = "Chọn các Bộ đệm lớn (50 MB+)";
+"Minimum Size" = "Kích thước tối thiểu";
+"No Minimum" = "Không giới hạn";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Các ứng dụng có ít hơn %@ để dọn sẽ bị ẩn và không được dọn (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Quét không hoàn tất: %@. Xem Nhật ký.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "các hàng bị giới hạn được loại trừ; các hàng còn lại vẫn có thể được dọn dẹp";
 "Crash Logs" = "Nhật ký Crash";

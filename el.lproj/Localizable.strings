@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Επιλέξτε cache εφαρμογών ή αρχεία καταγραφής σφαλμάτων για να δείτε το εύρος διαγραφής. Δεν διατηρείται αντίγραφο ασφαλείας.";
 "Select None" = "Επιλογή κανενός";
 "Select Large Caches (50 MB+)" = "Επιλογή μεγάλων cache (50 MB+)";
+"Minimum Size" = "Ελάχιστο μέγεθος";
+"No Minimum" = "Χωρίς ελάχιστο";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Οι εφαρμογές με λιγότερα από %@ προς εκκαθάριση είναι κρυφές και δεν εκκαθαρίζονται (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Η σάρωση δεν ολοκληρώθηκε: %@. Δείτε το Αρχείο καταγραφής.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "οι γραμμές με περιορισμένη πρόσβαση εξαιρούνται· οι υπόλοιπες μπορούν να εκκαθαριστούν";
 "Crash Logs" = "Αρχεία καταγραφής σφαλμάτων";

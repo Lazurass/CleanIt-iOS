@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Seleziona cache di app o log dei crash per vedere cosa verrà eliminato. Non viene conservato alcun backup.";
 "Select None" = "Deseleziona tutto";
 "Select Large Caches (50 MB+)" = "Seleziona cache grandi (50 MB+)";
+"Minimum Size" = "Dimensione minima";
+"No Minimum" = "Nessun minimo";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Le app con meno di %@ da pulire sono nascoste e non vengono pulite (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Scansione incompleta: %@. Vedi Log.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "le righe limitate sono escluse; le righe rimanenti possono comunque essere pulite";
 "Crash Logs" = "Log dei crash";

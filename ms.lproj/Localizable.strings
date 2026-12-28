@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Pilih cache aplikasi atau Log Ranap untuk melihat skop pemadaman. Tiada sandaran disimpan.";
 "Select None" = "Jangan Pilih Apa-apa";
 "Select Large Caches (50 MB+)" = "Pilih Cache Besar (50 MB+)";
+"Minimum Size" = "Saiz Minimum";
+"No Minimum" = "Tiada Minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "App dengan kurang daripada %@ untuk dibersihkan disembunyikan dan tidak dibersihkan (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Imbasan tidak lengkap: %@. Lihat Log.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "baris terhad dikecualikan; baris yang selebihnya masih boleh dibersihkan";
 "Crash Logs" = "Log Ranap";

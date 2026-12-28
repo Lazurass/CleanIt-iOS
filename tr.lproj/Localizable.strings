@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Silme kapsamını görmek için uygulama önbelleklerini veya Çökme Günlüklerini seçin. Yedek tutulmaz.";
 "Select None" = "Hiçbirini Seçme";
 "Select Large Caches (50 MB+)" = "Büyük Önbellekleri Seç (50 MB+)";
+"Minimum Size" = "En Küçük Boyut";
+"No Minimum" = "Alt Sınır Yok";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Temizlenecek verisi %@ değerinden az olan uygulamalar gizlenir ve temizlenmez (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Tarama tamamlanmadı: %@. Günlüğe bakın.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "sınırlı satırlar hariç tutuldu; kalan satırlar yine de temizlenebilir";
 "Crash Logs" = "Çökme Günlükleri";

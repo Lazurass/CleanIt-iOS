@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Изберете кешове на приложения или системни журнали за сривове, за да видите обхвата на изтриването. Не се запазва резервно копие.";
 "Select None" = "Премахване на всички отметки";
 "Select Large Caches (50 MB+)" = "Избиране на големи кешове (50 MB+)";
+"Minimum Size" = "Минимален размер";
+"No Minimum" = "Без минимум";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Приложенията с по-малко от %@ за почистване са скрити и не се почистват (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Сканирането е непълно: %@. Вижте дневника.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "редовете с ограничен достъп са изключени; останалите редове все още могат да бъдат почистени";
 "Crash Logs" = "Системни журнали за сривове";

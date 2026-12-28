@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Select app caches or Crash Logs to see the deletion scope. No backup is kept.";
 "Select None" = "Select None";
 "Select Large Caches (50 MB+)" = "Select Large Caches (50 MB+)";
+"Minimum Size" = "Minimum Size";
+"No Minimum" = "No Minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Apps with less than %@ to clean are hidden and not cleaned (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Scan incomplete: %@. See Log.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "limited rows are excluded; the remaining rows can still be cleaned";
 "Crash Logs" = "Crash Logs";

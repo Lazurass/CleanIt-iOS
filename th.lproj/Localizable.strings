@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "เลือกแคชของแอปหรือบันทึกข้อขัดข้องเพื่อดูขอบเขตการลบ ไม่มีการเก็บข้อมูลสำรอง";
 "Select None" = "ไม่เลือกเลย";
 "Select Large Caches (50 MB+)" = "เลือกแคชขนาดใหญ่ (50 MB+)";
+"Minimum Size" = "ขนาดขั้นต่ำ";
+"No Minimum" = "ไม่มีขั้นต่ำ";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "แอปที่มีข้อมูลให้ล้างน้อยกว่า %@ จะถูกซ่อนและไม่ถูกล้าง (%@ → %@)";
 "Scan incomplete: %@. See Log." = "สแกนไม่สมบูรณ์: %@ ดูที่บันทึก";
 "limited rows are excluded; the remaining rows can still be cleaned" = "แถวที่เข้าถึงได้จำกัดจะถูกยกเว้น แถวที่เหลือยังคงล้างได้";
 "Crash Logs" = "บันทึกข้อขัดข้อง";

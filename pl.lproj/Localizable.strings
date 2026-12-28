@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Wybierz pamięci podręczne aplikacji lub logi awarii, aby zobaczyć zakres usuwania. Kopia zapasowa nie jest tworzona.";
 "Select None" = "Odznacz wszystko";
 "Select Large Caches (50 MB+)" = "Wybierz duże pamięci podręczne (50 MB+)";
+"Minimum Size" = "Minimalny rozmiar";
+"No Minimum" = "Bez minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Aplikacje, w których do wyczyszczenia jest mniej niż %@, są ukryte i nie są czyszczone (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Skanowanie niekompletne: %@. Zobacz Dziennik.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "wiersze z ograniczeniami są pominięte; pozostałe wiersze nadal można wyczyścić";
 "Crash Logs" = "Logi awarii";

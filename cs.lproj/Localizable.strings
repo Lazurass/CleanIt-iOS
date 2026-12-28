@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Vyberte mezipaměti aplikací nebo protokoly pádů a zobrazte rozsah mazání. Záloha se neuchovává.";
 "Select None" = "Nevybrat nic";
 "Select Large Caches (50 MB+)" = "Vybrat velké mezipaměti (50 MB+)";
+"Minimum Size" = "Minimální velikost";
+"No Minimum" = "Bez minima";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Aplikace, ve kterých lze vyčistit méně než %@, jsou skryté a nečistí se (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Skenování nebylo dokončeno: %@. Viz Protokol.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "řádky s omezeným přístupem jsou vyloučeny; zbývající řádky lze stále vyčistit";
 "Crash Logs" = "Protokoly pádů";

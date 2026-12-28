@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Vælg app-cacher eller nedbrudslogger for at se, hvad der slettes. Der gemmes ingen sikkerhedskopi.";
 "Select None" = "Fravælg alle";
 "Select Large Caches (50 MB+)" = "Vælg store cacher (50 MB+)";
+"Minimum Size" = "Mindste størrelse";
+"No Minimum" = "Ingen grænse";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Apps med mindre end %@ at rydde op er skjult og ryddes ikke (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Scanning ufuldstændig: %@. Se Log.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "rækker med begrænset adgang er udeladt; de resterende rækker kan stadig ryddes";
 "Crash Logs" = "Nedbrudslogger";

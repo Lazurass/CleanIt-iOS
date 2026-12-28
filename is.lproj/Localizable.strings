@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Veldu skyndiminni forrita eða hrunskrár til að sjá hvað verður eytt. Ekkert afrit er geymt.";
 "Select None" = "Velja ekkert";
 "Select Large Caches (50 MB+)" = "Velja stórt skyndiminni (50 MB+)";
+"Minimum Size" = "Lágmarksstærð";
+"No Minimum" = "Ekkert lágmark";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Forrit með minna en %@ til að hreinsa eru falin og ekki hreinsuð (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Skönnun ófullgerð: %@. Sjáðu atvikaskrá.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "raðir með takmarkaðan aðgang eru undanskildar; enn er hægt að hreinsa hinar";
 "Crash Logs" = "Hrunskrár";

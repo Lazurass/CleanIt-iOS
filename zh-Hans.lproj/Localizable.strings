@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "选择 App 缓存或崩溃日志以查看删除范围。不会保留备份。";
 "Select None" = "全不选";
 "Select Large Caches (50 MB+)" = "选择大型缓存（50 MB 以上）";
+"Minimum Size" = "最小大小";
+"No Minimum" = "不限";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "可清理内容少于 %@ 的 App 会被隐藏，且不会被清理（%@ → %@）。";
 "Scan incomplete: %@. See Log." = "扫描不完整：%@。请查看日志。";
 "limited rows are excluded; the remaining rows can still be cleaned" = "受限行已排除；其余行仍可清理";
 "Crash Logs" = "崩溃日志";

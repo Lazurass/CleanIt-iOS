@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Välj appcache eller kraschloggar för att se vad som raderas. Ingen säkerhetskopia sparas.";
 "Select None" = "Välj ingen";
 "Select Large Caches (50 MB+)" = "Välj stora cacheminnen (50 MB+)";
+"Minimum Size" = "Minsta storlek";
+"No Minimum" = "Ingen gräns";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Appar med mindre än %@ att rensa är dolda och rensas inte (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Skanningen är ofullständig: %@. Se loggen.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "rader med begränsad åtkomst utesluts; återstående rader kan fortfarande rensas";
 "Crash Logs" = "Kraschloggar";

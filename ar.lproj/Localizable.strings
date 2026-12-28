@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "حدّد ذاكرة التخزين المؤقت للتطبيقات أو سجلات الأعطال لرؤية نطاق الحذف. لا تُحفظ نسخة احتياطية.";
 "Select None" = "عدم تحديد شيء";
 "Select Large Caches (50 MB+)" = "تحديد ذاكرات التخزين المؤقت الكبيرة (50 ميغابايت+)";
+"Minimum Size" = "الحد الأدنى للحجم";
+"No Minimum" = "بلا حد أدنى";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "التطبيقات التي فيها أقل من %@ للتنظيف مخفية ولا يتم تنظيفها (%@ ← %@).";
 "Scan incomplete: %@. See Log." = "الفحص غير مكتمل: %@. راجع السجل.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "تُستثنى الصفوف المحدودة الوصول؛ ويمكن تنظيف بقية الصفوف";
 "Crash Logs" = "سجلات الأعطال";

@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "حذف ہونے والی چیزوں کی تفصیل دیکھنے کے لیے ایپ کیش یا Crash Logs منتخب کریں۔ کوئی بیک اپ نہیں رکھا جائے گا۔";
 "Select None" = "کچھ بھی منتخب نہ کریں";
 "Select Large Caches (50 MB+)" = "بڑے کیش منتخب کریں (50 MB+)";
+"Minimum Size" = "کم از کم سائز";
+"No Minimum" = "کوئی حد نہیں";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "جن ایپس میں صاف کرنے کے لیے %@ سے کم ہے وہ چھپی رہتی ہیں اور صاف نہیں کی جاتیں (%@ ← %@)۔";
 "Scan incomplete: %@. See Log." = "اسکین نامکمل ہے: %@۔ Log دیکھیں۔";
 "limited rows are excluded; the remaining rows can still be cleaned" = "محدود رسائی والی قطاریں خارج ہیں؛ باقی قطاریں پھر بھی صاف کی جا سکتی ہیں";
 "Crash Logs" = "کریش لاگز";

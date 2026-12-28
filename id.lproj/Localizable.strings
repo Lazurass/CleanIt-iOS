@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Pilih cache aplikasi atau Crash Logs untuk melihat cakupan penghapusan. Tidak ada cadangan yang disimpan.";
 "Select None" = "Jangan Pilih Apa Pun";
 "Select Large Caches (50 MB+)" = "Pilih Cache Besar (50 MB+)";
+"Minimum Size" = "Ukuran Minimum";
+"No Minimum" = "Tanpa Minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "App dengan kurang dari %@ untuk dibersihkan disembunyikan dan tidak dibersihkan (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Pemindaian tidak selesai: %@. Lihat Log.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "baris dengan akses terbatas dikecualikan; baris lainnya tetap dapat dibersihkan";
 "Crash Logs" = "Log Kerusakan";

@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Pasirinkite programų podėlius ar avarijų žurnalus, kad matytumėte ištrynimo apimtį. Atsarginė kopija nesukuriama.";
 "Select None" = "Pasirinkti nieko";
 "Select Large Caches (50 MB+)" = "Pasirinkti didelius podėlius (50 MB+)";
+"Minimum Size" = "Mažiausias dydis";
+"No Minimum" = "Be minimumo";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Programos, kuriose galima išvalyti mažiau nei %@, yra paslėptos ir nevalomos (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Nuskaitymas neišsamus: %@. Žr. žurnalą.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "ribotos eilutės neįtraukiamos; likusias eilutes vis dar galima išvalyti";
 "Crash Logs" = "Avarijų žurnalai";

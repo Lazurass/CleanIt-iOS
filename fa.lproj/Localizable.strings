@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "برای دیدن محدودهٔ حذف، حافظه‌های پنهان برنامه یا گزارش‌های خرابی را انتخاب کنید. نسخهٔ پشتیبانی نگه داشته نمی‌شود.";
 "Select None" = "انتخاب هیچ‌کدام";
 "Select Large Caches (50 MB+)" = "انتخاب حافظه‌های پنهان بزرگ (۵۰ مگابایت یا بیشتر)";
+"Minimum Size" = "حداقل اندازه";
+"No Minimum" = "بدون حداقل";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "برنامه‌هایی که کمتر از %@ برای پاک‌سازی دارند پنهان هستند و پاک‌سازی نمی‌شوند (%@ ← %@).";
 "Scan incomplete: %@. See Log." = "اسکن کامل نشد: %@. گزارش را ببینید.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "ردیف‌های دارای دسترسی محدود مستثنا هستند؛ ردیف‌های باقی‌مانده همچنان قابل پاک‌سازی‌اند";
 "Crash Logs" = "گزارش‌های خرابی";

@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "בחר מטמוני אפליקציות או יומני קריסה כדי לראות מה יימחק. לא נשמר גיבוי.";
 "Select None" = "לא לבחור דבר";
 "Select Large Caches (50 MB+)" = "בחירת מטמונים גדולים (50 MB+)";
+"Minimum Size" = "גודל מינימלי";
+"No Minimum" = "ללא מינימום";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "אפליקציות עם פחות מ-%@ לניקוי מוסתרות ואינן מנוקות (%@ ← %@).";
 "Scan incomplete: %@. See Log." = "הסריקה לא הושלמה: %@. יש לעיין ביומן.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "שורות עם גישה מוגבלת אינן נכללות; עדיין ניתן לנקות את השורות הנותרות";
 "Crash Logs" = "יומני קריסה";

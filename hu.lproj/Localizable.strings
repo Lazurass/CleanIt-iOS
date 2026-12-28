@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Válasszon alkalmazás-gyorsítótárakat vagy összeomlási naplókat a törlés hatókörének megtekintéséhez. Biztonsági mentés nem készül.";
 "Select None" = "Semmi kijelölése";
 "Select Large Caches (50 MB+)" = "Nagy gyorsítótárak kijelölése (50 MB+)";
+"Minimum Size" = "Minimális méret";
+"No Minimum" = "Nincs minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Azok az alkalmazások, amelyekben kevesebb mint %@ törölhető, rejtve maradnak, és nem lesznek megtisztítva (%@ → %@).";
 "Scan incomplete: %@. See Log." = "A vizsgálat nem teljes: %@. Lásd a Naplót.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "a korlátozott sorok kimaradnak; a többi sor továbbra is tisztítható";
 "Crash Logs" = "Összeomlási naplók";

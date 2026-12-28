@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Selecciona les memòries cau de les apps o els registres de bloqueig per veure què se suprimirà. No se'n conserva cap còpia de seguretat.";
 "Select None" = "No seleccionis res";
 "Select Large Caches (50 MB+)" = "Selecciona les memòries cau grans (50 MB+)";
+"Minimum Size" = "Mida mínima";
+"No Minimum" = "Sense mínim";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Les apps amb menys de %@ per netejar s'amaguen i no es netegen (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Escaneig incomplet: %@. Consulta el registre.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "s'exclouen les files amb accés limitat; les files restants encara es poden netejar";
 "Crash Logs" = "Registres de bloqueig";

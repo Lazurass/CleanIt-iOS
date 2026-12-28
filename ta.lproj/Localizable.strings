@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "நீக்கப்படும் அளவைப் பார்க்க செயலிக் கேஷ்கள் அல்லது Crash Logs-ஐத் தேர்ந்தெடுக்கவும். காப்புப்பிரதி வைக்கப்படாது.";
 "Select None" = "எதையும் தேர்ந்தெடுக்க வேண்டாம்";
 "Select Large Caches (50 MB+)" = "பெரிய கேஷ்களைத் தேர்ந்தெடு (50 MB+)";
+"Minimum Size" = "குறைந்தபட்ச அளவு";
+"No Minimum" = "குறைந்தபட்சம் இல்லை";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "சுத்தம் செய்ய %@-க்கும் குறைவாக உள்ள செயலிகள் மறைக்கப்படும், சுத்தம் செய்யப்படாது (%@ → %@).";
 "Scan incomplete: %@. See Log." = "ஸ்கேன் முழுமையடையவில்லை: %@. பதிவைப் பார்க்கவும்.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "வரையறுக்கப்பட்ட வரிசைகள் விலக்கப்பட்டுள்ளன; மீதமுள்ள வரிசைகளை இன்னும் சுத்தம் செய்யலாம்";
 "Crash Logs" = "செயலிழப்பு பதிவுகள்";

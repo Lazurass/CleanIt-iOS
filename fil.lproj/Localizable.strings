@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Pumili ng app cache o Crash Log upang makita kung ano ang tatanggalin. Walang ititirang backup.";
 "Select None" = "Huwag Pumili ng Anuman";
 "Select Large Caches (50 MB+)" = "Piliin ang Malalaking Cache (50 MB+)";
+"Minimum Size" = "Pinakamaliit na Laki";
+"No Minimum" = "Walang Minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Nakatago at hindi nililinis ang mga app na may mas mababa sa %@ na lilinisin (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Hindi kumpleto ang scan: %@. Tingnan ang Log.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "hindi kasama ang mga row na limitado ang access; maaari pa ring linisin ang mga natitirang row";
 "Crash Logs" = "Mga Crash Log";

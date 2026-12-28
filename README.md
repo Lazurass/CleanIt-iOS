@@ -298,7 +298,10 @@ the groups whose names match it, with their sizes.
 
 Cache and temp size per app, plus crash logs. Search, **Select All**,
 **Invert**, **None** and **Large Caches** (50 MB and more). Long-press an app
-to copy its bundle ID or jump to its Caches, tmp or data folder.
+to copy its bundle ID or jump to its Caches, tmp or data folder. **Select →
+Minimum Size** hides apps with less than 1, 10, 50, 100 or 500 MB to clean;
+hidden apps are never cleaned here. Crash Logs and what you added yourself stay
+in the list, and shortcuts don't use this setting.
 
 **Crash Logs** covers both folders iOS keeps them in
 (`/private/var/mobile/Library/Logs/CrashReporter` and the osanalytics system

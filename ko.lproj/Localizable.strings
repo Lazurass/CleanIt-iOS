@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "삭제 범위를 확인하려면 앱 캐시 또는 충돌 로그를 선택하십시오. 백업은 보관되지 않습니다.";
 "Select None" = "선택 안 함";
 "Select Large Caches (50 MB+)" = "대용량 캐시 선택 (50 MB 이상)";
+"Minimum Size" = "최소 크기";
+"No Minimum" = "최소 크기 없음";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "정리할 용량이 %@ 미만인 앱은 숨겨지며 정리되지 않습니다(%@ → %@).";
 "Scan incomplete: %@. See Log." = "스캔 미완료: %@. 로그를 참조하십시오.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "제한된 행은 제외되며, 나머지 행은 계속 정리할 수 있습니다";
 "Crash Logs" = "충돌 로그";

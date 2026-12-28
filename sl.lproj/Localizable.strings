@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Izberite predpomnilnike aplikacij ali dnevnike zrušitev, da vidite obseg brisanja. Varnostna kopija se ne ohrani.";
 "Select None" = "Ne izberi ničesar";
 "Select Large Caches (50 MB+)" = "Izberi velike predpomnilnike (50 MB+)";
+"Minimum Size" = "Najmanjša velikost";
+"No Minimum" = "Brez najmanjše velikosti";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Aplikacije, v katerih je za čiščenje manj kot %@, so skrite in se ne čistijo (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Pregled ni dokončan: %@. Glejte dnevnik.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "vrstice z omejenim dostopom so izključene; preostale vrstice je še vedno mogoče počistiti";
 "Crash Logs" = "Dnevniki zrušitev";

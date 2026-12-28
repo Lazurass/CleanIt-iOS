@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "アプリのキャッシュまたはクラッシュログを選択すると、削除の範囲が表示されます。バックアップは保持されません。";
 "Select None" = "選択を解除";
 "Select Large Caches (50 MB+)" = "大きいキャッシュを選択（50 MB 以上）";
+"Minimum Size" = "最小サイズ";
+"No Minimum" = "下限なし";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "削除できる容量が%@未満のアプリは表示されず、クリーンアップもされません（%@ → %@）。";
 "Scan incomplete: %@. See Log." = "走査が不完全です: %@。ログを参照してください。";
 "limited rows are excluded; the remaining rows can still be cleaned" = "制限のある行は除外されます。残りの行は引き続きクリーンできます";
 "Crash Logs" = "クラッシュログ";

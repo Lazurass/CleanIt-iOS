@@ -351,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Valitse sovellusten välimuisteja tai kaatumislokeja nähdäksesi poistettavan sisällön. Varmuuskopiota ei säilytetä.";
 "Select None" = "Älä valitse mitään";
 "Select Large Caches (50 MB+)" = "Valitse suuret välimuistit (vähintään 50 Mt)";
+"Minimum Size" = "Vähimmäiskoko";
+"No Minimum" = "Ei vähimmäiskokoa";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Sovellukset, joissa on puhdistettavaa alle %@, piilotetaan eikä niitä puhdisteta (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Skannaus jäi kesken: %@. Katso loki.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "rajoitetut rivit jätetään pois; jäljellä olevat rivit voidaan silti puhdistaa";
 "Crash Logs" = "Kaatumislokit";
