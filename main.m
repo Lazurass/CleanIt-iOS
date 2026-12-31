@@ -12042,6 +12042,109 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
     });
 }
 
+@interface WQCleanItAboutViewController : UIViewController
+@end
+
+@implementation WQCleanItAboutViewController
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    self.title = WQLocalizedNullable(@"About CleanIt");
+    self.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
+
+    UIScrollView *scroll = [UIScrollView new];
+    scroll.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.view addSubview:scroll];
+    [NSLayoutConstraint activateConstraints:@[
+        [scroll.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],
+        [scroll.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+        [scroll.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
+        [scroll.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor]
+    ]];
+
+    UIStackView *stack = [[UIStackView alloc] init];
+    stack.axis = UILayoutConstraintAxisVertical;
+    stack.alignment = UIStackViewAlignmentFill;
+    stack.spacing = 18;
+    stack.layoutMargins = UIEdgeInsetsMake(28, 22, 32, 22);
+    stack.layoutMarginsRelativeArrangement = YES;
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+    [scroll addSubview:stack];
+    [NSLayoutConstraint activateConstraints:@[
+        [stack.topAnchor constraintEqualToAnchor:scroll.contentLayoutGuide.topAnchor],
+        [stack.bottomAnchor constraintEqualToAnchor:scroll.contentLayoutGuide.bottomAnchor],
+        [stack.leadingAnchor constraintEqualToAnchor:scroll.frameLayoutGuide.leadingAnchor],
+        [stack.trailingAnchor constraintEqualToAnchor:scroll.frameLayoutGuide.trailingAnchor]
+    ]];
+
+    UIImageView *logo = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"AppIcon"]];
+    logo.translatesAutoresizingMaskIntoConstraints = NO;
+    logo.contentMode = UIViewContentModeScaleAspectFit;
+    logo.layer.cornerRadius = 26;
+    logo.clipsToBounds = YES;
+    [logo.widthAnchor constraintEqualToConstant:112].active = YES;
+    [logo.heightAnchor constraintEqualToConstant:112].active = YES;
+    [stack addArrangedSubview:logo];
+    logo.centerXAnchor.constraintEqualToAnchor(stack.centerXAnchor).active = YES;
+
+    UILabel *name = [UILabel new];
+    name.text = @"CleanIt";
+    name.font = [UIFont systemFontOfSize:30 weight:UIFontWeightBold];
+    name.textAlignment = NSTextAlignmentCenter;
+    [stack addArrangedSubview:name];
+
+    UILabel *summary = [UILabel new];
+    summary.text = WQLocalized(@"A powerful file browser, app data manager and cache cleaner for iOS.");
+    summary.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
+    summary.textColor = UIColor.secondaryLabelColor;
+    summary.textAlignment = NSTextAlignmentCenter;
+    summary.numberOfLines = 0;
+    [stack addArrangedSubview:summary];
+
+    UIView *card = [UIView new];
+    card.backgroundColor = UIColor.secondarySystemGroupedBackgroundColor;
+    card.layer.cornerRadius = 18;
+    UIStackView *details = [[UIStackView alloc] init];
+    details.axis = UILayoutConstraintAxisVertical;
+    details.spacing = 12;
+    details.translatesAutoresizingMaskIntoConstraints = NO;
+    [card addSubview:details];
+    [NSLayoutConstraint activateConstraints:@[
+        [details.topAnchor constraintEqualToAnchor:card.topAnchor constant:18],
+        [details.bottomAnchor constraintEqualToAnchor:card.bottomAnchor constant:-18],
+        [details.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:18],
+        [details.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-18]
+    ]];
+    UILabel *(^detail)(NSString *, NSString *) = ^UILabel *(NSString *heading, NSString *value) {
+        UILabel *label = [UILabel new];
+        label.numberOfLines = 0;
+        label.attributedText = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@\n%@", heading, value]
+            attributes:@{ NSFontAttributeName: [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline], NSForegroundColorAttributeName: UIColor.labelColor }];
+        return label;
+    };
+    [details addArrangedSubview:detail(WQLocalized(@"Version"), wq_app_version_line())];
+    [details addArrangedSubview:detail(WQLocalized(@"Forked from"), @"WQ Files by kolbicz")];
+    [details addArrangedSubview:detail(WQLocalized(@"License"), @"GPL-3.0-or-later")];
+    [stack addArrangedSubview:card];
+
+    UIButton *(^linkButton)(NSString *, NSString *) = ^UIButton *(NSString *title, NSString *url) {
+        UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
+        [button setTitle:title forState:UIControlStateNormal];
+        button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+        button.contentHorizontalAlignment = UIControlContentHorizontalAlignmentCenter;
+        button.backgroundColor = UIColor.tertiarySystemGroupedBackgroundColor;
+        button.layer.cornerRadius = 13;
+        button.heightAnchor.constraintEqualToConstant(48).active = YES;
+        [button addAction:[UIAction actionWithHandler:^(__unused UIAction *action) {
+            [UIApplication.sharedApplication openURL:[NSURL URLWithString:url] options:@{} completionHandler:nil];
+        }] forControlEvents:UIControlEventTouchUpInside];
+        return button;
+    };
+    [stack addArrangedSubview:linkButton(@"CleanIt on GitHub", @"https://github.com/Lazurass/CleanIt-iOS")];
+    [stack addArrangedSubview:linkButton(@"Upstream: WQ Files", @"https://github.com/kolbicz/WQFiles")];
+}
+@end
+
 #pragma mark - WQ Prism settings
 
 @implementation WQPrismSettingsViewController {
@@ -12095,19 +12198,19 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
     });
 }
 
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView { return 3; }
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView { return 4; }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     // section 2: Access Route, Check hotd0g, Reset Access Cache (last, and
     // only where worse_query can run: it repairs worse_query's App Group cache)
     // section 0, row 11: Restore Windows, row 12: Load Apps Automatically
-    return section == 0 ? 13 : section == 1 ? 7 : (wq_worse_query_supported_os() ? 3 : 2);
+    return section == 0 ? 13 : section == 1 ? 6 : section == 2 ? (wq_worse_query_supported_os() ? 3 : 2) : 1;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
 {
-    return section == 2 ? WQLocalized(@"Troubleshooting") : nil;
+    return section == 2 ? WQLocalized(@"Troubleshooting") : section == 3 ? WQLocalized(@"About") : nil;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
@@ -12243,8 +12346,9 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
         cell.accessoryType = UITableViewCellAccessoryNone;
         return cell;
     }
-    NSArray<NSString *> *titles = @[@"Language", @"Sharing Password", @"Inspectors", @"Excluded Apps", @"Log", @"Release Notes", @"About"];
-    NSArray<NSString *> *symbols = @[@"globe", @"key", @"curlybraces", @"eye.slash", @"doc.plaintext", @"list.bullet.rectangle", @"info.circle"];
+    if (indexPath.section == 3) { c.text = WQLocalizedNullable(@"About CleanIt"); c.image = [UIImage systemImageNamed:@"info.circle"]; cell.contentConfiguration = c; cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator; return cell; }
+    NSArray<NSString *> *titles = @[@"Language", @"Sharing Password", @"Inspectors", @"Excluded Apps", @"Log", @"Release Notes"];
+    NSArray<NSString *> *symbols = @[@"globe", @"key", @"curlybraces", @"eye.slash", @"doc.plaintext", @"list.bullet.rectangle"];
     c.text = WQLocalizedNullable(titles[(NSUInteger)indexPath.row]);
     c.image = [UIImage systemImageNamed:symbols[(NSUInteger)indexPath.row]];
     if (indexPath.row == 0) c.secondaryText = wq_language_name(wq_chosen_language());
@@ -12254,7 +12358,6 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
         NSUInteger excluded = wq_excluded_apps().count;
         c.secondaryText = excluded ? [NSNumberFormatter localizedStringFromNumber:@(excluded) numberStyle:NSNumberFormatterDecimalStyle] : nil;
     }
-    if (indexPath.row == 6) c.secondaryText = wq_app_version_line();
     cell.contentConfiguration = c;
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     return cell;
@@ -12268,6 +12371,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
         return;
     }
     if (indexPath.section == 0) return;
+    if (indexPath.section == 3) { [self.navigationController pushViewController:[WQCleanItAboutViewController new] animated:YES]; return; }
     if (indexPath.section == 2) {
         __weak typeof(self) weakSelf = self;
         if (indexPath.row == 0) {
