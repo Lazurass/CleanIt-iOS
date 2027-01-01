@@ -1,18 +1,18 @@
 {
-  "name": "Midnight",
-  "author": "WQ Files",
+  "name": "CleanIt Night",
+  "author": "CleanIt",
   "dark": {
     "background": [
       "#05070F",
       "#0B1226"
     ],
     "glows": [
-      "#2F6BFF9E",
-      "#00C2FF66",
-      "#7A5CFF55",
+      "#873DFF9E",
+      "#B45BFF66",
+      "#EA5CBB55",
       "#00E0B03A"
     ],
-    "accent": "#5AA9FF",
+    "accent": "#A56BFF",
     "card": "#1A2A5C33",
     "plain": "#05070F"
   },
@@ -27,7 +27,7 @@
       "#B9A8FF55",
       "#7FF0D040"
     ],
-    "accent": "#2F6BFF"
+    "accent": "#874DFF"
   },
   "tiles": {
     "blue": [
