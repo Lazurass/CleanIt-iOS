@@ -59,15 +59,15 @@ func render(_ appearance: Appearance) -> CGImage {
 
     if dark {
         let glow = CGGradient(colorsSpace: space,
-                              colors: [color(0.47, 0.12, 1.0, appearance == .dark ? 0.22 : 0.28), color(0.47, 0.12, 1.0, 0)] as CFArray,
+                              colors: [color(0.04, 0.38, 0.98, appearance == .dark ? 0.22 : 0.28), color(0.47, 0.12, 1.0, 0)] as CFArray,
                               locations: [0, 1])!
         context.drawRadialGradient(glow, startCenter: CGPoint(x: 140, y: 900), startRadius: 10,
                                    endCenter: CGPoint(x: 140, y: 900), endRadius: 640, options: [])
-        context.setStrokeColor(color(0.43, 0.18, 0.95, 0.28))
+        context.setStrokeColor(color(0.05, 0.30, 0.88, 0.28))
         context.setLineWidth(3)
         context.addEllipse(in: CGRect(x: 640, y: 560, width: 600, height: 600))
         context.strokePath()
-        context.setStrokeColor(color(0.65, 0.35, 1.0, 0.18))
+        context.setStrokeColor(color(0.22, 0.58, 1.0, 0.18))
         context.setLineWidth(2)
         context.addEllipse(in: CGRect(x: -220, y: -180, width: 800, height: 800))
         context.strokePath()
@@ -79,7 +79,7 @@ func render(_ appearance: Appearance) -> CGImage {
     context.addPath(handle)
     context.setLineCap(.round)
     context.setLineWidth(88)
-    context.setStrokeColor(appearance == .tinted ? color(0.86, 0.86, 0.9) : color(0.77, 0.56, 1.0))
+    context.setStrokeColor(appearance == .tinted ? color(0.86, 0.86, 0.9) : color(0.43, 0.75, 1.0))
     context.strokePath()
     context.addPath(handle)
     context.setLineWidth(30)
@@ -93,7 +93,7 @@ func render(_ appearance: Appearance) -> CGImage {
     bristles.closeSubpath()
     fill(context, path: bristles,
          colors: appearance == .tinted ? [color(1, 1, 1), color(0.55, 0.55, 0.6)] :
-            [color(1.0, 0.96, 1.0), color(0.62, 0.36, 1.0)],
+            [color(1.0, 0.96, 1.0), color(0.12, 0.48, 0.95)],
          start: CGPoint(x: 500, y: 510), end: CGPoint(x: 230, y: 180))
 
     // Fine bristle grooves make the brush read clearly at small Home Screen sizes.
@@ -105,7 +105,7 @@ func render(_ appearance: Appearance) -> CGImage {
                         control2: CGPoint(x: 330 + offset * 55, y: 205))
         context.addPath(strand)
         context.setLineWidth(5)
-        context.setStrokeColor(appearance == .tinted ? color(0.42, 0.42, 0.47, 0.55) : color(0.45, 0.16, 0.88, 0.58))
+        context.setStrokeColor(appearance == .tinted ? color(0.42, 0.42, 0.47, 0.55) : color(0.04, 0.30, 0.78, 0.58))
         context.strokePath()
     }
 
@@ -117,13 +117,13 @@ func render(_ appearance: Appearance) -> CGImage {
     ferrule.closeSubpath()
     fill(context, path: ferrule,
          colors: appearance == .tinted ? [color(0.65, 0.65, 0.7), color(0.92, 0.92, 0.95)] :
-            [color(0.78, 0.48, 1.0), color(0.96, 0.86, 1.0)],
+            [color(0.25, 0.58, 1.0), color(0.96, 0.86, 1.0)],
          start: CGPoint(x: 440, y: 520), end: CGPoint(x: 600, y: 350))
 
     sparkle(context, center: CGPoint(x: 255, y: 705), radius: 92,
-            shade: appearance == .tinted ? color(1, 1, 1) : color(0.91, 0.76, 1.0))
+            shade: appearance == .tinted ? color(1, 1, 1) : color(0.66, 0.85, 1.0))
     sparkle(context, center: CGPoint(x: 825, y: 400), radius: 28,
-            shade: appearance == .tinted ? color(0.75, 0.75, 0.8) : color(0.75, 0.50, 1.0, 0.8))
+            shade: appearance == .tinted ? color(0.75, 0.75, 0.8) : color(0.35, 0.68, 1.0, 0.8))
 
     return context.makeImage()!
 }
