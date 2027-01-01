@@ -248,7 +248,7 @@ validate_app() {
     codesign --verify --deep --strict "$app_path"
     local signed_entitlements_file signed_app_group
     signed_entitlements_file="$OUT/signed-entitlements.plist"
-    codesign -d --entitlements :- "$app_path" >"$signed_entitlements_file" 2>/dev/null || \
+    codesign -d --entitlements :- "$app_path" >/dev/null 2>"$signed_entitlements_file" || \
         fail "unable to inspect signed entitlements"
     signed_app_group=$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.application-groups:0' "$signed_entitlements_file" 2>/dev/null || true)
     [[ "$signed_app_group" == "$APP_GROUP" ]] || \
