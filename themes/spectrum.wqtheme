@@ -1,29 +1,70 @@
 {
   "name": "Spectrum",
-  "author": "WQ Files",
+  "author": "CleanIt",
   "cardStyle": "vivid",
   "dark": {
-    "background": ["#080E20", "#060912"],
-    "glows": ["#2353C338", "#6424B730", "#008D9526"],
-    "accent": "#82C8FF",
-    "card": "#16233E66",
-    "plain": "#080C17"
+    "background": [
+      "#06152F",
+      "#030A1B"
+    ],
+    "glows": [
+      "#087CFF42",
+      "#168BFF30",
+      "#40B8FF20"
+    ],
+    "accent": "#62B4FF",
+    "card": "#102B4F99",
+    "plain": "#030A16"
   },
   "light": {
-    "background": ["#F5F8FF", "#EAF0FF"],
-    "glows": ["#5BCBFF32", "#9572FF30", "#40EEC322"],
-    "accent": "#194BC6",
-    "plain": "#F5F8FF"
+    "background": [
+      "#F1F7FF",
+      "#E2EEFF"
+    ],
+    "glows": [
+      "#4EA5FF28",
+      "#2E83FF20",
+      "#69C5FF20"
+    ],
+    "accent": "#0969DA",
+    "plain": "#F5F9FF"
   },
   "tiles": {
-    "blue":   ["#1594FF", "#1838BB"],
-    "violet": ["#B55CFF", "#5420B0"],
-    "orange": ["#FF702A", "#B52530"],
-    "mint":   ["#00CBA9", "#00635F"],
-    "sky":    ["#00B6FF", "#005195"],
-    "amber":  ["#FFAA19", "#993907"],
-    "indigo": ["#756EFF", "#3426AF"],
-    "pink":   ["#FF5299", "#A51165"],
-    "gray":   ["#859CCA", "#32446A"]
+    "blue": [
+      "#1594FF",
+      "#1838BB"
+    ],
+    "violet": [
+      "#7BC8FF",
+      "#1C68C9"
+    ],
+    "orange": [
+      "#FF702A",
+      "#B52530"
+    ],
+    "mint": [
+      "#00CBA9",
+      "#00635F"
+    ],
+    "sky": [
+      "#00B6FF",
+      "#005195"
+    ],
+    "amber": [
+      "#FFAA19",
+      "#993907"
+    ],
+    "indigo": [
+      "#7EB6FF",
+      "#194EA5"
+    ],
+    "pink": [
+      "#FF5299",
+      "#A51165"
+    ],
+    "gray": [
+      "#859CCA",
+      "#32446A"
+    ]
   }
 }
