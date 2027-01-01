@@ -212,7 +212,7 @@ NSString *wq_active_theme_id(void)
     NSString *stored = [NSUserDefaults.standardUserDefaults stringForKey:kWQThemePref];
     if (stored.length) return stored;
     // Before themes: a picked Background Color meant this.
-    return wq_prism_background_color() ? WQThemeCustomColor : WQThemeDefault;
+    return wq_prism_background_color() ? WQThemeCustomColor : @"midnight";
 }
 
 WQTheme *wq_active_theme(void)
