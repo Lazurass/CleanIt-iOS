@@ -8,7 +8,7 @@
 "Not restored" = "Not restored";
 "Restore failed" = "Restore failed";
 "Restore recovery" = "Restore recovery";
-"WQ Files" = "WQ Files";
+"WQ Files" = "CleanIt";
 "Containers" = "Containers";
 "Tools" = "Tools";
 "App Data" = "App Data";
@@ -118,8 +118,8 @@
 "Only regular files can be viewed." = "Only regular files can be viewed.";
 "Only regular files can be shared." = "Only regular files can be shared.";
 "Symbolic link" = "Symbolic link";
-"WQ Files does not follow symbolic links for viewing, sharing or editing." = "WQ Files does not follow symbolic links for viewing, sharing or editing.";
-"WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly.";
+"WQ Files does not follow symbolic links for viewing, sharing or editing." = "CleanIt does not follow symbolic links for viewing, sharing or editing.";
+"WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly.";
 "Symbolic links are not followed for viewing, sharing or editing." = "Symbolic links are not followed for viewing, sharing or editing.";
 "Delete backups?" = "Delete backups?";
 "Delete backup?" = "Delete backup?";
