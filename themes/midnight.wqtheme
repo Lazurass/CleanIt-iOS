@@ -1,5 +1,5 @@
 {
-  "name": "CleanIt Night",
+  "name": "CleanIt Blue",
   "author": "CleanIt",
   "dark": {
     "background": [
@@ -7,12 +7,12 @@
       "#18092D"
     ],
     "glows": [
-      "#873DFF9E",
-      "#B45BFF66",
-      "#EA5CBB55",
-      "#8C5BFF3A"
+      "#268BFF9E",
+      "#55B8FF66",
+      "#4C7DFF55",
+      "#168DEB3A"
     ],
-    "accent": "#A56BFF",
+    "accent": "#63B6FF",
     "card": "#1A2A5C33",
     "plain": "#05070F"
   },
@@ -22,29 +22,29 @@
       "#E9E0FF"
     ],
     "glows": [
-      "#B99AFF80",
-      "#D3A5FF60",
-      "#F29BD455",
-      "#A58BFF40"
+      "#8ACBFF80",
+      "#62B7FF60",
+      "#7BA8FF55",
+      "#3F91FF40"
     ],
-    "accent": "#874DFF"
+    "accent": "#258BFF"
   },
   "tiles": {
     "blue": [
-      "#6FB6FF",
-      "#2F6BFF"
+      "#7AC7FF",
+      "#1678E8"
     ],
     "sky": [
       "#7FE0FF",
-      "#1FA5E0"
+      "#1678C9"
     ],
     "violet": [
-      "#A08CFF",
-      "#5B3FE0"
+      "#76B9FF",
+      "#286FD1"
     ],
     "indigo": [
-      "#8C9CFF",
-      "#3A4BD0"
+      "#83C5FF",
+      "#245DB8"
     ],
     "mint": [
       "#5FF0D0",
@@ -59,8 +59,8 @@
       "#3A8FD9"
     ],
     "pink": [
-      "#B9A8FF",
-      "#6E4DE8"
+      "#9BD8FF",
+      "#367BCB"
     ]
   }
 }
