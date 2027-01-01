@@ -248,8 +248,14 @@ validate_app() {
     codesign --verify --deep --strict "$app_path"
     local signed_entitlements_file signed_app_group
     signed_entitlements_file="$OUT/signed-entitlements.plist"
-    codesign -d --entitlements :- "$app_path" >/dev/null 2>"$signed_entitlements_file" || \
+    # codesign output location differs across macOS releases/tooling (stdout
+    # or stderr). Capture both, then keep only the XML plist for PlistBuddy.
+    codesign -d --entitlements :- "$app_path" >"$OUT/codesign-entitlements.raw" 2>&1 || \
         fail "unable to inspect signed entitlements"
+    sed -n '/^<?xml/,/^<\/plist>/p' "$OUT/codesign-entitlements.raw" >"$signed_entitlements_file"
+    if [[ ! -s "$signed_entitlements_file" ]]; then
+        sed -n '/^<plist/,/^<\/plist>/p' "$OUT/codesign-entitlements.raw" >"$signed_entitlements_file"
+    fi
     signed_app_group=$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.application-groups:0' "$signed_entitlements_file" 2>/dev/null || true)
     [[ "$signed_app_group" == "$APP_GROUP" ]] || \
         fail "signed app App Group is '${signed_app_group:-missing}', expected $APP_GROUP"
