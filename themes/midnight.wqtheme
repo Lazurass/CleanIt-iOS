@@ -3,14 +3,14 @@
   "author": "CleanIt",
   "dark": {
     "background": [
-      "#05070F",
-      "#0B1226"
+      "#080414",
+      "#18092D"
     ],
     "glows": [
       "#873DFF9E",
       "#B45BFF66",
       "#EA5CBB55",
-      "#00E0B03A"
+      "#8C5BFF3A"
     ],
     "accent": "#A56BFF",
     "card": "#1A2A5C33",
@@ -18,14 +18,14 @@
   },
   "light": {
     "background": [
-      "#EEF3FF",
-      "#DCE6FF"
+      "#F7F1FF",
+      "#E9E0FF"
     ],
     "glows": [
-      "#7FA8FF80",
-      "#7FE0FF60",
-      "#B9A8FF55",
-      "#7FF0D040"
+      "#B99AFF80",
+      "#D3A5FF60",
+      "#F29BD455",
+      "#A58BFF40"
     ],
     "accent": "#874DFF"
   },
