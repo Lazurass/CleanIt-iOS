@@ -53,7 +53,11 @@ int main(int argc, const char *argv[])
             check([found.firstObject count] == 2, @"resume merges hits without omission or double counting");
             if ([mode isEqual:@"prefix-resume"]) check(atomic_load(&calls) < 33000, @"committed prefix is not re-executed");
             if ([mode isEqual:@"gap-resume"]) check(atomic_load(&calls) < 33000, @"only the missing chunk is replayed; completed later range is reused");
-            return 0;
+            // This executable is a disposable child for crash/recovery tests.
+            // Avoid runtime teardown after the assertions: the parent checks
+            // the exit status, and teardown can wait on libdispatch workers.
+            fflush(stdout);
+            _exit(0);
         }
         for (NSString *kind in @[@"prefix", @"gap"]) {
             WQScanJournalRemove(key);
