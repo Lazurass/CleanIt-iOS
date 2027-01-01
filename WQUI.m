@@ -1,6 +1,6 @@
 //
 //  WQUI.m
-//  WQ Files shared UI helpers
+//  CleanIt shared UI helpers
 //  GPL-3.0-or-later.
 //
 
@@ -52,16 +52,16 @@ NSString *wq_app_build_tag(void)
     return [commit isKindOfClass:NSString.class] && commit.length ? [NSString stringWithFormat:@"%@, %@", build, commit] : build;
 }
 
-// "WQ Files 0.9.4 (66, 0634f4c)": in the strip, so screenshots show the build.
+// "CleanIt 0.9.4 (66, 0634f4c)": in the strip, so screenshots show the build.
 NSString *wq_app_version_line(void)
 {
     NSDictionary *info = NSBundle.mainBundle.infoDictionary;
-    return [NSString stringWithFormat:@"WQ Files %@ (%@)", info[@"CFBundleShortVersionString"] ?: @"?", wq_app_build_tag()];
+    return [NSString stringWithFormat:@"CleanIt %@ (%@)", info[@"CFBundleShortVersionString"] ?: @"?", wq_app_build_tag()];
 }
 
 const CGFloat kWQDeviceStripHeight = 46;
 
-// A small centered strip with the WQ Files version and the device/iOS line,
+// A small centered strip with the CleanIt version and the device/iOS line,
 // for a table header.
 BOOL wq_tab_bar_covers_prompt(UIViewController *vc)
 {
@@ -1301,7 +1301,7 @@ BOOL wq_refuse_if_deleting_off(UIViewController *host)
 {
     if (wq_deleting_allowed()) return NO;
     UIAlertController *alert = wq_alert_controller(@"Deleting is turned off",
-        @"Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean.", UIAlertControllerStyleAlert);
+        @"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean.", UIAlertControllerStyleAlert);
     [alert addAction:wq_alert_action(@"OK", UIAlertActionStyleDefault, nil)];
     [host presentViewController:alert animated:YES completion:nil];
     return YES;
@@ -1634,15 +1634,15 @@ WQPrismPalette *wq_prism_palette(BOOL dark)
         return p;
     }
     if (dark) {
-        p.baseTop = [UIColor colorWithRed:0.024 green:0.033 blue:0.062 alpha:1];
-        p.baseBottom = [UIColor colorWithRed:0.043 green:0.063 blue:0.125 alpha:1];
-        p.glows = @[[UIColor colorWithRed:0.30 green:0.42 blue:0.95 alpha:0.62], [UIColor colorWithRed:0.55 green:0.36 blue:0.95 alpha:0.48],
-                    [UIColor colorWithRed:0.12 green:0.76 blue:0.66 alpha:0.32], [UIColor colorWithRed:0.95 green:0.34 blue:0.60 alpha:0.22]];
+        p.baseTop = [UIColor colorWithRed:0.020 green:0.012 blue:0.055 alpha:1];
+        p.baseBottom = [UIColor colorWithRed:0.065 green:0.025 blue:0.145 alpha:1];
+        p.glows = @[[UIColor colorWithRed:0.48 green:0.20 blue:1.0 alpha:0.60], [UIColor colorWithRed:0.72 green:0.38 blue:1.0 alpha:0.48],
+                    [UIColor colorWithRed:0.95 green:0.24 blue:0.68 alpha:0.28], [UIColor colorWithRed:0.36 green:0.32 blue:1.0 alpha:0.22]];
     } else {
-        p.baseTop = [UIColor colorWithRed:0.92 green:0.95 blue:1.0 alpha:1];
-        p.baseBottom = [UIColor colorWithRed:0.86 green:0.91 blue:1.0 alpha:1];
-        p.glows = @[[UIColor colorWithRed:0.56 green:0.69 blue:1.0 alpha:0.48], [UIColor colorWithRed:0.78 green:0.65 blue:1.0 alpha:0.38],
-                    [UIColor colorWithRed:0.52 green:0.92 blue:0.84 alpha:0.30], [UIColor colorWithRed:1.0 green:0.72 blue:0.84 alpha:0.24]];
+        p.baseTop = [UIColor colorWithRed:0.97 green:0.94 blue:1.0 alpha:1];
+        p.baseBottom = [UIColor colorWithRed:0.91 green:0.86 blue:1.0 alpha:1];
+        p.glows = @[[UIColor colorWithRed:0.73 green:0.56 blue:1.0 alpha:0.48], [UIColor colorWithRed:0.90 green:0.62 blue:1.0 alpha:0.38],
+                    [UIColor colorWithRed:1.0 green:0.63 blue:0.86 alpha:0.28], [UIColor colorWithRed:1.0 green:0.72 blue:0.84 alpha:0.24]];
     }
     return p;
 }
@@ -2027,7 +2027,7 @@ BOOL wq_present_folder_picker(UIViewController *host, id<UIDocumentPickerDelegat
         wq_log(@"folder picker refused: %@ (the signing tool forces copied imports)", exception.reason);
         if (picker.presentingViewController) [picker dismissViewControllerAnimated:NO completion:nil];
         wq_alert(host, @"Can't Choose a Folder",
-                 @"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import.");
+                 @"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import.");
         return NO;
     }
 }
