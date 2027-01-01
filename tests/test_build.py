@@ -154,7 +154,16 @@ if [ "$1" = "--verify" ]; then
     test -f "$last/_CodeSignature/CodeResources"
     exit 0
 fi
-if [ "$1" = "-d" ]; then
+if [ "$1" = "--display" ] || [ "$1" = "-d" ]; then
+    xml=0
+    for argument in "$@"; do
+        if [ "$argument" = "--xml" ]; then xml=1; fi
+    done
+    if [ "$xml" != 1 ]; then
+        printf '%s\n' 'human-readable entitlements (not XML)'
+        exit 0
+    fi
+    printf '%s\n' "Executable=$last" >&2
     /usr/bin/plutil -convert xml1 -o - "$last/.fake-entitlements.plist"
     exit 0
 fi
@@ -188,6 +197,13 @@ class DeclaredTypeTests(unittest.TestCase):
 
 
 class StagedBuildTests(unittest.TestCase):
+    def test_info_plist_executable_matches_built_binary(self):
+        with (ROOT / "Info.plist").open("rb") as plist_file:
+            info = plistlib.load(plist_file)
+        self.assertEqual(info["CFBundleExecutable"], "WQFiles")
+        self.assertEqual(info["CFBundleDisplayName"], "CleanIt")
+        self.assertEqual(info["CFBundleName"], "CleanIt")
+
     def _fake_environment(self, directory: Path):
         fake_bin = directory / "bin"
         fake_bin.mkdir()
@@ -319,6 +335,28 @@ class StagedBuildTests(unittest.TestCase):
             targets = [a for a in arguments if a.startswith("-miphoneos-version-min=")]
             self.assertEqual(targets, ["-miphoneos-version-min=15.0"])
 
+    def test_executable_mismatch_fails_before_packaging(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            project = self._project_copy(root, None)
+            info_path = project / "Info.plist"
+            with info_path.open("rb") as plist_file:
+                info = plistlib.load(plist_file)
+            info["CFBundleExecutable"] = "CleanIt"
+            with info_path.open("wb") as plist_file:
+                plistlib.dump(info, plist_file)
+            final = root / "release" / "CleanIt.ipa"
+            final.parent.mkdir()
+            environment = self._fake_environment(root)
+            environment["WQFILES_FINAL_IPA"] = str(final)
+            result = subprocess.run(
+                [str(project / "build.sh")], cwd=project, env=environment,
+                text=True, capture_output=True, check=False, timeout=120,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("CFBundleExecutable", result.stderr)
+            self.assertFalse(final.exists())
+
     def test_success_publishes_only_a_validated_zip(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -344,6 +382,9 @@ class StagedBuildTests(unittest.TestCase):
                 for name in notes:
                     self.assertIn(f"Payload/WQFiles.app/ReleaseNotes/{name}", archive.namelist())
                 info = plistlib.loads(archive.read("Payload/WQFiles.app/Info.plist"))
+                self.assertEqual(info["CFBundleExecutable"], "WQFiles")
+                self.assertEqual(info["CFBundleDisplayName"], "CleanIt")
+                self.assertEqual(info["CFBundleName"], "CleanIt")
                 self.assertEqual(info["CFBundleIcons"]["CFBundlePrimaryIcon"]["CFBundleIconName"], "AppIcon")
                 self.assertNotIn("CFBundleIcons~ipad", info)
 
