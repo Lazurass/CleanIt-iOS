@@ -1,6 +1,6 @@
 //
 //  WQTrash.m
-//  WQ Files
+//  CleanIt
 //
 
 #import "WQSQLiteSave.h"
