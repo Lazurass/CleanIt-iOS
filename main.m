@@ -12051,6 +12051,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
     [super viewDidLoad];
     self.title = WQVerbatim(@"About CleanIt");
     self.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
+    self.view.tintColor = wq_theme_accent();
 
     UIScrollView *scroll = [UIScrollView new];
     scroll.translatesAutoresizingMaskIntoConstraints = NO;
@@ -12102,7 +12103,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
     [stack addArrangedSubview:summary];
 
     UIView *card = [UIView new];
-    card.backgroundColor = UIColor.secondarySystemGroupedBackgroundColor;
+    card.backgroundColor = [wq_theme_accent() colorWithAlphaComponent:0.10];
     card.layer.cornerRadius = 18;
     UIStackView *details = [[UIStackView alloc] init];
     details.axis = UILayoutConstraintAxisVertical;
@@ -12132,7 +12133,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
         [button setTitle:title forState:UIControlStateNormal];
         button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
         button.contentHorizontalAlignment = UIControlContentHorizontalAlignmentCenter;
-        button.backgroundColor = UIColor.tertiarySystemGroupedBackgroundColor;
+        button.backgroundColor = [wq_theme_accent() colorWithAlphaComponent:0.10];
         button.layer.cornerRadius = 13;
         [button.heightAnchor constraintEqualToConstant:48].active = YES;
         [button addAction:[UIAction actionWithHandler:^(__unused UIAction *action) {
