@@ -89,6 +89,9 @@ EXPECTED_BUNDLE_ID=$(plist_value CFBundleIdentifier Info.plist)
 EXPECTED_VERSION=$(plist_value CFBundleShortVersionString Info.plist)
 EXPECTED_BUILD=$(plist_value CFBundleVersion Info.plist)
 EXPECTED_MINIMUM_OS=$(plist_value MinimumOSVersion Info.plist)
+EXPECTED_EXECUTABLE=$(plist_value CFBundleExecutable Info.plist)
+[[ "$EXPECTED_EXECUTABLE" == "WQFiles" ]] || \
+    fail "Info.plist CFBundleExecutable '$EXPECTED_EXECUTABLE' does not match built executable WQFiles"
 # The default signature keeps the App Group needed by worse_query. For hotd0g
 # the app also needs com.apple.developer.siri: sign with a Siri-enabled
 # profile and WQ_ENTITLEMENTS=entitlements-hotd0g.plist (or add the same key in
@@ -224,7 +227,9 @@ codesign -f -s - --generate-entitlement-der --entitlements "$ENTITLEMENTS" "$APP
 
 validate_app() {
     local app_path=$1
-    [[ -x "$app_path/WQFiles" ]] || fail "missing executable in $app_path"
+    [[ -x "$app_path/$EXPECTED_EXECUTABLE" ]] || fail "missing executable '$EXPECTED_EXECUTABLE' in $app_path"
+    [[ "$(plist_value CFBundleExecutable "$app_path/Info.plist")" == "$EXPECTED_EXECUTABLE" ]] || \
+        fail "packaged CFBundleExecutable does not match the built executable"
     [[ -f "$app_path/Info.plist" ]] || fail "missing Info.plist in $app_path"
     [[ -f "$app_path/Metadata.appintents/extract.actionsdata" ]] || fail "missing Shortcuts metadata in $app_path"
     check_shortcut_actions "$app_path"
@@ -248,15 +253,28 @@ validate_app() {
     codesign --verify --deep --strict "$app_path"
     local signed_entitlements_file signed_app_group
     signed_entitlements_file="$OUT/signed-entitlements.plist"
-    # codesign output location differs across macOS releases/tooling (stdout
-    # or stderr). Capture both, then keep only the XML plist for PlistBuddy.
-    codesign -d --entitlements :- "$app_path" >"$OUT/codesign-entitlements.raw" 2>&1 || \
+    # Explicitly request XML: codesign's default entitlement display is a
+    # human-readable representation, not an XML plist. Entitlements go to
+    # stdout; codesign's bundle metadata/diagnostics go to stderr.
+    if ! codesign --display --entitlements - --xml "$app_path" \
+        >"$signed_entitlements_file" 2>"$OUT/codesign-entitlements.stderr"; then
+        cat "$OUT/codesign-entitlements.stderr" >&2
         fail "unable to inspect signed entitlements"
-    sed -n '/^<?xml/,/^<\/plist>/p' "$OUT/codesign-entitlements.raw" >"$signed_entitlements_file"
-    if [[ ! -s "$signed_entitlements_file" ]]; then
-        sed -n '/^<plist/,/^<\/plist>/p' "$OUT/codesign-entitlements.raw" >"$signed_entitlements_file"
     fi
-    signed_app_group=$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.application-groups:0' "$signed_entitlements_file" 2>/dev/null || true)
+    if [[ ! -s "$signed_entitlements_file" ]]; then
+        cat "$OUT/codesign-entitlements.stderr" >&2
+        fail "codesign returned empty XML entitlements"
+    fi
+    if ! plutil -lint "$signed_entitlements_file" >/dev/null; then
+        cat "$signed_entitlements_file" >&2
+        cat "$OUT/codesign-entitlements.stderr" >&2
+        fail "codesign returned invalid XML entitlements"
+    fi
+    if ! signed_app_group=$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.application-groups:0' \
+        "$signed_entitlements_file" 2>"$OUT/plistbuddy-entitlements.stderr"); then
+        cat "$OUT/plistbuddy-entitlements.stderr" >&2
+        fail "signed entitlements do not contain the required App Group key"
+    fi
     [[ "$signed_app_group" == "$APP_GROUP" ]] || \
         fail "signed app App Group is '${signed_app_group:-missing}', expected $APP_GROUP"
 }
