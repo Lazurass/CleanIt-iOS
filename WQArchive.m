@@ -1,6 +1,6 @@
 //
 //  WQArchive.m
-//  WQ Files
+//  CleanIt
 //
 
 #import "WQArchive.h"
