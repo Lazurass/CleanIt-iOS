@@ -175,6 +175,8 @@ check_shortcut_actions "$APP"
 # PNGs; its CFBundleIcons replace the plain PNG list in Info.plist.
 ICON_CATALOG="$OUT/Icons.xcassets"
 mkdir -p "$ICON_CATALOG/AppIcon.appiconset"
+# Generate CleanIt's branded purple icon variants before compiling the asset catalog.
+swift "$ROOT/icons/src/generate_cleanit_icon.swift" "$ROOT/icons" || fail "could not generate CleanIt app icons"
 cp icons/AppIcon1024.png icons/AppIcon1024-dark.png icons/AppIcon1024-tinted.png "$ICON_CATALOG/AppIcon.appiconset/"
 cat > "$ICON_CATALOG/Contents.json" <<'JSON'
 { "info" : { "author" : "xcode", "version" : 1 } }
