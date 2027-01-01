@@ -34,7 +34,7 @@
 		</dict>
 	</array>
 	<key>CFBundleExecutable</key>
-	<string>WQFiles</string>
+	<string>CleanIt</string>
 	<key>CFBundleIcons</key>
 	<dict>
 		<key>CFBundlePrimaryIcon</key>
