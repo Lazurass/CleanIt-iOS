@@ -6,27 +6,17 @@
       "#020B24",
       "#062A6E"
     ],
-    "glows": [
-      "#1E7BFF9E",
-      "#00C2FF66",
-      "#2F6BFF55",
-      "#00E0FF3A"
-    ],
+    "glows": [],
     "accent": "#3FA9FF",
-    "card": "#0B2E6B33",
-    "plain": "#020B24"
+    "card": "#0A2348",
+    "plain": "#06152E"
   },
   "light": {
     "background": [
       "#EAF4FF",
       "#CFE6FF"
     ],
-    "glows": [
-      "#7FB8FF80",
-      "#7FE0FF60",
-      "#5AA9FF55",
-      "#9FD8FF40"
-    ],
+    "glows": [],
     "accent": "#0B6BFF"
   },
   "tiles": {
