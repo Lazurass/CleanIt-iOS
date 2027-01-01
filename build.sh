@@ -175,6 +175,10 @@ check_shortcut_actions "$APP"
 # PNGs; its CFBundleIcons replace the plain PNG list in Info.plist.
 ICON_CATALOG="$OUT/Icons.xcassets"
 mkdir -p "$ICON_CATALOG/AppIcon.appiconset"
+# CleanIt icon D ships as .b64 (text push); decode over the upstream PNGs.
+for icon in AppIcon1024 AppIcon1024-dark AppIcon1024-tinted; do
+    [[ -f "icons/$icon.png.b64" ]] && base64 -D -i "icons/$icon.png.b64" -o "icons/$icon.png"
+done
 cp icons/AppIcon1024.png icons/AppIcon1024-dark.png icons/AppIcon1024-tinted.png "$ICON_CATALOG/AppIcon.appiconset/"
 cat > "$ICON_CATALOG/Contents.json" <<'JSON'
 { "info" : { "author" : "xcode", "version" : 1 } }

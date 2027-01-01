@@ -1,0 +1,66 @@
+{
+  "name": "CleanIt Blue",
+  "author": "Lazurass",
+  "dark": {
+    "background": [
+      "#020B24",
+      "#062A6E"
+    ],
+    "glows": [
+      "#1E7BFF9E",
+      "#00C2FF66",
+      "#2F6BFF55",
+      "#00E0FF3A"
+    ],
+    "accent": "#3FA9FF",
+    "card": "#0B2E6B33",
+    "plain": "#020B24"
+  },
+  "light": {
+    "background": [
+      "#EAF4FF",
+      "#CFE6FF"
+    ],
+    "glows": [
+      "#7FB8FF80",
+      "#7FE0FF60",
+      "#5AA9FF55",
+      "#9FD8FF40"
+    ],
+    "accent": "#0B6BFF"
+  },
+  "tiles": {
+    "blue": [
+      "#6FC4FF",
+      "#0B6BFF"
+    ],
+    "sky": [
+      "#6FC4FF",
+      "#0B6BFF"
+    ],
+    "violet": [
+      "#6FC4FF",
+      "#0B6BFF"
+    ],
+    "indigo": [
+      "#6FC4FF",
+      "#0B6BFF"
+    ],
+    "mint": [
+      "#6FC4FF",
+      "#0B6BFF"
+    ],
+    "orange": [
+      "#6FC4FF",
+      "#0B6BFF"
+    ],
+    "amber": [
+      "#6FC4FF",
+      "#0B6BFF"
+    ],
+    "pink": [
+      "#6FC4FF",
+      "#0B6BFF"
+    ]
+  }
+}

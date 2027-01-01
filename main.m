@@ -127,6 +127,27 @@ static BOOL wq_show_item_counts(void)
 // list in the background, rows on screen first. Sizes are kept for ten
 // minutes, so going back and forth doesn't measure again.
 static NSString *const kWQShowFolderSizesPref = @"WQShowFolderSizes";
+// CleanIt: auto-clean (weekly), clean on low storage, last-cleaned record.
+static NSString *const kCleanItAutoCleanPref = @"CleanItAutoClean";
+static NSString *const kCleanItLowStoragePref = @"CleanItCleanOnLowStorage";
+static NSString *const kCleanItLastCleanedAtPref = @"CleanItLastCleanedAt";
+static NSString *const kCleanItLastCleanedBytesPref = @"CleanItLastCleanedBytes";
+static NSString *const kCleanItAutoCleanPendingPref = @"CleanItAutoCleanPending";
+static void wq_cleanit_storage(unsigned long long *freeBytes, unsigned long long *totalBytes)
+{
+    NSDictionary *attrs = [NSFileManager.defaultManager attributesOfFileSystemForPath:NSHomeDirectory() error:nil];
+    *freeBytes = [attrs[NSFileSystemFreeSize] unsignedLongLongValue];
+    *totalBytes = [attrs[NSFileSystemSize] unsignedLongLongValue];
+}
+static NSString *wq_cleanit_last_cleaned_line(void)
+{
+    NSDate *when = [NSUserDefaults.standardUserDefaults objectForKey:kCleanItLastCleanedAtPref];
+    if (![when isKindOfClass:NSDate.class]) return @"Never cleaned yet";
+    unsigned long long freed = (unsigned long long)[NSUserDefaults.standardUserDefaults integerForKey:kCleanItLastCleanedBytesPref];
+    NSString *date = [NSDateFormatter localizedStringFromDate:when dateStyle:NSDateFormatterMediumStyle timeStyle:NSDateFormatterShortStyle];
+    return freed ? [NSString stringWithFormat:@"Last cleaned %@ · freed %@", date, wq_size_text(freed)]
+                 : [NSString stringWithFormat:@"Last cleaned %@", date];
+}
 static const NSTimeInterval kWQFolderSizeMaxAge = 600;
 static NSString *const kWQFolderSizesFooter = @"Show Folder Sizes: shows how much space each folder takes, measured in the background with the folders on screen first. Every file below each folder is read for this, so large folders and App Data take a while. Sizes are kept for ten minutes; pull down to measure again.";
 static NSString *const kWQShortcutsFooter = @"Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere.";
@@ -10587,12 +10608,15 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     BOOL _healthRetryScheduled;
     NSDictionary *_reopenFolder;
     NSString *_availableVersion;
+    UILabel *_storageLine;
+    UILabel *_lastCleanedLine;
+    UIProgressView *_storageBar;
 }
 
 - (instancetype)init
 {
     if ((self = [super initWithNibName:nil bundle:nil])) {
-        self.title = WQLocalizedNullable(@"WQ Files");
+        self.title = WQVerbatim(@"CleanIt");
     }
     return self;
 }
@@ -10645,6 +10669,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
 {
     [super viewWillAppear:animated];
     [self rebuildFavorites];
+    [self refreshStorageCard];
 }
 
 - (void)viewDidAppear:(BOOL)animated
@@ -10670,6 +10695,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         _reopenFolder = last;
     [self checkForUpdate];
     [self runHealthCheck];
+    [self checkAutoClean];
 }
 
 - (void)buildInterface
@@ -10703,6 +10729,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
 
     [self buildHero];
     [_contentStack setCustomSpacing:20 afterView:_heroView];
+    [self buildStorageCard];
 
     _homeSections = [UIStackView new];
     [_contentStack addArrangedSubview:_homeSections];
@@ -10721,6 +10748,76 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
 
     _contentStack.spacing = 12;
     [_contentStack setCustomSpacing:22 afterView:[_contentStack.arrangedSubviews lastObject]];
+}
+
+- (void)buildStorageCard
+{
+    WQPrismGlassView *glass = [[WQPrismGlassView alloc] initWithRadius:26];
+    UILabel *title = [UILabel new];
+    title.text = WQVerbatim(@"Storage");
+    title.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    _storageLine = [UILabel new];
+    _storageLine.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle2];
+    _storageLine.adjustsFontForContentSizeCategory = YES;
+    _storageBar = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
+    _storageBar.progressTintColor = [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1];
+    _storageBar.trackTintColor = [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:0.18];
+    _lastCleanedLine = [UILabel new];
+    _lastCleanedLine.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
+    _lastCleanedLine.textColor = UIColor.secondaryLabelColor;
+    _lastCleanedLine.numberOfLines = 0;
+    UIButtonConfiguration *cfg = [UIButtonConfiguration filledButtonConfiguration];
+    cfg.attributedTitle = WQPrismButtonTitle(WQVerbatim(@"Quick Scan"));
+    cfg.image = [UIImage systemImageNamed:@"sparkles"];
+    cfg.imagePadding = 5;
+    cfg.cornerStyle = UIButtonConfigurationCornerStyleCapsule;
+    cfg.baseBackgroundColor = [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1];
+    __weak typeof(self) weakSelf = self;
+    UIButton *scan = [UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(__unused UIAction *a) {
+        [weakSelf openTab:2];
+    }]];
+    UIStackView *row = [[UIStackView alloc] initWithArrangedSubviews:@[_lastCleanedLine, scan]];
+    row.axis = UILayoutConstraintAxisHorizontal; row.spacing = 12; row.alignment = UIStackViewAlignmentCenter;
+    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[title, _storageLine, _storageBar, row]];
+    stack.axis = UILayoutConstraintAxisVertical; stack.spacing = 8;
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+    [glass.contentView addSubview:stack];
+    [NSLayoutConstraint activateConstraints:@[
+        [stack.topAnchor constraintEqualToAnchor:glass.contentView.topAnchor constant:16],
+        [stack.bottomAnchor constraintEqualToAnchor:glass.contentView.bottomAnchor constant:-16],
+        [stack.leadingAnchor constraintEqualToAnchor:glass.contentView.leadingAnchor constant:16],
+        [stack.trailingAnchor constraintEqualToAnchor:glass.contentView.trailingAnchor constant:-16],
+    ]];
+    [_contentStack addArrangedSubview:glass];
+    [self refreshStorageCard];
+}
+
+- (void)refreshStorageCard
+{
+    unsigned long long freeBytes = 0, totalBytes = 0;
+    wq_cleanit_storage(&freeBytes, &totalBytes);
+    _storageLine.text = totalBytes ? [NSString stringWithFormat:@"%@ free of %@", wq_size_text(freeBytes), wq_size_text(totalBytes)] : @"Storage unavailable";
+    _storageBar.progress = totalBytes ? (float)(totalBytes - freeBytes) / (float)totalBytes : 0;
+    _lastCleanedLine.text = wq_cleanit_last_cleaned_line();
+}
+
+// Auto Clean (weekly) / Clean on Low Storage (<10% free): checked once per
+// launch; opens the Cache Cleaner, which selects everything and asks first.
+- (void)checkAutoClean
+{
+    static BOOL checked;
+    if (checked) return;
+    checked = YES;
+    NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
+    unsigned long long freeBytes = 0, totalBytes = 0;
+    wq_cleanit_storage(&freeBytes, &totalBytes);
+    BOOL low = [d boolForKey:kCleanItLowStoragePref] && totalBytes && freeBytes * 10 < totalBytes;
+    NSDate *last = [d objectForKey:kCleanItLastCleanedAtPref];
+    BOOL due = [d boolForKey:kCleanItAutoCleanPref] &&
+        (![last isKindOfClass:NSDate.class] || -last.timeIntervalSinceNow > 7 * 24 * 3600);
+    if (!low && !due) return;
+    [d setBool:YES forKey:kCleanItAutoCleanPendingPref];
+    [self openTab:2];
 }
 
 - (void)buildHero
@@ -11127,13 +11224,13 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     version.textAlignment = NSTextAlignmentCenter;
 
     UIButtonConfiguration *linkCfg = [UIButtonConfiguration plainButtonConfiguration];
-    linkCfg.title = @"GitHub";
+    linkCfg.title = @"Lazurass";
     linkCfg.image = [UIImage systemImageNamed:@"chevron.left.forwardslash.chevron.right"];
     linkCfg.imagePadding = 4;
     linkCfg.buttonSize = UIButtonConfigurationSizeSmall;
     linkCfg.baseForegroundColor = UIColor.secondaryLabelColor;
     UIButton *github = [UIButton buttonWithConfiguration:linkCfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz"] options:@{} completionHandler:nil];
+        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/Lazurass"] options:@{} completionHandler:nil];
     }]];
 
     UIButtonConfiguration *xcfg = [UIButtonConfiguration plainButtonConfiguration];
@@ -12123,7 +12220,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
         return label;
     };
     [details addArrangedSubview:detail(WQVerbatim(@"Version"), wq_app_version_line())];
-    [details addArrangedSubview:detail(WQVerbatim(@"Forked from"), @"WQ Files by kolbicz")];
+    [details addArrangedSubview:detail(WQVerbatim(@"Forked from WQFiles"), @"by kolbicz")];
     [details addArrangedSubview:detail(WQVerbatim(@"License"), @"GPL-3.0-or-later")];
     [stack addArrangedSubview:card];
 
@@ -12140,8 +12237,30 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
         }] forControlEvents:UIControlEventTouchUpInside];
         return button;
     };
+    // Lazurass on GitHub: round pfp, tap opens the profile.
+    UIImageView *pfp = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"person.crop.circle.fill"]];
+    pfp.translatesAutoresizingMaskIntoConstraints = NO;
+    pfp.contentMode = UIViewContentModeScaleAspectFill;
+    pfp.layer.cornerRadius = 44;
+    pfp.clipsToBounds = YES;
+    pfp.tintColor = [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1];
+    [pfp.widthAnchor constraintEqualToConstant:88].active = YES;
+    [pfp.heightAnchor constraintEqualToConstant:88].active = YES;
+    [stack addArrangedSubview:pfp];
+    [pfp.centerXAnchor constraintEqualToAnchor:stack.centerXAnchor].active = YES;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        NSData *data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"https://github.com/Lazurass.png?size=176"]];
+        UIImage *image = data ? [UIImage imageWithData:data] : nil;
+        if (image) dispatch_async(dispatch_get_main_queue(), ^{ pfp.image = image; });
+    });
+    UILabel *dev = [UILabel new];
+    dev.text = @"Lazurass";
+    dev.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle3];
+    dev.textAlignment = NSTextAlignmentCenter;
+    [stack addArrangedSubview:dev];
+    [stack addArrangedSubview:linkButton(@"github.com/Lazurass", @"https://github.com/Lazurass")];
     [stack addArrangedSubview:linkButton(@"CleanIt on GitHub", @"https://github.com/Lazurass/CleanIt-iOS")];
-    [stack addArrangedSubview:linkButton(@"Upstream: WQ Files", @"https://github.com/kolbicz/WQFiles")];
+    [stack addArrangedSubview:linkButton(@"Forked from WQFiles", @"https://github.com/kolbicz/WQFiles")];
 }
 @end
 
@@ -12205,7 +12324,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
     // section 2: Access Route, Check hotd0g, Reset Access Cache (last, and
     // only where worse_query can run: it repairs worse_query's App Group cache)
     // section 0, row 11: Restore Windows, row 12: Load Apps Automatically
-    return section == 0 ? 13 : section == 1 ? 6 : section == 2 ? (wq_worse_query_supported_os() ? 3 : 2) : 1;
+    return section == 0 ? 15 : section == 1 ? 6 : section == 2 ? (wq_worse_query_supported_os() ? 3 : 2) : 1;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
@@ -12252,6 +12371,24 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
     }
     if (indexPath.section == 0 && (indexPath.row == 9 || indexPath.row == 10)) {
         wq_configure_shortcuts_row(cell, c, indexPath.row == 9);
+        return cell;
+    }
+    if (indexPath.section == 0 && (indexPath.row == 13 || indexPath.row == 14)) {
+        BOOL autoClean = indexPath.row == 13;
+        c.text = WQVerbatim(autoClean ? @"Auto Clean" : @"Clean on Low Storage");
+        c.secondaryText = WQVerbatim(autoClean ? @"Weekly, asks before cleaning" : @"When free space is under 10%");
+        c.image = [UIImage systemImageNamed:autoClean ? @"sparkles" : @"externaldrive.badge.exclamationmark"];
+        UISwitch *toggle = [UISwitch new];
+        toggle.onTintColor = [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1];
+        toggle.on = [defaults boolForKey:autoClean ? kCleanItAutoCleanPref : kCleanItLowStoragePref];
+        [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
+            [defaults setBool:((UISwitch *)action.sender).isOn
+                       forKey:autoClean ? kCleanItAutoCleanPref : kCleanItLowStoragePref];
+        }] forControlEvents:UIControlEventValueChanged];
+        cell.contentConfiguration = c;
+        cell.accessoryType = UITableViewCellAccessoryNone;
+        cell.accessoryView = toggle;
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
         return cell;
     }
     if (indexPath.section == 0 && indexPath.row == 12) {

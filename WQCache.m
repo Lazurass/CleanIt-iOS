@@ -732,6 +732,12 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     [self.tableView reloadData];
     [self updateButtons];
     if (self.navigationController) wq_set_tab_busy(self.navigationController, WQLocalizedNullable(@"Clean"), !_scanTask.running ? WQTabBusyNone : wq_scan_task_waiting(_scanTask) ? WQTabBusyWaiting : WQTabBusyRunning);
+    // Auto Clean / low storage asked on launch: scan done, select all, ask.
+    if (!_scanning && !_cleaning && _items.count &&
+        [NSUserDefaults.standardUserDefaults boolForKey:@"CleanItAutoCleanPending"]) {
+        [NSUserDefaults.standardUserDefaults removeObjectForKey:@"CleanItAutoCleanPending"];
+        [self cleanAll];
+    }
 }
 
 - (void)toggleScan
@@ -953,7 +959,11 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     UIBarButtonItem *select = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Select")
                                                                 menu:[UIMenu menuWithChildren:@[all, invert, none, large, [self minimumSizeMenu]]]];
     select.enabled = _items.count > 0;   // also when Minimum Size hides every row
-    NSMutableArray<UIBarButtonItem *> *bar = [NSMutableArray arrayWithObjects:clean, select, nil];
+    UIBarButtonItem *cleanAll = [[UIBarButtonItem alloc] initWithTitle:WQVerbatim(@"Clean All") style:UIBarButtonItemStylePlain
+                                                                 target:self action:@selector(cleanAll)];
+    cleanAll.enabled = hasEligible && !_cleanRequiresRescan;
+    cleanAll.tintColor = [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1];
+    NSMutableArray<UIBarButtonItem *> *bar = [NSMutableArray arrayWithObjects:clean, cleanAll, select, nil];
     // ⋯ → Delete Crash Logs, on their own and without touching the selection.
     // Only when the row is fully readable and holds something: a limited row
     // (a folder that didn't open) has nothing this could delete for sure.
@@ -1614,6 +1624,13 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     return selected;
 }
 
+// Clean All: select every eligible row, then the usual confirmation.
+- (void)cleanAll
+{
+    [self selectWhere:^BOOL(WQCacheItem *__unused it) { return YES; }];
+    [self confirmClean];
+}
+
 - (void)confirmClean
 {
     if (wq_refuse_if_deleting_off(self)) return;
@@ -1738,6 +1755,11 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
             if (validationFailure || cancelled) break;
         }
         wq_log(@"clean: freed %llu bytes, allOk=%d cancelled=%d", freed, allOk, cancelled);
+        if (freed > 0) {
+            NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
+            [d setObject:NSDate.date forKey:@"CleanItLastCleanedAt"];
+            [d setInteger:(NSInteger)freed forKey:@"CleanItLastCleanedBytes"];
+        }
         dispatch_async(dispatch_get_main_queue(), ^{
             self->_cleaning = NO;
             self->_cleanCancellation = nil;
