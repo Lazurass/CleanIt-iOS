@@ -1,65 +1,67 @@
 {
   "name": "CleanIt Blue",
   "author": "CleanIt",
+  "cardStyle": "vivid",
   "dark": {
     "background": [
-      "#080414",
-      "#18092D"
+      "#06152F",
+      "#030A1B"
     ],
     "glows": [
-      "#268BFF9E",
-      "#55B8FF66",
-      "#4C7DFF55",
-      "#168DEB3A"
+      "#087CFF66",
+      "#168BFF40",
+      "#1C5DCC38",
+      "#40B8FF24"
     ],
-    "accent": "#63B6FF",
-    "card": "#1A2A5C33",
-    "plain": "#05070F"
+    "accent": "#4DA3FF",
+    "card": "#102B4F99",
+    "plain": "#030A16"
   },
   "light": {
     "background": [
-      "#F7F1FF",
-      "#E9E0FF"
+      "#F1F7FF",
+      "#E2EEFF"
     ],
     "glows": [
-      "#8ACBFF80",
-      "#62B7FF60",
-      "#7BA8FF55",
-      "#3F91FF40"
+      "#4EA5FF35",
+      "#2E83FF24",
+      "#69C5FF28",
+      "#2A6DDB20"
     ],
-    "accent": "#258BFF"
+    "accent": "#0969DA",
+    "plain": "#F5F9FF"
   },
   "tiles": {
     "blue": [
-      "#7AC7FF",
-      "#1678E8"
+      "#55B7FF",
+      "#0757D8"
     ],
     "sky": [
-      "#7FE0FF",
-      "#1678C9"
+      "#8BE0FF",
+      "#0879D8"
     ],
     "violet": [
-      "#76B9FF",
-      "#286FD1"
+      "#7BC8FF",
+      "#1C68C9"
     ],
     "indigo": [
-      "#83C5FF",
-      "#245DB8"
+      "#7EB6FF",
+      "#194EA5"
     ],
     "mint": [
-      "#5FF0D0",
-      "#0FA88C"
+      "#67E8D0",
+      "#0C9B91"
     ],
     "orange": [
-      "#7FC4FF",
-      "#3570E8"
+      "#75B9FF",
+      "#2868D6"
     ],
     "amber": [
-      "#9FDCFF",
-      "#3A8FD9"
+      "#A0D8FF",
+      "#3285D6"
     ],
     "pink": [
-      "#9BD8FF",
+      "#8ACBFF",
       "#367BCB"
     ]
   }
