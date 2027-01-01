@@ -10120,7 +10120,8 @@ static void wq_cleanit_share_report(UIViewController *host)
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.collectionView.backgroundColor = UIColor.systemBackgroundColor;
+    wq_prism_install_background(self);
+    self.collectionView.backgroundColor = UIColor.clearColor;
     [self.collectionView registerClass:UICollectionViewCell.class forCellWithReuseIdentifier:@"c"];
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Finish" style:UIBarButtonItemStylePlain target:self action:@selector(finish)];
     [self refreshTitle];
@@ -10211,7 +10212,8 @@ static void wq_cleanit_share_report(UIViewController *host)
 {
     [super viewDidLoad];
     self.title = _video ? @"Video Swipe" : @"Photo Swipe";
-    self.view.backgroundColor = UIColor.systemBackgroundColor;
+    wq_prism_install_background(self);
+    self.view.backgroundColor = UIColor.clearColor;
     _queue = [NSMutableArray new]; _history = [NSMutableArray new];
     _progress = [UILabel new]; _progress.textAlignment = NSTextAlignmentCenter;
     _progress.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
@@ -10410,7 +10412,8 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.collectionView.backgroundColor = UIColor.systemBackgroundColor;
+    wq_prism_install_background(self);
+    self.collectionView.backgroundColor = UIColor.clearColor;
     [self.collectionView registerClass:UICollectionViewCell.class forCellWithReuseIdentifier:@"c"];
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc]
         initWithTitle:_mode == WQCleanItGridLivePhotos || _mode == WQCleanItGridConvertJPG ? @"Convert"
@@ -11055,6 +11058,9 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    wq_prism_install_background(self);
+    self.tableView.backgroundColor = UIColor.clearColor;
+    self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Delete"
         style:UIBarButtonItemStyleDone target:self action:@selector(deleteSelected)];
     self.navigationItem.rightBarButtonItem.tintColor = UIColor.systemRedColor;
@@ -11367,6 +11373,14 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
 {
     if ((self = [super initWithStyle:UITableViewStyleInsetGrouped])) self.title = @"More Tools";
     return self;
+}
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
+    wq_prism_install_background(self);
+    self.tableView.backgroundColor = UIColor.clearColor;
+    self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 }
 - (NSArray<NSArray<NSString *> *> *)rows
 {
@@ -13818,6 +13832,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     self.title = WQVerbatim(@"About CleanIt");
     self.view.backgroundColor = [UIColor colorWithRed:0.018 green:0.045 blue:0.11 alpha:1];
 
@@ -13966,6 +13981,10 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
+    wq_prism_install_background(self);
+    self.tableView.backgroundColor = UIColor.clearColor;
+    self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Done")
                                                                                style:UIBarButtonItemStylePlain
                                                                               target:self
@@ -15334,6 +15353,7 @@ static const NSTimeInterval kWQBottomBarDelay = 1.0;
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     _windows = [[WQWindowManager alloc] initWithTabs:self];
     gWQWindows = _windows;
     // The window in front, with its own four tabs (#121).
