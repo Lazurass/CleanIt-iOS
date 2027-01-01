@@ -1,6 +1,6 @@
 //
 //  WQMediaStream.m
-//  WQ Files
+//  CleanIt
 //
 
 #import "WQMediaStream.h"
