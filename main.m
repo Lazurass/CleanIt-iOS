@@ -10366,7 +10366,10 @@ static NSString *wq_cleanit_score_line(unsigned long long freeBytes, unsigned lo
     WQCleanItReviewViewController *review = [[WQCleanItReviewViewController alloc] initWithAssets:_queue];
     review.what = self.title;
     __weak typeof(self) weakSelf = self;
-    review.onFinish = ^(BOOL deleted) { if (deleted) { [weakSelf->_queue removeAllObjects]; } };
+    review.onFinish = ^(BOOL deleted) {
+        typeof(self) strongSelf = weakSelf;
+        if (deleted && strongSelf) { [strongSelf->_queue removeAllObjects]; }
+    };
     [self.navigationController pushViewController:review animated:YES];
 }
 @end
@@ -10825,7 +10828,7 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
                     export.outputFileType = AVFileTypeMPEG4;
                     export.shouldOptimizeForNetworkUse = YES;
                     [export exportAsynchronouslyWithCompletionHandler:^{
-                        if (export.status != AVAssetExportStatusCompleted) {
+                        if (export.status != AVAssetExportSessionStatusCompleted) {
                             [NSFileManager.defaultManager removeItemAtPath:path error:nil];
                             dispatch_semaphore_signal(sem); return;
                         }
@@ -11046,6 +11049,7 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
     _loading = YES;
     [self.tableView reloadData];
     __weak typeof(self) weakSelf = self;
+    NSArray<NSString *> *extensions = _extensions;
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         NSMutableArray<NSDictionary *> *found = [NSMutableArray new];
         NSArray<NSString *> *roots = @[
@@ -11055,9 +11059,8 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
             NSHomeDirectory(),
         ];
         __block NSUInteger visited = 0;
-        void (^walk)(NSString *, int) = nil;
-        __block void (^walkBlock)(NSString *, int);
-        walkBlock = ^(NSString *dir, int depth) {
+        __block __weak void (^weakWalk)(NSString *, int) = nil;
+        void (^walkBlock)(NSString *, int) = ^(NSString *dir, int depth) {
             if (depth > 6 || visited > 30000) return;
             for (NSString *name in wq_list(dir, nil) ?: @[]) {
                 if (++visited > 30000) return;
@@ -11067,16 +11070,16 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
                 if (S_ISDIR(st.st_mode)) {
                     NSString *lower = name.lowercaseString;
                     if ([lower isEqualToString:@"backups"] || [lower isEqualToString:@"appbackups"]) continue;
-                    walkBlock(path, depth + 1);
+                    if (weakWalk) weakWalk(path, depth + 1);
                 } else if (S_ISREG(st.st_mode) &&
-                           [weakSelf->_extensions containsObject:path.pathExtension.lowercaseString]) {
+                           [extensions containsObject:path.pathExtension.lowercaseString]) {
                     [found addObject:@{@"path": path, @"size": @((unsigned long long)st.st_size),
                                        @"modified": [NSDate dateWithTimeIntervalSince1970:st.st_mtime]}];
                 }
             }
         };
-        walk = walkBlock;
-        for (NSString *root in roots) walk(root, 0);
+        weakWalk = walkBlock;
+        for (NSString *root in roots) walkBlock(root, 0);
         [found sortUsingComparator:^NSComparisonResult(NSDictionary *a, NSDictionary *b) {
             unsigned long long x = [a[@"size"] unsignedLongLongValue], y = [b[@"size"] unsignedLongLongValue];
             return x < y ? NSOrderedDescending : x > y ? NSOrderedAscending : NSOrderedSame;
