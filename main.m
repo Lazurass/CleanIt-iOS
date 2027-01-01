@@ -12085,7 +12085,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
     [logo.widthAnchor constraintEqualToConstant:112].active = YES;
     [logo.heightAnchor constraintEqualToConstant:112].active = YES;
     [stack addArrangedSubview:logo];
-    logo.centerXAnchor.constraintEqualToAnchor(stack.centerXAnchor).active = YES;
+    [logo.centerXAnchor constraintEqualToAnchor:stack.centerXAnchor].active = YES;
 
     UILabel *name = [UILabel new];
     name.text = @"CleanIt";
@@ -12134,7 +12134,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
         button.contentHorizontalAlignment = UIControlContentHorizontalAlignmentCenter;
         button.backgroundColor = UIColor.tertiarySystemGroupedBackgroundColor;
         button.layer.cornerRadius = 13;
-        button.heightAnchor.constraintEqualToConstant(48).active = YES;
+        [button.heightAnchor constraintEqualToConstant:48].active = YES;
         [button addAction:[UIAction actionWithHandler:^(__unused UIAction *action) {
             [UIApplication.sharedApplication openURL:[NSURL URLWithString:url] options:@{} completionHandler:nil];
         }] forControlEvents:UIControlEventTouchUpInside];
