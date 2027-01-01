@@ -10799,7 +10799,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     text.alignment = UIStackViewAlignmentLeading;
     text.spacing = 8;
 
-    WQPrismIconTile *shield = [[WQPrismIconTile alloc] initWithSymbol:@"sparkles" tone:@"violet" size:58];
+    WQPrismIconTile *shield = [[WQPrismIconTile alloc] initWithSymbol:@"sparkles" tone:@"blue" size:58];
     [shield setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
 
     UIStackView *row = [[UIStackView alloc] initWithArrangedSubviews:@[text, shield]];
