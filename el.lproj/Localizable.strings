@@ -9,6 +9,7 @@
 "Restore failed" = "Η επαναφορά απέτυχε";
 "Restore recovery" = "Επαναφορά ανάκτησης";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "Κοντέινερ";
 "Tools" = "Εργαλεία";
 "App Data" = "Δεδομένα εφαρμογών";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "Μπορούν να κοινοποιηθούν μόνο κανονικά αρχεία.";
 "Symbolic link" = "Συμβολικός σύνδεσμος";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "Το CleanIt δεν ακολουθεί συμβολικούς συνδέσμους για προβολή, κοινοποίηση ή επεξεργασία.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "Το CleanIt δεν ακολουθεί συμβολικούς συνδέσμους για προβολή, κοινοποίηση ή επεξεργασία.";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "Το CleanIt δεν ακολουθεί συμβολικούς συνδέσμους για προβολή, κοινοποίηση ή επεξεργασία. Χρησιμοποιήστε την επιλογή Αντιγραφή διαδρομής για να ανοίξετε ρητά τον προορισμό.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "Το CleanIt δεν ακολουθεί συμβολικούς συνδέσμους για προβολή, κοινοποίηση ή επεξεργασία. Χρησιμοποιήστε την επιλογή Αντιγραφή διαδρομής για να ανοίξετε ρητά τον προορισμό.";
 "Symbolic links are not followed for viewing, sharing or editing." = "Οι συμβολικοί σύνδεσμοι δεν ακολουθούνται για προβολή, κοινοποίηση ή επεξεργασία.";
 "Delete backups?" = "Να διαγραφούν τα αντίγραφα ασφαλείας;";
 "Delete backup?" = "Να διαγραφεί το αντίγραφο ασφαλείας;";
@@ -539,8 +542,10 @@
 "Not Now" = "Όχι τώρα";
 "Start Scan" = "Έναρξη σάρωσης";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "Για να εμφανιστεί το %@, το CleanIt πρέπει να ελέγξει μία φορά κάθε αρχείο σε αυτήν τη συσκευή: %@ αρχεία, %@.\n\nΑυτό απαιτείται μόνο την πρώτη φορά· οι επόμενες σαρώσεις ελέγχουν μόνο νέα αρχεία και διαρκούν λίγα δευτερόλεπτα.\n\nΚρατήστε το CleanIt ανοιχτό κατά τη σάρωση.";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "Για να εμφανιστεί το %@, το CleanIt πρέπει να ελέγξει μία φορά κάθε αρχείο σε αυτήν τη συσκευή: %@ αρχεία, %@.\n\nΑυτό απαιτείται μόνο την πρώτη φορά· οι επόμενες σαρώσεις ελέγχουν μόνο νέα αρχεία και διαρκούν λίγα δευτερόλεπτα.\n\nΚρατήστε το CleanIt ανοιχτό κατά τη σάρωση.";
 "Scanning all files" = "Σάρωση όλων των αρχείων";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "Το iOS δεν επιτρέπει στο CleanIt να εμφανίζει απευθείας αυτούς τους φακέλους, γι' αυτό ελέγχει μία φορά κάθε αρχείο σε αυτήν τη συσκευή. Αυτό είναι αργό μόνο την πρώτη φορά: οι επόμενες σαρώσεις ελέγχουν μόνο νέα αρχεία.\n\nΚρατήστε το CleanIt ανοιχτό. Η μετάβαση σε άλλη εφαρμογή ή το κλείδωμα της οθόνης θέτει τη σάρωση σε παύση.";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "Το iOS δεν επιτρέπει στο CleanIt να εμφανίζει απευθείας αυτούς τους φακέλους, γι' αυτό ελέγχει μία φορά κάθε αρχείο σε αυτήν τη συσκευή. Αυτό είναι αργό μόνο την πρώτη φορά: οι επόμενες σαρώσεις ελέγχουν μόνο νέα αρχεία.\n\nΚρατήστε το CleanIt ανοιχτό. Η μετάβαση σε άλλη εφαρμογή ή το κλείδωμα της οθόνης θέτει τη σάρωση σε παύση.";
 "Starting…" = "Εκκίνηση…";
 "Hide" = "Απόκρυψη";
 "Stop Scan" = "Διακοπή σάρωσης";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "Αντιγραφή αναγνωριστικού bundle";
 "%@ of data" = "%@ δεδομένων";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "Το CleanIt δεν διαθέτει App Group, επομένως δεν μπορεί να ανοίξει φακέλους άλλων εφαρμογών. Υπογράψτε το ξανά με εργαλείο που διατηρεί το δικαίωμα App Group (δείτε την ενότητα υπογραφής στο README).";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "Το CleanIt δεν διαθέτει App Group, επομένως δεν μπορεί να ανοίξει φακέλους άλλων εφαρμογών. Υπογράψτε το ξανά με εργαλείο που διατηρεί το δικαίωμα App Group (δείτε την ενότητα υπογραφής στο README).";
 "Save in progress" = "Η αποθήκευση βρίσκεται σε εξέλιξη";
 "Wait for the current save to finish before leaving or making more changes." = "Περιμένετε να ολοκληρωθεί η τρέχουσα αποθήκευση πριν αποχωρήσετε ή κάνετε άλλες αλλαγές.";
 "Discard changes?" = "Να απορριφθούν οι αλλαγές;";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "οι στόχοι cache που σαρώθηκαν είναι ελλιπείς";
 "the app container identity or ancestry is unavailable" = "η ταυτότητα ή η προέλευση του κοντέινερ εφαρμογής δεν είναι διαθέσιμη";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
 "0 KB" = "0 KB";
 "Discard" = "Απόρριψη";
 "%@ · %@ · no identifier" = "%@ · %@ · χωρίς αναγνωριστικό";
@@ -751,6 +758,7 @@
 "There is no complete backup of %@ to restore." = "Δεν υπάρχει πλήρες αντίγραφο ασφαλείας του %@ για επαναφορά.";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "Επιλεγμένα: %lu. Η επιλογή και όλο το περιεχόμενό της θα διαγραφούν οριστικά. Η ενέργεια δεν αναιρείται.";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "Ενεργοποιήστε την επιλογή Να επιτρέπεται η διαγραφή στην αρχική οθόνη του CleanIt για διαγραφή ή εκκαθάριση.";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "Ενεργοποιήστε την επιλογή Να επιτρέπεται η διαγραφή στην αρχική οθόνη του CleanIt για διαγραφή ή εκκαθάριση.";
 
 /* 0.9.1: offloaded apps, Import as Backup, Keep Data Before Restore */
 " · offloaded" = " · αποφορτωμένη";
@@ -779,7 +787,9 @@
 "Language" = "Γλώσσα";
 "System Default" = "Προεπιλογή συστήματος";
 "Restart WQ Files" = "Επανεκκίνηση CleanIt";
+"Restart CleanIt" = "Επανεκκίνηση CleanIt";
 "The new language is used the next time WQ Files starts." = "Η νέα γλώσσα θα χρησιμοποιηθεί την επόμενη φορά που θα ξεκινήσει το CleanIt.";
+"The new language is used the next time CleanIt starts." = "Η νέα γλώσσα θα χρησιμοποιηθεί την επόμενη φορά που θα ξεκινήσει το CleanIt.";
 "Later" = "Αργότερα";
 "Quit Now" = "Έξοδος τώρα";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "Άλλαξαν %lld γραμμές στο αντίγραφο. Η αποθήκευση στην οθόνη της βάσης δεδομένων τις εγγράφει στην εφαρμογή.";
@@ -825,6 +835,7 @@
 "Continue" = "Συνέχεια";
 "Continue Anyway" = "Συνέχεια ούτως ή άλλως";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Η επιλογή Συνέχεια ούτως ή άλλως ανοίγει το CleanIt στην τρέχουσα κατάστασή του: οι λίστες μπορεί να είναι κενές ή λανθασμένες και δεν πρέπει να γίνει επαναφορά ή διαγραφή με βάση αυτές.";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Η επιλογή Συνέχεια ούτως ή άλλως ανοίγει το CleanIt στην τρέχουσα κατάστασή του: οι λίστες μπορεί να είναι κενές ή λανθασμένες και δεν πρέπει να γίνει επαναφορά ή διαγραφή με βάση αυτές.";
 "Continue Anyway?" = "Συνέχεια ούτως ή άλλως;";
 "Copy Original Path" = "Αντιγραφή αρχικής διαδρομής";
 "Delete All" = "Διαγραφή όλων";
@@ -852,12 +863,15 @@
 "They can't be found on this device (see Log for the reason)." = "Δεν είναι δυνατό να βρεθούν σε αυτήν τη συσκευή (δείτε το Αρχείο καταγραφής για τον λόγο).";
 "Try Again" = "Δοκιμή ξανά";
 "WQ Files can't work properly here" = "Το CleanIt δεν μπορεί να λειτουργήσει σωστά εδώ";
+"CleanIt can't work properly here" = "Το CleanIt δεν μπορεί να λειτουργήσει σωστά εδώ";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "Το CleanIt σταμάτησε εδώ αντί να εμφανίσει κενές ή λανθασμένες λίστες. Μια νέα έκδοση iOS μπορεί να αποκλείσει την πρόσβασή του στο sandbox· στείλτε το Αρχείο καταγραφής μαζί με το μοντέλο της συσκευής και την έκδοση iOS.";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "Το CleanIt σταμάτησε εδώ αντί να εμφανίσει κενές ή λανθασμένες λίστες. Μια νέα έκδοση iOS μπορεί να αποκλείσει την πρόσβασή του στο sandbox· στείλτε το Αρχείο καταγραφής μαζί με το μοντέλο της συσκευής και την έκδοση iOS.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "Το iOS %@ δεν έχει δοκιμαστεί με αυτήν την έκδοση του CleanIt.";
 "iOS version" = "Έκδοση iOS";
 "Reset Access Cache" = "Επαναφορά cache πρόσβασης";
 "Reset Access Cache?" = "Επαναφορά cache πρόσβασης;";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Μια άλλη εφαρμογή που μοιράζεται το App Group του CleanIt (για παράδειγμα, μία που υπογράφηκε με το ίδιο εργαλείο) μπορεί να αφήσει τον φάκελο cache σε κατάσταση που αποκλείει την πρόσβαση στο sandbox. Αυτό τον επαναφέρει· δεν διαγράφεται τίποτα.";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Μια άλλη εφαρμογή που μοιράζεται το App Group του CleanIt (για παράδειγμα, μία που υπογράφηκε με το ίδιο εργαλείο) μπορεί να αφήσει τον φάκελο cache σε κατάσταση που αποκλείει την πρόσβαση στο sandbox. Αυτό τον επαναφέρει· δεν διαγράφεται τίποτα.";
 "Reset" = "Επαναφορά";
 "Reset failed" = "Η επαναφορά απέτυχε";
 "The App Group is missing." = "Λείπει το App Group.";
@@ -959,7 +973,9 @@
 "Reopen Last Folder" = "Εκ νέου άνοιγμα τελευταίου φακέλου";
 "Check for Updates" = "Έλεγχος για ενημερώσεις";
 "WQ Files %@ is available" = "Το CleanIt %@ είναι διαθέσιμο";
+"CleanIt %@ is available" = "Το CleanIt %@ είναι διαθέσιμο";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Εκ νέου άνοιγμα τελευταίου φακέλου: το CleanIt ξεκινά στον φάκελο όπου βρισκόσασταν. Έλεγχος για ενημερώσεις: δύο φορές την ημέρα το CleanIt διαβάζει τη δημόσια λίστα εκδόσεων στο GitHub και εμφανίζει ειδοποίηση όταν κυκλοφορεί νέα έκδοση· δεν αποστέλλονται πληροφορίες για τη συσκευή σας.";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Εκ νέου άνοιγμα τελευταίου φακέλου: το CleanIt ξεκινά στον φάκελο όπου βρισκόσασταν. Έλεγχος για ενημερώσεις: δύο φορές την ημέρα το CleanIt διαβάζει τη δημόσια λίστα εκδόσεων στο GitHub και εμφανίζει ειδοποίηση όταν κυκλοφορεί νέα έκδοση· δεν αποστέλλονται πληροφορίες για τη συσκευή σας.";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "Το CleanIt δεν έχει αυτήν τη στιγμή πρόσβαση στα δεδομένα της εφαρμογής (%@). Δεν δημιουργήθηκε αντίγραφο ασφαλείας· δοκιμάστε ξανά.";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "Ο φάκελος δεδομένων της εφαρμογής δεν περιέχει ούτε Documents ούτε Library, επομένως δεν υπάρχει κάτι για δημιουργία αντιγράφου ασφαλείας.";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "Αυτό το αντίγραφο ασφαλείας είναι κενό (δημιουργήθηκε όταν το CleanIt δεν είχε πρόσβαση στην εφαρμογή). Η επαναφορά του θα διέγραφε τα δεδομένα της εφαρμογής, επομένως δεν άλλαξε τίποτα.";
@@ -976,12 +992,14 @@
 "New Design" = "Νέα σχεδίαση";
 "Troubleshooting" = "Αντιμετώπιση προβλημάτων";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "Επαναφορά cache πρόσβασης: χρησιμοποιήστε την όταν οι φάκελοι παραμένουν κενοί ή ο έλεγχος εκκίνησης αναφέρει αποτυχία πρόσβασης στο sandbox. Επιδιορθώνει τον φάκελο cache του ίδιου του CleanIt στο App Group του· δεν διαγράφεται τίποτα.";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "Επαναφορά cache πρόσβασης: χρησιμοποιήστε την όταν οι φάκελοι παραμένουν κενοί ή ο έλεγχος εκκίνησης αναφέρει αποτυχία πρόσβασης στο sandbox. Επιδιορθώνει τον φάκελο cache του ίδιου του CleanIt στο App Group του· δεν διαγράφεται τίποτα.";
 "Access Cache Reset" = "Η cache πρόσβασης επαναφέρθηκε";
 "The access cache was repaired. If folders still stay empty, send the Log." = "Η cache πρόσβασης επιδιορθώθηκε. Αν οι φάκελοι παραμένουν κενοί, στείλτε το Αρχείο καταγραφής.";
 "Plain Background" = "Απλό φόντο";
 "Plain Background: a plain black (or white) background instead of the colored one." = "Απλό φόντο: απλό μαύρο (ή λευκό) φόντο αντί για το έγχρωμο.";
 "No access" = "Δεν υπάρχει πρόσβαση";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "Αυτό το στοιχείο ανήκει στο %@ (λειτουργία %o). Το CleanIt εκτελείται ως mobile (uid %d) και δεν μπορεί να το ανοίξει· καμία εφαρμογή χωρίς root δεν μπορεί.";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "Αυτό το στοιχείο ανήκει στο %@ (λειτουργία %o). Το CleanIt εκτελείται ως mobile (uid %d) και δεν μπορεί να το ανοίξει· καμία εφαρμογή χωρίς root δεν μπορεί.";
 "iOS %@ isn't supported" = "Το iOS %@ δεν υποστηρίζεται";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "Το CleanIt απαιτεί iOS 26 ή 27. Η παράκαμψη sandbox που χρησιμοποιεί υπάρχει μόνο σε αυτές τις εκδόσεις, επομένως σε αυτήν την έκδοση όλοι οι φάκελοι παραμένουν κλειστοί.\n\nΣτα iOS 17 και 18, το Cyanide μπορεί να περιηγηθεί σε αυτούς τους φακέλους.";
 "Cyanide on GitHub" = "Cyanide στο GitHub";
@@ -1097,6 +1115,7 @@
 "Custom Inspector" = "Προσαρμοσμένος επιθεωρητής";
 "Custom Inspector…" = "Προσαρμοσμένος επιθεωρητής…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Οι προσαρμοσμένοι επιθεωρητές είναι μικρά προγράμματα JavaScript που εμφανίζουν τα περιεχόμενα ενός αρχείου με τον τρόπο που θέλετε. Τοποθετήστε έναν φάκελο ανά επιθεωρητή (manifest.json και inspect.js) στον φάκελο Inspectors του CleanIt, ο οποίος είναι επίσης προσβάσιμος από την εφαρμογή Αρχεία. Το README στο GitHub περιγράφει τη μορφή.";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Οι προσαρμοσμένοι επιθεωρητές είναι μικρά προγράμματα JavaScript που εμφανίζουν τα περιεχόμενα ενός αρχείου με τον τρόπο που θέλετε. Τοποθετήστε έναν φάκελο ανά επιθεωρητή (manifest.json και inspect.js) στον φάκελο Inspectors του CleanIt, ο οποίος είναι επίσης προσβάσιμος από την εφαρμογή Αρχεία. Το README στο GitHub περιγράφει τη μορφή.";
 "Fix the inspector's script, then tap to run it again." = "Διορθώστε το σενάριο του επιθεωρητή και πατήστε για να το εκτελέσετε ξανά.";
 "From the inspector in %@. Tap a value to copy it." = "Από τον επιθεωρητή στο %@. Πατήστε μια τιμή για να την αντιγράψετε.";
 "Inspectors" = "Επιθεωρητές";
@@ -1149,6 +1168,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "Πάντα επιλογή: επιλέγεται μετά από κάθε σάρωση και με την Επιλογή όλων, όπως οι cache. Μη αυτόματη επιλογή: το επιλέγετε κάθε φορά. Μπορείτε να το αλλάξετε αργότερα πατώντας παρατεταμένα το στοιχείο στην Εκκαθάριση cache.\n\nΠροσθέστε μόνο ό,τι μπορεί να αποχωριστεί η εφαρμογή: οτιδήποτε διατηρεί εκεί (πρόχειρα, λήψεις, συνδέσεις) χάνεται μετά την εκκαθάριση.";
 "App Store Icons" = "Εικονίδια App Store";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "Εικονίδια App Store: το iOS συχνά δεν επιτρέπει στο CleanIt να διαβάσει τα εικονίδια άλλων εφαρμογών. Όταν είναι ενεργό, το CleanIt τα ζητά από το App Store της Apple, στέλνοντας στην Apple τα αναγνωριστικά των εφαρμογών σας μαζί με την περιοχή και τις προτιμώμενες γλώσσες σας. Για μια εφαρμογή με sideload, αγγίξτε την παρατεταμένα και χρησιμοποιήστε «Επιλογή εικονιδίου».";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "Εικονίδια App Store: το iOS συχνά δεν επιτρέπει στο CleanIt να διαβάσει τα εικονίδια άλλων εφαρμογών. Όταν είναι ενεργό, το CleanIt τα ζητά από το App Store της Apple, στέλνοντας στην Apple τα αναγνωριστικά των εφαρμογών σας μαζί με την περιοχή και τις προτιμώμενες γλώσσες σας. Για μια εφαρμογή με sideload, αγγίξτε την παρατεταμένα και χρησιμοποιήστε «Επιλογή εικονιδίου».";
 "Another app is using this file and has locked it. Quit that app and try again." = "Μια άλλη εφαρμογή χρησιμοποιεί και έχει κλειδώσει αυτό το αρχείο. Κλείστε εκείνη την εφαρμογή και δοκιμάστε ξανά.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "Δεν άλλαξε: το %@ ανήκει στην ίδια βάση δεδομένων SQLite που χρησιμοποιεί μια άλλη εφαρμογή. Τα αρχεία της αλλάζουν μόνο μαζί. Κλείστε εκείνη την εφαρμογή και δοκιμάστε ξανά.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "Δεν άλλαξε: το %@ της ίδιας βάσης δεδομένων SQLite απέτυχε και τα αρχεία της αλλάζουν μόνο μαζί.";
@@ -1166,6 +1186,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "Οι Συντομεύσεις δεν μπορούν να διαβάζουν αρχεία. Ενεργοποιήστε την επιλογή Να επιτρέπεται στις Συντομεύσεις η ανάγνωση αρχείων στις ρυθμίσεις του CleanIt.";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "Οι Συντομεύσεις δεν μπορούν να αλλάζουν αρχεία. Ενεργοποιήστε την επιλογή Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων στις ρυθμίσεις του CleanIt.";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Ανάγνωση και αλλαγή αρχείων από τις Συντομεύσεις: Το CleanIt προσθέτει ενέργειες στην εφαρμογή Συντομεύσεις. Εκτελούνται χωρίς να ανοίγει το CleanIt και χωρίς ερώτηση. Η ανάγνωση επιτρέπει σε συντομεύσεις και αυτοματισμούς να εμφανίζουν φακέλους και αντίγραφα ασφαλείας και να παίρνουν αρχεία από τα δεδομένα οποιασδήποτε εφαρμογής. Η αλλαγή τούς επιτρέπει να αντιγράφουν, να μετακινούν, να μετονομάζουν, να αποθηκεύουν και να διαγράφουν αρχεία, να καθαρίζουν την κρυφή μνήμη εφαρμογών και να δημιουργούν και να επαναφέρουν αντίγραφα ασφαλείας εφαρμογών· η διαγραφή και ο καθαρισμός χρειάζονται επίσης το Να επιτρέπεται η διαγραφή. Ενεργοποιήστε τις μόνο αν εκτελείτε συντομεύσεις που εμπιστεύεστε: μια συντόμευση που μπορεί να διαβάζει αρχεία μπορεί και να τα στείλει οπουδήποτε.";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Ανάγνωση και αλλαγή αρχείων από τις Συντομεύσεις: Το CleanIt προσθέτει ενέργειες στην εφαρμογή Συντομεύσεις. Εκτελούνται χωρίς να ανοίγει το CleanIt και χωρίς ερώτηση. Η ανάγνωση επιτρέπει σε συντομεύσεις και αυτοματισμούς να εμφανίζουν φακέλους και αντίγραφα ασφαλείας και να παίρνουν αρχεία από τα δεδομένα οποιασδήποτε εφαρμογής. Η αλλαγή τούς επιτρέπει να αντιγράφουν, να μετακινούν, να μετονομάζουν, να αποθηκεύουν και να διαγράφουν αρχεία, να καθαρίζουν την κρυφή μνήμη εφαρμογών και να δημιουργούν και να επαναφέρουν αντίγραφα ασφαλείας εφαρμογών· η διαγραφή και ο καθαρισμός χρειάζονται επίσης το Να επιτρέπεται η διαγραφή. Ενεργοποιήστε τις μόνο αν εκτελείτε συντομεύσεις που εμπιστεύεστε: μια συντόμευση που μπορεί να διαβάζει αρχεία μπορεί και να τα στείλει οπουδήποτε.";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "Επιλέξτε ένα αρχείο ZIP ή Apps Manager .adbk ή έναν φάκελο που περιέχει Documents ή Library.";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "Δεν βρέθηκε εφαρμογή με αυτό το αναγνωριστικό. Χρησιμοποιήστε την Αντιγραφή αναγνωριστικού bundle στις Εφαρμογές ή στην Εκκαθάριση cache για να το λάβετε.";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "Αυτός ο φάκελος δεν μπορεί να μετακινηθεί ή να μετονομαστεί: περιέχει δεδομένα εφαρμογής ή συστήματος.";
@@ -1180,6 +1201,7 @@
 "Enter three octal digits, like 644 or 755." = "Εισαγάγετε τρία οκταδικά ψηφία, όπως 644 ή 755.";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "Η εκτέλεση επιτρέπει το άνοιγμα ενός φακέλου. Μόνο ο κάτοχος ενός στοιχείου μπορεί να αλλάξει τα δικαιώματά του.";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "Χωρίς δικαιώματα ανάγνωσης και εγγραφής για τον κάτοχο (και εκτέλεσης για έναν φάκελο), η εφαρμογή στην οποία ανήκει και το CleanIt ενδέχεται να μην μπορούν πλέον να το χρησιμοποιήσουν. Να γίνει η αλλαγή ούτως ή άλλως;";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "Χωρίς δικαιώματα ανάγνωσης και εγγραφής για τον κάτοχο (και εκτέλεσης για έναν φάκελο), η εφαρμογή στην οποία ανήκει και το CleanIt ενδέχεται να μην μπορούν πλέον να το χρησιμοποιήσουν. Να γίνει η αλλαγή ούτως ή άλλως;";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "Τα δικαιώματα αυτού του φακέλου δεν μπορούν να αλλάξουν: περιέχει δεδομένα εφαρμογής ή συστήματος.";
 "Only the permissions of files and folders can be changed." = "Μπορούν να αλλάξουν μόνο τα δικαιώματα αρχείων και φακέλων.";
 "The item changed while its permissions were being changed." = "Το στοιχείο άλλαξε κατά την αλλαγή των δικαιωμάτων του.";
@@ -1203,6 +1225,7 @@
 "Release Notes" = "Σημειώσεις έκδοσης";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Η εφαρμογή συνέχισε να αλλάζει τα αρχεία της κατά την αντιγραφή. Κλείστε την σύροντάς την έξω από την εναλλαγή εφαρμογών, περιμένετε λίγο και δοκιμάστε ξανά.";
 "WQ Files Quit Unexpectedly" = "Το CleanIt τερματίστηκε απρόσμενα";
+"CleanIt Quit Unexpectedly" = "Το CleanIt τερματίστηκε απρόσμενα";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "Το CleanIt παρουσίασε σφάλμα κατά την τελευταία εκτέλεση. Η αναφορά σφάλματος βρίσκεται στο αρχείο καταγραφής. Επισυνάψτε την σε μια αναφορά προβλήματος στο GitHub για να βοηθήσετε στη διόρθωση της αιτίας.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Επιλέξτε ένα αντίγραφο ομάδας εφαρμογών που κοινοποιήθηκε από το CleanIt: το αρχείο ZIP ή τον αποσυμπιεσμένο φάκελο.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Περιέχει πολλά αντίγραφα ομάδων εφαρμογών (%@). Επιλέξτε έναν από αυτούς τους φακέλους.";
@@ -1348,7 +1371,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "Η υπηρεσία Συντομεύσεις Siri, μέσω της οποίας λειτουργεί το hotd0g, αποσύνδεσε το CleanIt, και η υπογραφή αυτής της εγκατάστασης δεν έχει application-identifier, το οποίο η υπηρεσία χρειάζεται τουλάχιστον στο iOS 16 και 17 (το TrollStore διατηρεί τα δικαιώματα του ίδιου του IPA, και το CleanIt.ipa δεν έχει). Εγκαταστήστε το CleanIt-trollstore.tipa από την έκδοση με το TrollStore· τα δεδομένα σας παραμένουν.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "Η υπηρεσία Συντομεύσεις Siri, μέσω της οποίας λειτουργεί το hotd0g, αποκρίνεται μόνο σε εφαρμογές που έχει καταχωρίσει το iOS, και το iOS δεν έχει ακόμη καμία εγγραφή για το CleanIt (%@). Επανεκκινήστε τη συσκευή· σε συσκευή με jailbreak, το καταχωρίζει και το uicache.";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "Με το hotd0g, το CleanIt φτάνει σε δεδομένα εφαρμογών, επεκτάσεων, υπηρεσιών και App Group και στο Media κάτω από το /var/mobile. Σε iOS 18 και παλαιότερες εκδόσεις, η πρόσβαση στο Library (/var/mobile/Library) απορρίπτεται. Τα Δεδομένα συστήματος, οι Ομάδες συστήματος και άλλοι φάκελοι κάτω από το /var/containers δεν είναι προσβάσιμοι.";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "Με το hotd0g, το CleanIt φτάνει σε δεδομένα εφαρμογών, επεκτάσεων, υπηρεσιών και App Group και στο Media κάτω από το /var/mobile. Σε iOS 18 και παλαιότερες εκδόσεις, η πρόσβαση στο Library (/var/mobile/Library) απορρίπτεται. Τα Δεδομένα συστήματος, οι Ομάδες συστήματος και άλλοι φάκελοι κάτω από το /var/containers δεν είναι προσβάσιμοι.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Η υπηρεσία Συντομεύσεις Siri, μέσω της οποίας λειτουργεί το hotd0g, δεν αποκρίνεται. Επανεκκινήστε τη συσκευή και ανοίξτε ξανά το CleanIt. Σε συσκευή με jailbreak, ο τερματισμός του siriactionsd (για παράδειγμα με το CocoaTop) έχει το ίδιο αποτέλεσμα: ξεκινά ξανά με την επόμενη σύνδεση.";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Η υπηρεσία Συντομεύσεις Siri, μέσω της οποίας λειτουργεί το hotd0g, δεν αποκρίνεται. Επανεκκινήστε τη συσκευή και ανοίξτε ξανά το CleanIt. Σε συσκευή με jailbreak, ο τερματισμός του siriactionsd (για παράδειγμα με το CocoaTop) έχει το ίδιο αποτέλεσμα: ξεκινά ξανά με την επόμενη σύνδεση.";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "Διαφυγές από το sandbox: worse_query από @forcequitOS και hotd0g από @lost_fnm";
 "Prefer hotd0g" = "Προτίμηση hotd0g";
 "worse_query only" = "Μόνο worse_query";
@@ -1366,14 +1391,17 @@
 "%@\n\nSee Log for details." = "%@\n\nΔείτε το Log για λεπτομέρειες.";
 "Using worse_query" = "Χρήση του worse_query";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "Το hotd0g δεν μπόρεσε να εμφανίσει τους φακέλους χωρίς φορέα, οπότε το CleanIt συνεχίζει να χρησιμοποιεί το worse_query, το οποίο ήδη λειτουργεί εδώ.";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "Το hotd0g δεν μπόρεσε να εμφανίσει τους φακέλους χωρίς φορέα, οπότε το CleanIt συνεχίζει να χρησιμοποιεί το worse_query, το οποίο ήδη λειτουργεί εδώ.";
 "Testing hotd0g" = "Δοκιμή του hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Σύνδεση με το Siri Shortcuts και προβολή των φακέλων εφαρμογών…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Επιλέξτε οποιονδήποτε φάκελο στην «Στο iPhone μου». Το CleanIt αποθηκεύει τον σελιδοδείκτη FileProvider για το hotd0g· ο ίδιος ο φάκελος δεν διαβάζεται, δεν αντιγράφεται και δεν αλλάζει. Χρειάζεται να το επαναλάβετε μόνο αν ο αποθηκευμένος σελιδοδείκτης πάψει να λειτουργεί.";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Επιλέξτε οποιονδήποτε φάκελο στην «Στο iPhone μου». Το CleanIt αποθηκεύει τον σελιδοδείκτη FileProvider για το hotd0g· ο ίδιος ο φάκελος δεν διαβάζεται, δεν αντιγράφεται και δεν αλλάζει. Χρειάζεται να το επαναλάβετε μόνο αν ο αποθηκευμένος σελιδοδείκτης πάψει να λειτουργεί.";
 "Choose Folder" = "Επιλογή φακέλου";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Το επιλεγμένο στοιχείο δεν παρείχε σελιδοδείκτη FileProvider. Επιλέξτε φάκελο στην «Στο iPhone μου» ή άλλον πάροχο αρχείων. Δείτε το Log για λεπτομέρειες.";
 "hotd0g Still Can't Connect" = "Το hotd0g εξακολουθεί να μην μπορεί να συνδεθεί";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Ο φορέας αποθηκεύτηκε, αλλά το hotd0g δεν μπόρεσε να εμφανίσει έναν φάκελο: %@\n\nΔείτε το Log για λεπτομέρειες.";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Έλεγχος hotd0g: ελέγχει αν το hotd0g μπορεί να ανοίξει τους φακέλους των εφαρμογών. Το CleanIt ρυθμίζει μόνο του το hotd0g και ζητά φάκελο μόνο αν αυτό αποτύχει.";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "Έλεγχος hotd0g: ελέγχει αν το hotd0g μπορεί να ανοίξει τους φακέλους των εφαρμογών. Το CleanIt ρυθμίζει μόνο του το hotd0g και ζητά φάκελο μόνο αν αυτό αποτύχει.";
 "%@. The previous data was put back.%@" = "%@. Τα προηγούμενα δεδομένα επαναφέρθηκαν.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, και η επαναφορά των προηγούμενων δεδομένων απέτυχε επίσης (%@). Βρίσκονται στο αντίγραφο ασφαλείας %@· δείτε το Αρχείο καταγραφής.%@";
 "%@ Some selected backups may still exist." = "%@ Ορισμένα επιλεγμένα αντίγραφα ασφαλείας μπορεί να υπάρχουν ακόμη.";
@@ -1389,6 +1417,7 @@
 "Flow" = "Ροή";
 "Minimal" = "Μινιμαλιστικό";
 "WQ Files requires iOS 15 or later." = "Το CleanIt απαιτεί iOS 15 ή νεότερο.";
+"CleanIt requires iOS 15 or later." = "Το CleanIt απαιτεί iOS 15 ή νεότερο.";
 "no FileProvider carrier" = "δεν υπάρχει φορέας FileProvider";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "δεν υπάρχει φορέας FileProvider και η απλή διαδρομή σελιδοδείκτη απορρίπτεται σε αυτή τη έκδοση iOS";
 "failed" = "Απέτυχε";
@@ -1419,6 +1448,7 @@
 "Search this folder and subfolders" = "Αναζήτηση σε φάκελο και υποφακέλους";
 "Show in Folder" = "Εμφάνιση στον φάκελο";
 "Update to WQ Files %@" = "Ενημέρωση σε CleanIt %@";
+"Update to CleanIt %@" = "Ενημέρωση σε CleanIt %@";
 "Install with TrollStore" = "Εγκατάσταση με TrollStore";
 "Download in Browser" = "Λήψη στο πρόγραμμα περιήγησης";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Η «Εγκατάσταση με TrollStore» απαιτεί ενεργό σχήμα URL στις ρυθμίσεις του TrollStore· αλλιώς το iOS ανοίγει την εφαρμογή Μεγεθυντικός φακός. Η «Λήψη στο πρόγραμμα περιήγησης» αποθηκεύει το .tipa για άνοιγμα στο TrollStore.";
@@ -1439,6 +1469,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Δεν είναι δυνατή η επιλογή φακέλου";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "Το iOS αρνήθηκε να ανοίξει την επιλογή φακέλου: το εργαλείο που εγκατέστησε το CleanIt αλλάζει τον τρόπο επιλογής αρχείων, και αυτή η αλλαγή δεν λειτουργεί για φακέλους. Εγκαταστήστε το CleanIt χωρίς αυτή την επιλογή εισαγωγής αρχείων ή ενεργοποιήστε το Fix File Import στο LiveContainer.";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "Το iOS αρνήθηκε να ανοίξει την επιλογή φακέλου: το εργαλείο που εγκατέστησε το CleanIt αλλάζει τον τρόπο επιλογής αρχείων, και αυτή η αλλαγή δεν λειτουργεί για φακέλους. Εγκαταστήστε το CleanIt χωρίς αυτή την επιλογή εισαγωγής αρχείων ή ενεργοποιήστε το Fix File Import στο LiveContainer.";
 "%@ was removed from the Cache Cleaner" = "Το %@ αφαιρέθηκε από την Εκκαθάριση cache";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "Μόνο ανάγνωση: η XML θα στρογγυλοποιούσε τις ημερομηνίες στο δευτερόλεπτο. Επεξεργαστείτε το στον επεξεργαστή plist.";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Δεν διαγράφηκε: το %@ περιέχει αλλαγές της βάσης δεδομένων SQLite %@ που δεν είναι ακόμη σε αυτήν. Διαγράψτε αντί γι’ αυτό το %@: τα αρχεία της διαγράφονται και επαναφέρονται μαζί.";
@@ -1462,6 +1493,7 @@
 "Windows with unsaved changes stay open." = "Τα παράθυρα με μη αποθηκευμένες αλλαγές μένουν ανοιχτά.";
 "Restore Windows" = "Επαναφορά παραθύρων";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Επαναφορά παραθύρων: όλα τα ανοιχτά παράθυρα επιστρέφουν όταν το CleanIt ξεκινά ξανά. Όταν είναι απενεργοποιημένο, επιστρέφει μόνο το μπροστινό παράθυρο, και μόνο με το «Εκ νέου άνοιγμα τελευταίου φακέλου».";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Επαναφορά παραθύρων: όλα τα ανοιχτά παράθυρα επιστρέφουν όταν το CleanIt ξεκινά ξανά. Όταν είναι απενεργοποιημένο, επιστρέφει μόνο το μπροστινό παράθυρο, και μόνο με το «Εκ νέου άνοιγμα τελευταίου φακέλου».";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Δεν εισήχθη: το %@ έχει μείνει εδώ από παλαιότερη βάση SQLite με όνομα %@, και το SQLite θα το διάβαζε ως μέρος του εισαγόμενου αρχείου. Εισαγάγετε το αρχείο με άλλο όνομα.";
 "Edit Order…" = "Αλλαγή σειράς…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Η μεταφόρτωση απέτυχε: η σύνδεση χάθηκε. Κρατήστε το CleanIt ανοιχτό και στην οθόνη μέχρι να ολοκληρωθεί η μεταφόρτωση.";
@@ -1491,11 +1523,13 @@
 "Rename Backup…" = "Μετονομασία αντιγράφου ασφαλείας…";
 "Rename which backup?" = "Ποιο αντίγραφο ασφαλείας θέλετε να μετονομάσετε;";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Αλλάζει μόνο το όνομα που εμφανίζεται στο CleanIt. Αφήστε το κενό για να εμφανίζεται ξανά το αρχικό όνομα.";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "Αλλάζει μόνο το όνομα που εμφανίζεται στο CleanIt. Αφήστε το κενό για να εμφανίζεται ξανά το αρχικό όνομα.";
 "Save to Files…" = "Αποθήκευση στα Αρχεία…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Παραλείφθηκαν: %lu. Αυτά τα στοιχεία δεν ήταν δυνατό να διαβαστούν ή είναι σύνδεσμοι ή ειδικά αρχεία.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Αυτό ανήκει στη βιβλιοθήκη φωτογραφιών, μουσικής ή ήχων κλήσης σας. Η διαγραφή του εδώ μπορεί να καταστρέψει τη βιβλιοθήκη. Αν γίνεται, διαγράψτε το από την εφαρμογή Φωτογραφίες ή Μουσική.";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Τα δικαιώματα αυτού του στοιχείου (λειτουργία %03o) δεν το επιτρέπουν, αλλά μπορείτε να τα αλλάξετε: αγγίξτε παρατεταμένα το στοιχείο και μετά %@ → %@ → %03o.";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Τα δικαιώματα αυτού του στοιχείου (λειτουργία %03o) δεν επιτρέπουν στο CleanIt να το ανοίξει. Το CleanIt μπορεί να τα αλλάξει σε %03o και να το ανοίξει. Η εφαρμογή στην οποία ανήκει μπορεί να τα έχει ορίσει σκόπιμα.";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Τα δικαιώματα αυτού του στοιχείου (λειτουργία %03o) δεν επιτρέπουν στο CleanIt να το ανοίξει. Το CleanIt μπορεί να τα αλλάξει σε %03o και να το ανοίξει. Η εφαρμογή στην οποία ανήκει μπορεί να τα έχει ορίσει σκόπιμα.";
 "Change and Open" = "Αλλαγή και άνοιγμα";
 "Delete from Photos" = "Διαγραφή από τις Φωτογραφίες";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Αν διαγράψετε μόνο το αρχείο, η καταχώρισή του παραμένει στις Φωτογραφίες. Η επιλογή «Διαγραφή από τις Φωτογραφίες» μετακινεί το στοιχείο στα Πρόσφατα διαγραμμένα της εφαρμογής Φωτογραφίες και το iOS αφαιρεί το αρχείο περίπου 30 ημέρες αργότερα. Με τις Φωτογραφίες iCloud, διαγράφεται από όλες τις συσκευές σας.";
