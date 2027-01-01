@@ -1,6 +1,6 @@
 //
 //  WQPhotos.m
-//  WQ Files: Delete from Photos (#149)
+//  CleanIt: Delete from Photos (#149)
 //
 //  Deleting a file in DCIM leaves its entry and thumbnail in the Photos
 //  library. This deletes the library's item instead, which takes the file
@@ -59,7 +59,7 @@ static NSDictionary<NSString *, PHAsset *> *wq_photos_find(NSSet<NSString *> *ke
 static void wq_photos_ask_for_access(UIViewController *host)
 {
     UIAlertController *alert = wq_alert_controller(@"Cannot delete",
-        @"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos.",
+        @"To delete from Photos, CleanIt needs full access to your photo library. You can allow it in the Settings app, under CleanIt → Photos.",
         UIAlertControllerStyleAlert);
     [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
     [alert addAction:wq_alert_action(@"Settings", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
@@ -77,7 +77,7 @@ static void wq_photos_delete_found(UIViewController *host, NSArray<NSString *> *
         // plain alert is dropped then.
         void (^reportMissing)(void) = ^{
             if (!missing.count) return;
-            NSString *why = WQLocalized(@"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo.");
+            NSString *why = WQLocalized(@"CleanIt couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo.");
             wq_alert_kept(host, @"Cannot delete", WQVerbatim(keys.count == 1 ? why
                 : WQLocalizedFormat(@"Items not deleted: %lu of %lu.\n\n%@", (unsigned long)missing.count, (unsigned long)keys.count, why)));
         };
