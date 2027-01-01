@@ -12049,7 +12049,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.title = WQLocalizedNullable(@"About CleanIt");
+    self.title = WQVerbatim(@"About CleanIt");
     self.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
 
     UIScrollView *scroll = [UIScrollView new];
@@ -12094,7 +12094,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
     [stack addArrangedSubview:name];
 
     UILabel *summary = [UILabel new];
-    summary.text = WQLocalized(@"A powerful file browser, app data manager and cache cleaner for iOS.");
+    summary.text = WQVerbatim(@"A powerful file browser, app data manager and cache cleaner for iOS.");
     summary.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
     summary.textColor = UIColor.secondaryLabelColor;
     summary.textAlignment = NSTextAlignmentCenter;
@@ -12122,9 +12122,9 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
             attributes:@{ NSFontAttributeName: [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline], NSForegroundColorAttributeName: UIColor.labelColor }];
         return label;
     };
-    [details addArrangedSubview:detail(WQLocalized(@"Version"), wq_app_version_line())];
-    [details addArrangedSubview:detail(WQLocalized(@"Forked from"), @"WQ Files by kolbicz")];
-    [details addArrangedSubview:detail(WQLocalized(@"License"), @"GPL-3.0-or-later")];
+    [details addArrangedSubview:detail(WQVerbatim(@"Version"), wq_app_version_line())];
+    [details addArrangedSubview:detail(WQVerbatim(@"Forked from"), @"WQ Files by kolbicz")];
+    [details addArrangedSubview:detail(WQVerbatim(@"License"), @"GPL-3.0-or-later")];
     [stack addArrangedSubview:card];
 
     UIButton *(^linkButton)(NSString *, NSString *) = ^UIButton *(NSString *title, NSString *url) {
@@ -12346,7 +12346,7 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
         cell.accessoryType = UITableViewCellAccessoryNone;
         return cell;
     }
-    if (indexPath.section == 3) { c.text = WQLocalizedNullable(@"About CleanIt"); c.image = [UIImage systemImageNamed:@"info.circle"]; cell.contentConfiguration = c; cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator; return cell; }
+    if (indexPath.section == 3) { c.text = WQVerbatim(@"About CleanIt"); c.image = [UIImage systemImageNamed:@"info.circle"]; cell.contentConfiguration = c; cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator; return cell; }
     NSArray<NSString *> *titles = @[@"Language", @"Sharing Password", @"Inspectors", @"Excluded Apps", @"Log", @"Release Notes"];
     NSArray<NSString *> *symbols = @[@"globe", @"key", @"curlybraces", @"eye.slash", @"doc.plaintext", @"list.bullet.rectangle"];
     c.text = WQLocalizedNullable(titles[(NSUInteger)indexPath.row]);
