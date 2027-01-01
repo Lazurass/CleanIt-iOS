@@ -1,6 +1,6 @@
 //
 //  WQLocalization.m
-//  WQ Files
+//  CleanIt
 //
 
 #import "WQLocalization.h"
@@ -73,7 +73,10 @@ NSString *WQLanguageInUse(void)
 NSString *WQLocalized(NSString *key)
 {
     if (!key.length || WQIsVerbatim(key)) return key;
-    return [wq_strings_bundle() localizedStringForKey:key value:nil table:nil];
+    NSString *localized = [wq_strings_bundle() localizedStringForKey:key value:nil table:nil];
+    // The source project ships translations that still use its upstream name.
+    // Keep the CleanIt brand consistent without rewriting every translation.
+    return [localized stringByReplacingOccurrencesOfString:@"WQ Files" withString:@"CleanIt"];
 }
 
 NSString *WQLocalizedNullable(NSString *text)
@@ -88,7 +91,7 @@ NSString *WQLocalizedFormat(NSString *key, ...)
     NSString *format = WQLocalized(key);
     // A format from Localizable.stringsdict (a %#@…@ variable) picks its
     // plural form by the locale it's given: without one that is the device
-    // language, not the one picked in WQ Files. Only these get a locale, which
+    // language, not the one picked in CleanIt. Only these get a locale, which
     // also groups their numbers; other formats stay as they were.
     NSString *text = [format containsString:@"%#@"]
         ? [[NSString alloc] initWithFormat:format locale:[NSLocale localeWithLocaleIdentifier:WQLanguageInUse()] arguments:args]
