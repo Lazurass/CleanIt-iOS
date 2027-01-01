@@ -197,6 +197,11 @@ class DeclaredTypeTests(unittest.TestCase):
 
 
 class StagedBuildTests(unittest.TestCase):
+    def test_cleanit_icon_generator_is_used(self):
+        generator = ROOT / "icons" / "src" / "generate_cleanit_icon.swift"
+        self.assertTrue(generator.is_file())
+        self.assertIn("generate_cleanit_icon.swift", BUILD.read_text())
+
     def test_info_plist_executable_matches_built_binary(self):
         with (ROOT / "Info.plist").open("rb") as plist_file:
             info = plistlib.load(plist_file)
