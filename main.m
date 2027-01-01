@@ -9938,6 +9938,7 @@ static BOOL wq_startup_checked;
 static BOOL gHealthFailed;
 static void wq_apply_design(void);
 static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
+static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSString *path));
 
 // MARK: - CleanIt v2: Photo Swipe + photo cleaners + tools
 static UIColor *wq_cleanit_blue(void) { return [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1]; }
@@ -10062,8 +10063,8 @@ static NSString *wq_cleanit_score_line(unsigned long long freeBytes, unsigned lo
         wq_size_text(lifetime), wq_cleanit_forecast_line()];
 }
 
-// Storage alerts: notify at >=90% full, at most once a day. Checked on
-// Home appearance and in background fetch (iOS decides when that runs).
+// Storage alerts: notify at >=90% full, at most once a day. Checked at
+// launch and on Home appearance (no background fetch).
 static void wq_cleanit_check_storage_alert(void)
 {
     NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
@@ -16553,16 +16554,10 @@ static BOOL wq_full_scan_has_background_time(void)
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)options
 {
-    (void)options;
-    [application setMinimumBackgroundFetchInterval:UIApplicationBackgroundFetchIntervalMinimum];
-    return YES;
-}
-
-- (void)application:(UIApplication *)application performFetchWithCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler
-{
     (void)application;
+    (void)options;
     wq_cleanit_check_storage_alert();
-    completionHandler(UIBackgroundFetchResultNewData);
+    return YES;
 }
 
 - (UISceneConfiguration *)application:(UIApplication *)application
