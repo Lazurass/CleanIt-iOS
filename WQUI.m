@@ -1636,12 +1636,12 @@ WQPrismPalette *wq_prism_palette(BOOL dark)
     if (dark) {
         p.baseTop = [UIColor colorWithRed:0.020 green:0.012 blue:0.055 alpha:1];
         p.baseBottom = [UIColor colorWithRed:0.065 green:0.025 blue:0.145 alpha:1];
-        p.glows = @[[UIColor colorWithRed:0.48 green:0.20 blue:1.0 alpha:0.60], [UIColor colorWithRed:0.72 green:0.38 blue:1.0 alpha:0.48],
-                    [UIColor colorWithRed:0.95 green:0.24 blue:0.68 alpha:0.28], [UIColor colorWithRed:0.36 green:0.32 blue:1.0 alpha:0.22]];
+        p.glows = @[[UIColor colorWithRed:0.12 green:0.48 blue:1.0 alpha:0.60], [UIColor colorWithRed:0.28 green:0.68 blue:1.0 alpha:0.48],
+                    [UIColor colorWithRed:0.18 green:0.72 blue:1.0 alpha:0.28], [UIColor colorWithRed:0.12 green:0.38 blue:0.92 alpha:0.22]];
     } else {
         p.baseTop = [UIColor colorWithRed:0.97 green:0.94 blue:1.0 alpha:1];
         p.baseBottom = [UIColor colorWithRed:0.91 green:0.86 blue:1.0 alpha:1];
-        p.glows = @[[UIColor colorWithRed:0.73 green:0.56 blue:1.0 alpha:0.48], [UIColor colorWithRed:0.90 green:0.62 blue:1.0 alpha:0.38],
+        p.glows = @[[UIColor colorWithRed:0.50 green:0.72 blue:1.0 alpha:0.48], [UIColor colorWithRed:0.28 green:0.56 blue:0.96 alpha:0.38],
                     [UIColor colorWithRed:1.0 green:0.63 blue:0.86 alpha:0.28], [UIColor colorWithRed:1.0 green:0.72 blue:0.84 alpha:0.24]];
     }
     return p;
