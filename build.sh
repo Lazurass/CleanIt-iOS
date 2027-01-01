@@ -220,7 +220,7 @@ if [[ -n "$BUILD_COMMIT" ]]; then
     /usr/libexec/PlistBuddy -c "Add :WQBuildCommit string $BUILD_COMMIT" "$APP/Info.plist" >/dev/null
 fi
 plutil -convert binary1 "$APP/Info.plist"
-codesign -f -s - --entitlements "$ENTITLEMENTS" "$APP"
+codesign -f -s - --generate-entitlement-der --entitlements "$ENTITLEMENTS" "$APP"
 
 validate_app() {
     local app_path=$1
@@ -246,11 +246,13 @@ validate_app() {
     (( binary_sdk_number >= $(sdk_number "$MINIMUM_SDK_STAMP") )) || \
         fail "the binary names SDK $binary_sdk, older than $MINIMUM_SDK_STAMP: not full screen on the iPhone Duo"
     codesign --verify --deep --strict "$app_path"
-    local signed_entitlements
-    signed_entitlements=$(codesign -d --entitlements :- "$app_path" 2>&1) || \
+    local signed_entitlements_file signed_app_group
+    signed_entitlements_file="$OUT/signed-entitlements.plist"
+    codesign -d --entitlements :- "$app_path" >"$signed_entitlements_file" 2>/dev/null || \
         fail "unable to inspect signed entitlements"
-    [[ "$signed_entitlements" == *"$APP_GROUP"* ]] || \
-        fail "signed app is missing required App Group $APP_GROUP"
+    signed_app_group=$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.application-groups:0' "$signed_entitlements_file" 2>/dev/null || true)
+    [[ "$signed_app_group" == "$APP_GROUP" ]] || \
+        fail "signed app App Group is '${signed_app_group:-missing}', expected $APP_GROUP"
 }
 
 # Package to a same-directory temporary sibling, then validate the actual ZIP
