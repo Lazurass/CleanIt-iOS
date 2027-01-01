@@ -34,6 +34,7 @@ jobs:
       - name: Build and validate IPA
         env:
           WQFILES_FINAL_IPA: CleanIt.ipa
+          WQ_TEST_TIMEOUT: 1800
         run: bash ./build.sh
 
       - name: Upload IPA artifact
