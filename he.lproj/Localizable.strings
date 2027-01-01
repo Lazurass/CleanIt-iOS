@@ -9,6 +9,7 @@
 "Restore failed" = "השחזור נכשל";
 "Restore recovery" = "שחזור התאוששות";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "מכולות";
 "Tools" = "כלים";
 "App Data" = "נתוני אפליקציה";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "ניתן לשתף רק קבצים רגילים.";
 "Symbolic link" = "קישור סמלי";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "CleanIt אינו עוקב אחר קישורים סמליים לצורך הצגה, שיתוף או עריכה.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "CleanIt אינו עוקב אחר קישורים סמליים לצורך הצגה, שיתוף או עריכה.";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt אינו עוקב אחר קישורים סמליים לצורך הצגה, שיתוף או עריכה. השתמש בהעתקת נתיב כדי לפתוח במפורש את היעד.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt אינו עוקב אחר קישורים סמליים לצורך הצגה, שיתוף או עריכה. השתמש בהעתקת נתיב כדי לפתוח במפורש את היעד.";
 "Symbolic links are not followed for viewing, sharing or editing." = "לא עוקבים אחר קישורים סמליים לצורך הצגה, שיתוף או עריכה.";
 "Delete backups?" = "למחוק גיבויים?";
 "Delete backup?" = "למחוק את הגיבוי?";
@@ -539,8 +542,10 @@
 "Not Now" = "לא עכשיו";
 "Start Scan" = "התחלת סריקה";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "כדי להציג את %@, על CleanIt לבדוק פעם אחת כל קובץ במכשיר הזה: %@ קבצים, %@.\n\nהדבר נדרש רק בפעם הראשונה; סריקות מאוחרות יותר בודקות רק קבצים חדשים ונמשכות שניות.\n\nהשאר את CleanIt פתוח במהלך הסריקה.";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "כדי להציג את %@, על CleanIt לבדוק פעם אחת כל קובץ במכשיר הזה: %@ קבצים, %@.\n\nהדבר נדרש רק בפעם הראשונה; סריקות מאוחרות יותר בודקות רק קבצים חדשים ונמשכות שניות.\n\nהשאר את CleanIt פתוח במהלך הסריקה.";
 "Scanning all files" = "סורק את כל הקבצים";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "iOS אינו מאפשר ל־CleanIt להציג ישירות את רשימת התיקיות האלה, ולכן הוא בודק פעם אחת כל קובץ במכשיר. הפעולה איטית רק בפעם הראשונה: סריקות מאוחרות יותר בודקות רק קבצים חדשים.\n\nהשאר את CleanIt פתוח. מעבר לאפליקציה אחרת או נעילת המסך משהים את הסריקה.";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "iOS אינו מאפשר ל־CleanIt להציג ישירות את רשימת התיקיות האלה, ולכן הוא בודק פעם אחת כל קובץ במכשיר. הפעולה איטית רק בפעם הראשונה: סריקות מאוחרות יותר בודקות רק קבצים חדשים.\n\nהשאר את CleanIt פתוח. מעבר לאפליקציה אחרת או נעילת המסך משהים את הסריקה.";
 "Starting…" = "מתחיל…";
 "Hide" = "הסתרה";
 "Stop Scan" = "עצירת סריקה";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "העתקת מזהה Bundle";
 "%@ of data" = "%@ מהנתונים";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "ל־CleanIt אין App Group ולכן הוא אינו יכול לפתוח תיקיות של אפליקציות אחרות. חתום עליו מחדש באמצעות כלי ששומר על App Group (ראה Signing בקובץ README).";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "ל־CleanIt אין App Group ולכן הוא אינו יכול לפתוח תיקיות של אפליקציות אחרות. חתום עליו מחדש באמצעות כלי ששומר על App Group (ראה Signing בקובץ README).";
 "Save in progress" = "השמירה מתבצעת";
 "Wait for the current save to finish before leaving or making more changes." = "המתן לסיום השמירה הנוכחית לפני יציאה או ביצוע שינויים נוספים.";
 "Discard changes?" = "להשליך את השינויים?";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "יעדי המטמון שנסרקו אינם מלאים";
 "the app container identity or ancestry is unavailable" = "זהות מכולת האפליקציה או שרשרת המקור שלה אינן זמינות";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
 "0 KB" = "0 KB";
 "Discard" = "השלכה";
 "%@ · %@ · no identifier" = "%@ · %@ · ללא מזהה";
@@ -751,6 +758,7 @@
 "There is no complete backup of %@ to restore." = "אין גיבוי מלא של %@ שניתן לשחזר.";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "נבחרו: %lu. הפריטים שנבחרו וכל תוכנם יימחקו לצמיתות. אי אפשר לבטל את הפעולה.";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "הפעל את אפשר מחיקה במסך הפתיחה של CleanIt כדי למחוק, לנקות או לרוקן.";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "הפעל את אפשר מחיקה במסך הפתיחה של CleanIt כדי למחוק, לנקות או לרוקן.";
 
 /* 0.9.1: offloaded apps, Import as Backup, Keep Data Before Restore */
 " · offloaded" = " · הוסרה מהמערכת";
@@ -779,7 +787,9 @@
 "Language" = "שפה";
 "System Default" = "ברירת מחדל של המערכת";
 "Restart WQ Files" = "הפעלה מחדש של CleanIt";
+"Restart CleanIt" = "הפעלה מחדש של CleanIt";
 "The new language is used the next time WQ Files starts." = "השפה החדשה תשמש בפעם הבאה ש־CleanIt יופעל.";
+"The new language is used the next time CleanIt starts." = "השפה החדשה תשמש בפעם הבאה ש־CleanIt יופעל.";
 "Later" = "מאוחר יותר";
 "Quit Now" = "יציאה עכשיו";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "%lld שורות השתנו בעותק. לחיצה על Save במסך מסד הנתונים תכתוב אותן לאפליקציה.";
@@ -825,6 +835,7 @@
 "Continue" = "המשך";
 "Continue Anyway" = "המשך בכל זאת";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "המשך בכל זאת פותח את CleanIt במצבו הנוכחי: הרשימות עלולות להיות ריקות או שגויות, ואין לשחזר או למחוק דבר על סמך המידע שבהן.";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "המשך בכל זאת פותח את CleanIt במצבו הנוכחי: הרשימות עלולות להיות ריקות או שגויות, ואין לשחזר או למחוק דבר על סמך המידע שבהן.";
 "Continue Anyway?" = "להמשיך בכל זאת?";
 "Copy Original Path" = "העתקת הנתיב המקורי";
 "Delete All" = "מחיקת הכול";
@@ -852,12 +863,15 @@
 "They can't be found on this device (see Log for the reason)." = "לא ניתן למצוא אותן במכשיר הזה (יש לעיין ביומן כדי לראות את הסיבה).";
 "Try Again" = "נסה שוב";
 "WQ Files can't work properly here" = "CleanIt אינו יכול לפעול כאן כראוי";
+"CleanIt can't work properly here" = "CleanIt אינו יכול לפעול כאן כראוי";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt נעצר כאן במקום להציג רשימות ריקות או שגויות. גרסת iOS חדשה עלולה לחסום את גישת ה־Sandbox שלו; שלח את היומן יחד עם דגם המכשיר וגרסת iOS.";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt נעצר כאן במקום להציג רשימות ריקות או שגויות. גרסת iOS חדשה עלולה לחסום את גישת ה־Sandbox שלו; שלח את היומן יחד עם דגם המכשיר וגרסת iOS.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ לא נבדק עם גרסה זו של CleanIt.";
 "iOS version" = "גרסת iOS";
 "Reset Access Cache" = "איפוס מטמון הגישה";
 "Reset Access Cache?" = "לאפס את מטמון הגישה?";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "אפליקציה אחרת שמשתפת את App Group של CleanIt (למשל אפליקציה שנחתמה באותו כלי) עלולה להשאיר את תיקיית המטמון שלה במצב שחוסם גישה ל־Sandbox. פעולה זו מחזירה אותה למצב תקין; דבר לא נמחק.";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "אפליקציה אחרת שמשתפת את App Group של CleanIt (למשל אפליקציה שנחתמה באותו כלי) עלולה להשאיר את תיקיית המטמון שלה במצב שחוסם גישה ל־Sandbox. פעולה זו מחזירה אותה למצב תקין; דבר לא נמחק.";
 "Reset" = "איפוס";
 "Reset failed" = "האיפוס נכשל";
 "The App Group is missing." = "ה־App Group חסרה.";
@@ -959,7 +973,9 @@
 "Reopen Last Folder" = "פתיחה מחדש של התיקייה האחרונה";
 "Check for Updates" = "בדיקת עדכונים";
 "WQ Files %@ is available" = "CleanIt %@ זמין";
+"CleanIt %@ is available" = "CleanIt %@ זמין";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "פתיחה מחדש של התיקייה האחרונה: CleanIt יתחיל בתיקייה שבה היית. בדיקת עדכונים: פעמיים ביום CleanIt קורא את רשימת הגרסאות הציבורית ב־GitHub ומציג הודעה כשגרסה חדשה זמינה; לא נשלח מידע על המכשיר שלך.";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "פתיחה מחדש של התיקייה האחרונה: CleanIt יתחיל בתיקייה שבה היית. בדיקת עדכונים: פעמיים ביום CleanIt קורא את רשימת הגרסאות הציבורית ב־GitHub ומציג הודעה כשגרסה חדשה זמינה; לא נשלח מידע על המכשיר שלך.";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "ל־CleanIt אין כרגע גישה לנתוני האפליקציה (%@). לא נוצר גיבוי; נסה שוב.";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "תיקיית הנתונים של האפליקציה אינה מכילה Documents או Library ולכן אין מה לגבות.";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "הגיבוי הזה ריק (הוא נוצר בזמן של־CleanIt לא הייתה גישה לאפליקציה). שחזורו ימחק את נתוני האפליקציה ולכן לא בוצע שינוי.";
@@ -976,12 +992,14 @@
 "New Design" = "עיצוב חדש";
 "Troubleshooting" = "פתרון בעיות";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "איפוס מטמון הגישה: השתמש בו כאשר התיקיות נשארות ריקות או שבדיקת ההפעלה מדווחת על כשל בגישה ל־Sandbox. הפעולה מתקנת את תיקיית המטמון של CleanIt בתוך ה־App Group שלו; דבר לא נמחק.";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "איפוס מטמון הגישה: השתמש בו כאשר התיקיות נשארות ריקות או שבדיקת ההפעלה מדווחת על כשל בגישה ל־Sandbox. הפעולה מתקנת את תיקיית המטמון של CleanIt בתוך ה־App Group שלו; דבר לא נמחק.";
 "Access Cache Reset" = "מטמון הגישה אופס";
 "The access cache was repaired. If folders still stay empty, send the Log." = "מטמון הגישה תוקן. אם התיקיות עדיין ריקות, שלח את היומן.";
 "Plain Background" = "רקע פשוט";
 "Plain Background: a plain black (or white) background instead of the colored one." = "רקע פשוט: רקע שחור (או לבן) אחיד במקום הרקע הצבעוני.";
 "No access" = "אין גישה";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "הפריט שייך ל־%@ (מצב %o). CleanIt פועל כ־mobile (uid %d) ואינו יכול לפתוח אותו; אף אפליקציה ללא root אינה יכולה לעשות זאת.";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "הפריט שייך ל־%@ (מצב %o). CleanIt פועל כ־mobile (uid %d) ואינו יכול לפתוח אותו; אף אפליקציה ללא root אינה יכולה לעשות זאת.";
 "iOS %@ isn't supported" = "iOS %@ אינו נתמך";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "CleanIt דורש iOS 26 או 27. פריצת ה־Sandbox שבה הוא משתמש קיימת רק בגרסאות האלה, ולכן בגרסה הזו כל התיקיות נשארות סגורות.\n\nב־iOS 17 ו־18, Cyanide יכול לעיין בתיקיות האלה.";
 "Cyanide on GitHub" = "Cyanide ב־GitHub";
@@ -1097,6 +1115,7 @@
 "Custom Inspector" = "מפקח מותאם אישית";
 "Custom Inspector…" = "מפקח מותאם אישית…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "מפקחים מותאמים אישית הם תוכניות JavaScript קטנות שמציגות את תוכן הקובץ בדרך שלך. הצב תיקייה אחת לכל מפקח (manifest.json ו־inspect.js) בתוך תיקיית Inspectors של CleanIt, שנגישה גם באפליקציית Files. קובץ README ב־GitHub מתאר את הפורמט.";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "מפקחים מותאמים אישית הם תוכניות JavaScript קטנות שמציגות את תוכן הקובץ בדרך שלך. הצב תיקייה אחת לכל מפקח (manifest.json ו־inspect.js) בתוך תיקיית Inspectors של CleanIt, שנגישה גם באפליקציית Files. קובץ README ב־GitHub מתאר את הפורמט.";
 "Fix the inspector's script, then tap to run it again." = "תקן את הסקריפט של המפקח ולאחר מכן הקש כדי להפעיל אותו שוב.";
 "From the inspector in %@. Tap a value to copy it." = "מהמפקח ב־%@. הקש על ערך כדי להעתיק אותו.";
 "Inspectors" = "מפקחים";
@@ -1149,6 +1168,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "בחירה תמידית: הפריט נבחר לאחר כל סריקה וגם באמצעות בחירת הכול, כמו מטמונים. בחירה ידנית: אתה בוחר אותו בכל פעם. ניתן לשנות זאת מאוחר יותר בלחיצה ממושכת עליו ב־Cache Cleaner.\n\nהוסף רק דברים שהאפליקציה יכולה להסתדר בלעדיהם: כל דבר שהיא שומרת שם (טיוטות, הורדות, פרטי התחברות) ייעלם לאחר הניקוי.";
 "App Store Icons" = "סמלי App Store";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "סמלי App Store: לעיתים קרובות iOS לא מאפשר ל־CleanIt לקרוא סמלים של יישומים אחרים. כשהאפשרות פועלת, CleanIt מבקש אותם מה-App Store של Apple, ובכך שולח ל-Apple את מזהי היישומים שלך יחד עם האזור והשפות המועדפות שלך. ליישום שהותקן ב-sideload, לחצו עליו לחיצה ארוכה והשתמשו ב„בחירת סמל”.";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "סמלי App Store: לעיתים קרובות iOS לא מאפשר ל־CleanIt לקרוא סמלים של יישומים אחרים. כשהאפשרות פועלת, CleanIt מבקש אותם מה-App Store של Apple, ובכך שולח ל-Apple את מזהי היישומים שלך יחד עם האזור והשפות המועדפות שלך. ליישום שהותקן ב-sideload, לחצו עליו לחיצה ארוכה והשתמשו ב„בחירת סמל”.";
 "Another app is using this file and has locked it. Quit that app and try again." = "אפליקציה אחרת משתמשת בקובץ הזה ונעלה אותו. סגור את האפליקציה הזו ונסה שוב.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "לא השתנה: %@ שייך לאותו מסד נתונים של SQLite ואפליקציה אחרת משתמשת בו. ניתן לשנות את הקבצים שלו רק יחד. סגור את האפליקציה הזו ונסה שוב.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "לא השתנה: %@ של אותו מסד נתונים SQLite נכשל, וניתן לשנות את הקבצים שלו רק יחד.";
@@ -1166,6 +1186,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "Shortcuts אינם רשאים לקרוא קבצים. הפעל את אפשר ל־Shortcuts לקרוא קבצים בהגדרות של CleanIt.";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "Shortcuts אינם רשאים לשנות קבצים. הפעל את אפשר ל־Shortcuts לשנות קבצים בהגדרות של CleanIt.";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "אפשר ל־Shortcuts לקרוא ולשנות קבצים: CleanIt מוסיף פעולות ליישום Shortcuts. הן פועלות בלי לפתוח את CleanIt ובלי לשאול. קריאה מאפשרת לקיצורים ולאוטומציות להציג תיקיות וגיבויים ולקבל קבצים מהנתונים של כל יישום. שינוי מאפשר להם להעתיק, להעביר, לשנות שם, לשמור ולמחוק קבצים, לנקות את המטמון של יישום, ולגבות ולשחזר יישומים; מחיקה וניקוי דורשים גם את אפשר מחיקה. הפעל אותן רק אם אתה מריץ קיצורים שאתה סומך עליהם: קיצור שיכול לקרוא קבצים יכול גם לשלוח אותם לכל מקום.";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "אפשר ל־Shortcuts לקרוא ולשנות קבצים: CleanIt מוסיף פעולות ליישום Shortcuts. הן פועלות בלי לפתוח את CleanIt ובלי לשאול. קריאה מאפשרת לקיצורים ולאוטומציות להציג תיקיות וגיבויים ולקבל קבצים מהנתונים של כל יישום. שינוי מאפשר להם להעתיק, להעביר, לשנות שם, לשמור ולמחוק קבצים, לנקות את המטמון של יישום, ולגבות ולשחזר יישומים; מחיקה וניקוי דורשים גם את אפשר מחיקה. הפעל אותן רק אם אתה מריץ קיצורים שאתה סומך עליהם: קיצור שיכול לקרוא קבצים יכול גם לשלוח אותם לכל מקום.";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "בחר קובץ ZIP או Apps Manager מסוג .adbk, או תיקייה שמכילה Documents או Library.";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "לא נמצאה אפליקציה עם המזהה הזה. השתמש בהעתקת Bundle ID ב־Apps או ב־Cache Cleaner כדי לקבל אותו.";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "לא ניתן להעביר או לשנות את שם התיקייה הזו: היא מכילה נתונים של אפליקציה או של המערכת.";
@@ -1180,6 +1201,7 @@
 "Enter three octal digits, like 644 or 755." = "הזן שלוש ספרות אוקטליות, למשל 644 או 755.";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "הרשאת ביצוע מאפשרת לפתוח תיקייה. רק הבעלים של פריט יכול לשנות את ההרשאות שלו.";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "ללא הרשאות קריאה וכתיבה לבעלים (וביצוע עבור תיקייה), ייתכן שהאפליקציה שאליה הפריט שייך ו־CleanIt לא יוכלו להשתמש בו עוד. לשנות בכל זאת?";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "ללא הרשאות קריאה וכתיבה לבעלים (וביצוע עבור תיקייה), ייתכן שהאפליקציה שאליה הפריט שייך ו־CleanIt לא יוכלו להשתמש בו עוד. לשנות בכל זאת?";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "לא ניתן לשנות את ההרשאות של התיקייה הזו: היא מכילה נתונים של אפליקציה או של המערכת.";
 "Only the permissions of files and folders can be changed." = "ניתן לשנות רק הרשאות של קבצים ותיקיות.";
 "The item changed while its permissions were being changed." = "הפריט השתנה בזמן שינוי ההרשאות שלו.";
@@ -1203,6 +1225,7 @@
 "Release Notes" = "הערות גרסה";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "היישום המשיך לשנות את הקבצים שלו במהלך ההעתקה. סגרו אותו בהחלקה ממחליף היישומים, המתינו רגע ונסו שוב.";
 "WQ Files Quit Unexpectedly" = "CleanIt נסגר באופן בלתי צפוי";
+"CleanIt Quit Unexpectedly" = "CleanIt נסגר באופן בלתי צפוי";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "CleanIt קרס בהפעלה הקודמת. דוח הקריסה נמצא ביומן. אפשר לצרף אותו לדיווח על תקלה ב‑GitHub כדי לעזור לתקן את הגורם.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "בחרו גיבוי של קבוצת יישומים ששותף מתוך CleanIt: קובץ ZIP או התיקייה שחולצה.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "המיקום מכיל כמה גיבויים של קבוצות יישומים (%@). בחרו אחת מהתיקיות האלה.";
@@ -1348,7 +1371,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "שירות קיצורי Siri, שדרכו פועל hotd0g, ניתק את CleanIt, ובחתימה של התקנה זו אין application-identifier, שהשירות צריך לפחות ב־iOS 16 ו־17 (TrollStore שומר את ההרשאות של ה־IPA עצמו, ול־CleanIt.ipa אין). התקן עם TrollStore את CleanIt-trollstore.tipa מהגרסה שפורסמה; הנתונים שלך יישמרו.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "שירות קיצורי Siri, שדרכו פועל hotd0g, מגיב רק לאפליקציות ש־iOS רשם, ול־iOS עדיין אין רישום של CleanIt (%@). הפעל מחדש את המכשיר; במכשיר עם Jailbreak, גם uicache רושם אותו.";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "עם hotd0g, CleanIt מגיע לנתוני אפליקציות, הרחבות, תהליכי רקע ו־App Group ול־Media שתחת ‎/var/mobile. ב־iOS 18 ובגרסאות קודמות, הגישה ל־Library (‎/var/mobile/Library) נדחית. לא ניתן לגשת לנתוני מערכת, לקבוצות מערכת ולתיקיות אחרות שתחת ‎/var/containers.";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "עם hotd0g, CleanIt מגיע לנתוני אפליקציות, הרחבות, תהליכי רקע ו־App Group ול־Media שתחת ‎/var/mobile. ב־iOS 18 ובגרסאות קודמות, הגישה ל־Library (‎/var/mobile/Library) נדחית. לא ניתן לגשת לנתוני מערכת, לקבוצות מערכת ולתיקיות אחרות שתחת ‎/var/containers.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "שירות קיצורי Siri, שדרכו פועל hotd0g, אינו מגיב. הפעל מחדש את המכשיר ולאחר מכן פתח שוב את CleanIt. במכשיר עם Jailbreak, סגירה של siriactionsd (למשל עם CocoaTop) עושה את אותו הדבר: הוא מופעל שוב בחיבור הבא.";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "שירות קיצורי Siri, שדרכו פועל hotd0g, אינו מגיב. הפעל מחדש את המכשיר ולאחר מכן פתח שוב את CleanIt. במכשיר עם Jailbreak, סגירה של siriactionsd (למשל עם CocoaTop) עושה את אותו הדבר: הוא מופעל שוב בחיבור הבא.";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "פריצות Sandbox: worse_query מאת @forcequitOS ו־hotd0g מאת @lost_fnm";
 "Prefer hotd0g" = "העדפת hotd0g";
 "worse_query only" = "worse_query בלבד";
@@ -1366,14 +1391,17 @@
 "%@\n\nSee Log for details." = "%@\n\nראה Log לפרטים.";
 "Using worse_query" = "משתמש ב-worse_query";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g לא הצליח לרשום את התיקיות בלי נשא, ולכן CleanIt ממשיך להשתמש ב-worse_query, שכבר עובד כאן.";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "hotd0g לא הצליח לרשום את התיקיות בלי נשא, ולכן CleanIt ממשיך להשתמש ב-worse_query, שכבר עובד כאן.";
 "Testing hotd0g" = "בודק את hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "מתחבר ל-Siri Shortcuts ורושם את תיקיות האפליקציה…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "בחר תיקייה כלשהי תחת ״ב־iPhone שלי״. CleanIt שומר את סימניית ה-FileProvider שלו עבור hotd0g; התיקייה עצמה אינה נקראת, מועתקת או משתנה. תצטרך לעשות זאת שוב רק אם הסימנייה השמורה תפסיק לעבוד.";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "בחר תיקייה כלשהי תחת ״ב־iPhone שלי״. CleanIt שומר את סימניית ה-FileProvider שלו עבור hotd0g; התיקייה עצמה אינה נקראת, מועתקת או משתנה. תצטרך לעשות זאת שוב רק אם הסימנייה השמורה תפסיק לעבוד.";
 "Choose Folder" = "בחר תיקייה";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "הפריט שנבחר לא סיפק סימניית FileProvider. בחר תיקייה תחת ״ב־iPhone שלי״ או ספק קבצים אחר. ראה Log לפרטים.";
 "hotd0g Still Can't Connect" = "hotd0g עדיין לא מצליח להתחבר";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "הנשא נשמר, אבל hotd0g לא הצליח לרשום תיקייה: %@\n\nראה Log לפרטים.";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "בדיקת hotd0g: בודק אם hotd0g יכול לפתוח את תיקיות היישומים. CleanIt מגדיר את hotd0g בעצמו, ומבקש תיקייה רק אם זה נכשל.";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "בדיקת hotd0g: בודק אם hotd0g יכול לפתוח את תיקיות היישומים. CleanIt מגדיר את hotd0g בעצמו, ומבקש תיקייה רק אם זה נכשל.";
 "%@. The previous data was put back.%@" = "%@. הנתונים הקודמים הוחזרו.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, והחזרת הנתונים הקודמים נכשלה גם כן (%@). הם בגיבוי %@; ראה את היומן.%@";
 "%@ Some selected backups may still exist." = "%@ ייתכן שחלק מהגיבויים שנבחרו עדיין קיימים.";
@@ -1389,6 +1417,7 @@
 "Flow" = "זורם";
 "Minimal" = "מינימלי";
 "WQ Files requires iOS 15 or later." = "CleanIt דורש iOS 15 ואילך.";
+"CleanIt requires iOS 15 or later." = "CleanIt דורש iOS 15 ואילך.";
 "no FileProvider carrier" = "אין נשא FileProvider";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "אין נשא FileProvider, ומסלול הסימנייה הפשוט נדחה בגרסת iOS זו";
 "failed" = "נכשל";
@@ -1419,6 +1448,7 @@
 "Search this folder and subfolders" = "חיפוש בתיקייה זו ובתיקיות המשנה";
 "Show in Folder" = "הצג בתיקייה";
 "Update to WQ Files %@" = "עדכון ל-CleanIt %@";
+"Update to CleanIt %@" = "עדכון ל-CleanIt %@";
 "Install with TrollStore" = "התקנה עם TrollStore";
 "Download in Browser" = "הורדה בדפדפן";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„התקנה עם TrollStore” דורשת שסכמת URL תהיה מופעלת בהגדרות של TrollStore; אחרת iOS פותח את היישום זכוכית מגדלת. „הורדה בדפדפן” שומרת את קובץ ה-‎.tipa לפתיחה ב-TrollStore.";
@@ -1439,6 +1469,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "לא ניתן לבחור תיקייה";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS סירבה לפתוח את בוחר התיקיות: הכלי שהתקין את CleanIt משנה את אופן בחירת הקבצים, והשינוי הזה לא עובד עם תיקיות. התקן את CleanIt בלי אפשרות ייבוא הקבצים הזו, או הפעל את Fix File Import ב-LiveContainer.";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS סירבה לפתוח את בוחר התיקיות: הכלי שהתקין את CleanIt משנה את אופן בחירת הקבצים, והשינוי הזה לא עובד עם תיקיות. התקן את CleanIt בלי אפשרות ייבוא הקבצים הזו, או הפעל את Fix File Import ב-LiveContainer.";
 "%@ was removed from the Cache Cleaner" = "%@ הוסר מ־Cache Cleaner";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "לקריאה בלבד: XML יעגל את התאריכים לשנייה. ערכו אותו בעורך ה־plist.";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "לא נמחק: ‏%@ מכיל שינויים של מסד הנתונים SQLite ‏%@ שעדיין אינם בו. מחקו במקום זאת את %@: הקבצים שלו נמחקים ומשוחזרים יחד.";
@@ -1462,6 +1493,7 @@
 "Windows with unsaved changes stay open." = "חלונות עם שינויים שלא נשמרו נשארים פתוחים.";
 "Restore Windows" = "שחזור חלונות";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "שחזור חלונות: כל החלונות הפתוחים חוזרים כש-CleanIt נפתח שוב. כשהאפשרות כבויה, חוזר רק החלון הקדמי, ורק כש„פתיחה מחדש של התיקייה האחרונה” פועלת.";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "שחזור חלונות: כל החלונות הפתוחים חוזרים כש-CleanIt נפתח שוב. כשהאפשרות כבויה, חוזר רק החלון הקדמי, ורק כש„פתיחה מחדש של התיקייה האחרונה” פועלת.";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "לא יובא: %@ נשאר כאן ממסד נתונים SQLite קודם בשם %@, ו-SQLite היה קורא אותו כחלק מהקובץ המיובא. ייבאו את הקובץ בשם אחר.";
 "Edit Order…" = "עריכת סדר…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "ההעלאה נכשלה: החיבור נותק. השאירו את CleanIt פתוח ועל המסך עד שההעלאה תסתיים.";
@@ -1491,11 +1523,13 @@
 "Rename Backup…" = "שינוי שם הגיבוי…";
 "Rename which backup?" = "לאיזה גיבוי לשנות את השם?";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "רק השם שמוצג ב-CleanIt משתנה. יש להשאיר אותו ריק כדי להציג שוב את השם המקורי.";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "רק השם שמוצג ב-CleanIt משתנה. יש להשאיר אותו ריק כדי להציג שוב את השם המקורי.";
 "Save to Files…" = "שמירה ב״קבצים״…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "הושמטו: %lu. לא ניתן היה לקרוא את הפריטים האלה, או שהם קישורים או קבצים מיוחדים.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "זה חלק מספריית התמונות, המוזיקה או הצלצולים שלך. מחיקה מכאן עלולה לפגוע בספרייה. אם אפשר, יש למחוק ביישום תמונות או מוזיקה.";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "ההרשאות של פריט זה (מצב %03o) אינן מאפשרות זאת, אבל אפשר לשנות אותן: יש לגעת בפריט ולהחזיק, ואז %@ → %@ → %03o.";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "ההרשאות של פריט זה (מצב %03o) אינן מאפשרות ל-CleanIt לפתוח אותו. CleanIt יכול לשנות אותן ל-%03o ולפתוח את הפריט. ייתכן שהיישום שהפריט שייך לו הגדיר אותן כך בכוונה.";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "ההרשאות של פריט זה (מצב %03o) אינן מאפשרות ל-CleanIt לפתוח אותו. CleanIt יכול לשנות אותן ל-%03o ולפתוח את הפריט. ייתכן שהיישום שהפריט שייך לו הגדיר אותן כך בכוונה.";
 "Change and Open" = "שינוי ופתיחה";
 "Delete from Photos" = "מחיקה מ״תמונות״";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "מחיקת הקובץ בלבד משאירה את הרישום שלו ב״תמונות״. האפשרות ”מחיקה מ״תמונות״“ מעבירה במקום זאת את הפריט אל ״נמחקו לאחרונה״ ביישום ״תמונות״, ו-iOS מסירה את הקובץ כעבור כ-30 יום. עם ״תמונות iCloud״ הוא נמחק מכל המכשירים שלך.";

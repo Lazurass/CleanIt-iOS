@@ -9,6 +9,7 @@
 "Restore failed" = "Vraćanje nije uspjelo";
 "Restore recovery" = "Oporavak vraćanja";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "Spremnici";
 "Tools" = "Alati";
 "App Data" = "Podaci aplikacije";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "Moguće je dijeliti samo obične datoteke.";
 "Symbolic link" = "Simbolička poveznica";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "CleanIt ne slijedi simboličke poveznice pri pregledavanju, dijeljenju ili uređivanju.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "CleanIt ne slijedi simboličke poveznice pri pregledavanju, dijeljenju ili uređivanju.";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt ne slijedi simboličke poveznice pri pregledavanju, dijeljenju ili uređivanju. Upotrijebite Kopiraj putanju da biste izričito otvorili cilj.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt ne slijedi simboličke poveznice pri pregledavanju, dijeljenju ili uređivanju. Upotrijebite Kopiraj putanju da biste izričito otvorili cilj.";
 "Symbolic links are not followed for viewing, sharing or editing." = "Simboličke poveznice ne slijede se pri pregledavanju, dijeljenju ili uređivanju.";
 "Delete backups?" = "Izbrisati sigurnosne kopije?";
 "Delete backup?" = "Izbrisati sigurnosnu kopiju?";
@@ -539,8 +542,10 @@
 "Not Now" = "Ne sada";
 "Start Scan" = "Pokreni skeniranje";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "Da bi prikazao %@, CleanIt mora jednom provjeriti svaku datoteku na ovom uređaju: %@ datoteka, %@.\n\nTo je potrebno samo prvi put; kasnija skeniranja provjeravaju samo nove datoteke i traju nekoliko sekundi.\n\nDržite CleanIt otvorenim tijekom skeniranja.";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "Da bi prikazao %@, CleanIt mora jednom provjeriti svaku datoteku na ovom uređaju: %@ datoteka, %@.\n\nTo je potrebno samo prvi put; kasnija skeniranja provjeravaju samo nove datoteke i traju nekoliko sekundi.\n\nDržite CleanIt otvorenim tijekom skeniranja.";
 "Scanning all files" = "Skeniranje svih datoteka";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "iOS ne dopušta CleanItu izravan prikaz ovih mapa pa jednom provjerava svaku datoteku na uređaju. To je sporo samo prvi put: kasnija skeniranja provjeravaju samo nove datoteke.\n\nDržite CleanIt otvorenim. Prelazak na drugu aplikaciju ili zaključavanje zaslona pauzira skeniranje.";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "iOS ne dopušta CleanItu izravan prikaz ovih mapa pa jednom provjerava svaku datoteku na uređaju. To je sporo samo prvi put: kasnija skeniranja provjeravaju samo nove datoteke.\n\nDržite CleanIt otvorenim. Prelazak na drugu aplikaciju ili zaključavanje zaslona pauzira skeniranje.";
 "Starting…" = "Pokretanje…";
 "Hide" = "Sakrij";
 "Stop Scan" = "Zaustavi skeniranje";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "Kopiraj ID paketa";
 "%@ of data" = "%@ podataka";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt nema App Group pa ne može otvoriti mape drugih aplikacija. Ponovno ga potpišite alatom koji zadržava pravo App Group (pogledajte odjeljak o potpisivanju u README-u).";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt nema App Group pa ne može otvoriti mape drugih aplikacija. Ponovno ga potpišite alatom koji zadržava pravo App Group (pogledajte odjeljak o potpisivanju u README-u).";
 "Save in progress" = "Spremanje je u tijeku";
 "Wait for the current save to finish before leaving or making more changes." = "Pričekajte da trenutačno spremanje završi prije izlaska ili dodatnih promjena.";
 "Discard changes?" = "Odbaciti promjene?";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "skenirani ciljevi predmemorije nisu potpuni";
 "the app container identity or ancestry is unavailable" = "identitet ili podrijetlo spremnika aplikacije nije dostupno";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
 "0 KB" = "0 KB";
 "Discard" = "Odbaci";
 "%@ · %@ · no identifier" = "%@ · %@ · nema identifikatora";
@@ -751,6 +758,7 @@
 "There is no complete backup of %@ to restore." = "Ne postoji potpuna sigurnosna kopija za %@ koju je moguće vratiti.";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "Odabrano: %lu. Odabrane stavke i sav njihov sadržaj trajno će se izbrisati. Radnja se ne može poništiti.";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "Uključite Dopusti brisanje na početnom zaslonu CleanIta da biste brisali ili čistili.";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "Uključite Dopusti brisanje na početnom zaslonu CleanIta da biste brisali ili čistili.";
 
 /* 0.9.1: offloaded apps, Import as Backup, Keep Data Before Restore */
 " · offloaded" = " · uklonjeno";
@@ -779,7 +787,9 @@
 "Language" = "Jezik";
 "System Default" = "Zadano prema sustavu";
 "Restart WQ Files" = "Ponovno pokreni CleanIt";
+"Restart CleanIt" = "Ponovno pokreni CleanIt";
 "The new language is used the next time WQ Files starts." = "Novi jezik upotrijebit će se pri sljedećem pokretanju CleanIta.";
+"The new language is used the next time CleanIt starts." = "Novi jezik upotrijebit će se pri sljedećem pokretanju CleanIta.";
 "Later" = "Kasnije";
 "Quit Now" = "Izađi sada";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "U kopiji je promijenjeno %lld redaka. Spremanje na zaslonu baze podataka zapisuje ih u aplikaciju.";
@@ -825,6 +835,7 @@
 "Continue" = "Nastavi";
 "Continue Anyway" = "Svejedno nastavi";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Opcija Svejedno nastavi otvara CleanIt u trenutačnom stanju: popisi mogu biti prazni ili netočni i na temelju njih ne bi trebalo ništa vraćati ni brisati.";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Opcija Svejedno nastavi otvara CleanIt u trenutačnom stanju: popisi mogu biti prazni ili netočni i na temelju njih ne bi trebalo ništa vraćati ni brisati.";
 "Continue Anyway?" = "Svejedno nastaviti?";
 "Copy Original Path" = "Kopiraj izvornu putanju";
 "Delete All" = "Izbriši sve";
@@ -852,12 +863,15 @@
 "They can't be found on this device (see Log for the reason)." = "Nije ih moguće pronaći na ovom uređaju (pogledajte Zapisnik za razlog).";
 "Try Again" = "Pokušaj ponovno";
 "WQ Files can't work properly here" = "CleanIt ovdje ne može ispravno raditi";
+"CleanIt can't work properly here" = "CleanIt ovdje ne može ispravno raditi";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt ovdje se zaustavio umjesto da prikaže prazne ili netočne popise. Nova verzija iOS-a može blokirati njegov pristup sandboxu; pošaljite Zapisnik zajedno s modelom uređaja i verzijom iOS-a.";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt ovdje se zaustavio umjesto da prikaže prazne ili netočne popise. Nova verzija iOS-a može blokirati njegov pristup sandboxu; pošaljite Zapisnik zajedno s modelom uređaja i verzijom iOS-a.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ nije testiran s ovom verzijom CleanIta.";
 "iOS version" = "Verzija iOS-a";
 "Reset Access Cache" = "Ponovno postavi predmemoriju pristupa";
 "Reset Access Cache?" = "Ponovno postaviti predmemoriju pristupa?";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Druga aplikacija koja dijeli App Group CleanIta (primjerice ona potpisana istim alatom) može ostaviti mapu predmemorije u stanju koje blokira pristup sandboxu. Ovim se vraća u prethodno stanje; ništa se ne briše.";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Druga aplikacija koja dijeli App Group CleanIta (primjerice ona potpisana istim alatom) može ostaviti mapu predmemorije u stanju koje blokira pristup sandboxu. Ovim se vraća u prethodno stanje; ništa se ne briše.";
 "Reset" = "Ponovno postavi";
 "Reset failed" = "Ponovno postavljanje nije uspjelo";
 "The App Group is missing." = "App Group nedostaje.";
@@ -959,7 +973,9 @@
 "Reopen Last Folder" = "Ponovno otvori posljednju mapu";
 "Check for Updates" = "Provjeri ažuriranja";
 "WQ Files %@ is available" = "Dostupan je CleanIt %@";
+"CleanIt %@ is available" = "Dostupan je CleanIt %@";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Ponovno otvori posljednju mapu: CleanIt pokreće se u mapi u kojoj ste bili. Provjeri ažuriranja: dvaput dnevno CleanIt čita javni popis izdanja na GitHubu i prikazuje obavijest kada izađe nova verzija; ne šalju se podaci o vašem uređaju.";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Ponovno otvori posljednju mapu: CleanIt pokreće se u mapi u kojoj ste bili. Provjeri ažuriranja: dvaput dnevno CleanIt čita javni popis izdanja na GitHubu i prikazuje obavijest kada izađe nova verzija; ne šalju se podaci o vašem uređaju.";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "CleanIt trenutačno nema pristup podacima aplikacije (%@). Ništa nije sigurnosno kopirano; pokušajte ponovno.";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "Mapa podataka aplikacije ne sadrži ni Documents ni Library pa nema ničega za sigurnosno kopiranje.";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "Ova sigurnosna kopija je prazna (izrađena je dok CleanIt nije imao pristup aplikaciji). Njezino vraćanje izbrisalo bi podatke aplikacije pa ništa nije promijenjeno.";
@@ -976,12 +992,14 @@
 "New Design" = "Novi dizajn";
 "Troubleshooting" = "Rješavanje problema";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "Ponovno postavi predmemoriju pristupa: upotrijebite kada mape ostanu prazne ili provjera pri pokretanju prijavi neuspješan pristup sandboxu. Popravlja vlastitu mapu predmemorije CleanIta u njegovu App Groupu; ništa se ne briše.";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "Ponovno postavi predmemoriju pristupa: upotrijebite kada mape ostanu prazne ili provjera pri pokretanju prijavi neuspješan pristup sandboxu. Popravlja vlastitu mapu predmemorije CleanIta u njegovu App Groupu; ništa se ne briše.";
 "Access Cache Reset" = "Predmemorija pristupa ponovno je postavljena";
 "The access cache was repaired. If folders still stay empty, send the Log." = "Predmemorija pristupa popravljena je. Ako mape i dalje ostanu prazne, pošaljite Zapisnik.";
 "Plain Background" = "Jednostavna pozadina";
 "Plain Background: a plain black (or white) background instead of the colored one." = "Jednostavna pozadina: obična crna (ili bijela) pozadina umjesto obojene.";
 "No access" = "Nema pristupa";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "Ova stavka pripada korisniku %@ (način %o). CleanIt radi kao mobile (uid %d) i ne može je otvoriti; nijedna aplikacija bez root pristupa to ne može.";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "Ova stavka pripada korisniku %@ (način %o). CleanIt radi kao mobile (uid %d) i ne može je otvoriti; nijedna aplikacija bez root pristupa to ne može.";
 "iOS %@ isn't supported" = "iOS %@ nije podržan";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "CleanIt zahtijeva iOS 26 ili 27. Izlazak iz sandboxa koji upotrebljava postoji samo u tim verzijama, pa u ovoj verziji sve mape ostaju zatvorene.\n\nNa iOS-u 17 i 18 Cyanide može pregledavati te mape.";
 "Cyanide on GitHub" = "Cyanide na GitHubu";
@@ -1097,6 +1115,7 @@
 "Custom Inspector" = "Prilagođeni inspektor";
 "Custom Inspector…" = "Prilagođeni inspektor…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Prilagođeni inspektori mali su JavaScript programi koji prikazuju sadržaj datoteke na vaš način. Za svaki inspektor stavite jednu mapu (manifest.json i inspect.js) u mapu Inspectors aplikacije CleanIt, dostupnu i u aplikaciji Datoteke. README na GitHubu opisuje format.";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Prilagođeni inspektori mali su JavaScript programi koji prikazuju sadržaj datoteke na vaš način. Za svaki inspektor stavite jednu mapu (manifest.json i inspect.js) u mapu Inspectors aplikacije CleanIt, dostupnu i u aplikaciji Datoteke. README na GitHubu opisuje format.";
 "Fix the inspector's script, then tap to run it again." = "Popravite skriptu inspektora, a zatim dodirnite da biste je ponovno pokrenuli.";
 "From the inspector in %@. Tap a value to copy it." = "Iz inspektora u %@. Dodirnite vrijednost da biste je kopirali.";
 "Inspectors" = "Inspektori";
@@ -1149,6 +1168,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "Uvijek odaberi: odabire se nakon svakog skeniranja i pomoću Odaberi sve, poput predmemorije. Odaberi ručno: svaki put ga odabirete sami. To poslije možete promijeniti tako da dodirnete i držite stavku u Čistaču predmemorije.\n\nDodajte samo ono bez čega aplikacija može: sve što ondje čuva (skice, preuzimanja, prijave) nestaje nakon čišćenja.";
 "App Store Icons" = "Ikone App Storea";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "Ikone iz App Storea: iOS često ne dopušta CleanItu čitanje ikona drugih aplikacija. Kad je uključeno, CleanIt ih traži od Appleova App Storea, čime se Appleu šalju ID-ovi vaših aplikacija zajedno s vašom regijom i željenim jezicima. Za aplikaciju instaliranu sideloadom zadržite prst na njoj i upotrijebite „Odaberi ikonu”.";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "Ikone iz App Storea: iOS često ne dopušta CleanItu čitanje ikona drugih aplikacija. Kad je uključeno, CleanIt ih traži od Appleova App Storea, čime se Appleu šalju ID-ovi vaših aplikacija zajedno s vašom regijom i željenim jezicima. Za aplikaciju instaliranu sideloadom zadržite prst na njoj i upotrijebite „Odaberi ikonu”.";
 "Another app is using this file and has locked it. Quit that app and try again." = "Druga aplikacija upotrebljava ovu datoteku i zaključala ju je. Zatvorite tu aplikaciju i pokušajte ponovno.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "Nije promijenjeno: %@ pripada istoj SQLite bazi podataka koju upotrebljava druga aplikacija. Njezine se datoteke mijenjaju samo zajedno. Zatvorite tu aplikaciju i pokušajte ponovno.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "Nije promijenjeno: %@ iste SQLite baze podataka nije uspjelo, a njezine se datoteke mijenjaju samo zajedno.";
@@ -1166,6 +1186,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "Prečaci ne smiju čitati datoteke. U postavkama CleanIta uključite Dopusti Prečacima čitanje datoteka.";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "Prečaci ne smiju mijenjati datoteke. U postavkama CleanIta uključite Dopusti Prečacima mijenjanje datoteka.";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Dopusti Prečacima čitanje i mijenjanje datoteka: CleanIt dodaje radnje u aplikaciju Prečaci. Pokreću se bez otvaranja CleanIta i bez pitanja. Čitanje omogućuje prečacima i automatizacijama da prikazuju mape i sigurnosne kopije te uzimaju datoteke iz podataka bilo koje aplikacije. Mijenjanje im omogućuje kopiranje, premještanje, preimenovanje, spremanje i brisanje datoteka, čišćenje predmemorije aplikacija te izradu i vraćanje sigurnosnih kopija aplikacija; brisanje i čišćenje trebaju i Dopusti brisanje. Uključite ih samo ako pokrećete prečace kojima vjerujete: prečac koji može čitati datoteke može ih i poslati bilo kamo.";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Dopusti Prečacima čitanje i mijenjanje datoteka: CleanIt dodaje radnje u aplikaciju Prečaci. Pokreću se bez otvaranja CleanIta i bez pitanja. Čitanje omogućuje prečacima i automatizacijama da prikazuju mape i sigurnosne kopije te uzimaju datoteke iz podataka bilo koje aplikacije. Mijenjanje im omogućuje kopiranje, premještanje, preimenovanje, spremanje i brisanje datoteka, čišćenje predmemorije aplikacija te izradu i vraćanje sigurnosnih kopija aplikacija; brisanje i čišćenje trebaju i Dopusti brisanje. Uključite ih samo ako pokrećete prečace kojima vjerujete: prečac koji može čitati datoteke može ih i poslati bilo kamo.";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "Odaberite ZIP ili Apps Manager .adbk datoteku ili mapu koja sadrži Documents ili Library.";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "Nije pronađena aplikacija s ovim identifikatorom. Upotrijebite Kopiraj ID paketa u Aplikacijama ili Čistaču predmemorije da biste ga dobili.";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "Ovu mapu nije moguće premjestiti ni preimenovati: sadrži podatke aplikacije ili sustava.";
@@ -1180,6 +1201,7 @@
 "Enter three octal digits, like 644 or 755." = "Unesite tri oktalne znamenke, primjerice 644 ili 755.";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "Izvršavanje omogućuje otvaranje mape. Samo vlasnik stavke može promijeniti njezina dopuštenja.";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "Bez dopuštenja za čitanje i pisanje za vlasnika (i izvršavanje za mapu), aplikacija kojoj stavka pripada i CleanIt možda je više neće moći upotrebljavati. Svejedno promijeniti?";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "Bez dopuštenja za čitanje i pisanje za vlasnika (i izvršavanje za mapu), aplikacija kojoj stavka pripada i CleanIt možda je više neće moći upotrebljavati. Svejedno promijeniti?";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "Dopuštenja ove mape nije moguće promijeniti: sadrži podatke aplikacije ili sustava.";
 "Only the permissions of files and folders can be changed." = "Moguće je promijeniti samo dopuštenja datoteka i mapa.";
 "The item changed while its permissions were being changed." = "Stavka se promijenila tijekom promjene njezinih dopuštenja.";
@@ -1203,6 +1225,7 @@
 "Release Notes" = "Napomene o izdanju";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Aplikacija je tijekom kopiranja nastavila mijenjati datoteke. Zatvorite je povlačenjem iz prikaza nedavnih aplikacija, pričekajte trenutak i pokušajte ponovno.";
 "WQ Files Quit Unexpectedly" = "CleanIt neočekivano se zatvorio";
+"CleanIt Quit Unexpectedly" = "CleanIt neočekivano se zatvorio";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "CleanIt se prošli put srušio. Izvješće o rušenju nalazi se u zapisniku. Priložite ga prijavi problema na GitHubu kako bi se uzrok mogao otkloniti.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Odaberite sigurnosnu kopiju grupe aplikacija podijeljenu iz CleanIta: ZIP datoteku ili raspakiranu mapu.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Sadrži više sigurnosnih kopija grupa aplikacija (%@). Odaberite jednu od tih mapa.";
@@ -1348,7 +1371,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "Usluga Siri prečaci, preko koje radi hotd0g, prekinula je vezu s CleanIt, a potpis ove instalacije nema application-identifier, koji usluga treba barem na iOS-u 16 i 17 (TrollStore zadržava vlastita prava IPA datoteke, a CleanIt.ipa ga nema). Instalirajte CleanIt-trollstore.tipa iz izdanja pomoću TrollStorea; vaši podaci ostaju.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "Usluga Siri prečaci, preko koje radi hotd0g, odgovara samo aplikacijama koje je iOS registrirao, a iOS još nema zapis o CleanItu (%@). Ponovno pokrenite uređaj; na uređaju s jailbreakom registrira ga i uicache.";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "S hotd0g CleanIt pristupa podacima aplikacija, proširenja, demona i App Groupa te mapi Media u /var/mobile. Na iOS-u 18 i starijim verzijama pristup mapi Library (/var/mobile/Library) je odbijen. Podacima sustava, Grupama sustava i drugim mapama u /var/containers nije moguće pristupiti.";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "S hotd0g CleanIt pristupa podacima aplikacija, proširenja, demona i App Groupa te mapi Media u /var/mobile. Na iOS-u 18 i starijim verzijama pristup mapi Library (/var/mobile/Library) je odbijen. Podacima sustava, Grupama sustava i drugim mapama u /var/containers nije moguće pristupiti.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Usluga Siri prečaci, preko koje radi hotd0g, ne odgovara. Ponovno pokrenite uređaj, a zatim ponovno otvorite CleanIt. Na uređaju s jailbreakom isto postiže prekidanje siriactionsd (na primjer pomoću CocoaTop): ponovno se pokreće pri sljedećoj vezi.";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Usluga Siri prečaci, preko koje radi hotd0g, ne odgovara. Ponovno pokrenite uređaj, a zatim ponovno otvorite CleanIt. Na uređaju s jailbreakom isto postiže prekidanje siriactionsd (na primjer pomoću CocoaTop): ponovno se pokreće pri sljedećoj vezi.";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "Izlasci iz sandboxa: worse_query autora @forcequitOS i hotd0g autora @lost_fnm";
 "Prefer hotd0g" = "Preferiraj hotd0g";
 "worse_query only" = "Samo worse_query";
@@ -1366,14 +1391,17 @@
 "%@\n\nSee Log for details." = "%@\n\nPojedinosti su u Log.";
 "Using worse_query" = "Koristi se worse_query";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g nije mogao izlistati mape bez nositelja, pa CleanIt nastavlja koristiti worse_query, koji ovdje već radi.";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "hotd0g nije mogao izlistati mape bez nositelja, pa CleanIt nastavlja koristiti worse_query, koji ovdje već radi.";
 "Testing hotd0g" = "Testiranje hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Povezivanje sa Siri Shortcuts i izlistavanje mapa aplikacije…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Odaberite bilo koju mapu u „Na mom iPhoneu”. CleanIt sprema oznaku FileProvider za hotd0g; sama mapa se ne čita, ne kopira niti ne mijenja. To morate ponovno učiniti samo ako spremljena oznaka prestane raditi.";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Odaberite bilo koju mapu u „Na mom iPhoneu”. CleanIt sprema oznaku FileProvider za hotd0g; sama mapa se ne čita, ne kopira niti ne mijenja. To morate ponovno učiniti samo ako spremljena oznaka prestane raditi.";
 "Choose Folder" = "Odaberi mapu";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Odabrana stavka nije pružila oznaku FileProvider. Odaberite mapu u „Na mom iPhoneu” ili kod drugog pružatelja datoteka. Pojedinosti su u Log.";
 "hotd0g Still Can't Connect" = "hotd0g se još ne može povezati";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nositelj je spremljen, ali hotd0g nije mogao izlistati mapu: %@\n\nPojedinosti su u Log.";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Provjeri hotd0g: ispituje može li hotd0g otvoriti mape aplikacija. CleanIt sam postavlja hotd0g, a mapu traži samo ako to ne uspije.";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "Provjeri hotd0g: ispituje može li hotd0g otvoriti mape aplikacija. CleanIt sam postavlja hotd0g, a mapu traži samo ako to ne uspije.";
 "%@. The previous data was put back.%@" = "%@. Prethodni podaci su vraćeni.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, a vraćanje prethodnih podataka također nije uspjelo (%@). Nalaze se u sigurnosnoj kopiji %@; pogledajte Zapisnik.%@";
 "%@ Some selected backups may still exist." = "%@ Neke odabrane sigurnosne kopije možda još postoje.";
@@ -1389,6 +1417,7 @@
 "Flow" = "Tok";
 "Minimal" = "Minimalan";
 "WQ Files requires iOS 15 or later." = "CleanIt zahtijeva iOS 15 ili noviji.";
+"CleanIt requires iOS 15 or later." = "CleanIt zahtijeva iOS 15 ili noviji.";
 "no FileProvider carrier" = "nema nositelja FileProvider";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "nema nositelja FileProvider, a uobičajeni put preko oznaka odbijen je u ovoj verziji iOS-a";
 "failed" = "nije uspjelo";
@@ -1419,6 +1448,7 @@
 "Search this folder and subfolders" = "Pretraži ovu mapu i podmape";
 "Show in Folder" = "Prikaži u mapi";
 "Update to WQ Files %@" = "Ažuriraj na CleanIt %@";
+"Update to CleanIt %@" = "Ažuriraj na CleanIt %@";
 "Install with TrollStore" = "Instaliraj putem TrollStorea";
 "Download in Browser" = "Preuzmi u pregledniku";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Instaliraj putem TrollStorea” zahtijeva uključenu URL shemu u postavkama TrollStorea; inače iOS otvara aplikaciju Povećalo. „Preuzmi u pregledniku” sprema .tipa datoteku za otvaranje u TrollStoreu.";
@@ -1439,6 +1469,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Mapu nije moguće odabrati";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS je odbio otvoriti odabir mape: alat kojim je instaliran CleanIt mijenja način odabira datoteka, a ta promjena ne radi za mape. Instalirajte CleanIt bez te opcije uvoza datoteka ili u LiveContaineru uključite Fix File Import.";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS je odbio otvoriti odabir mape: alat kojim je instaliran CleanIt mijenja način odabira datoteka, a ta promjena ne radi za mape. Instalirajte CleanIt bez te opcije uvoza datoteka ili u LiveContaineru uključite Fix File Import.";
 "%@ was removed from the Cache Cleaner" = "%@ je uklonjeno iz Čistača predmemorije";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "Samo za čitanje: XML bi zaokružio datume na sekundu. Uredite ga u uređivaču plista.";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Nije izbrisano: %@ sadrži promjene SQLite baze podataka %@ koje još nisu u njoj. Umjesto toga izbrišite %@: njezine se datoteke brišu i vraćaju zajedno.";
@@ -1462,6 +1493,7 @@
 "Windows with unsaved changes stay open." = "Prozori s nespremljenim promjenama ostaju otvoreni.";
 "Restore Windows" = "Vrati prozore";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Vrati prozore: svi otvoreni prozori vraćaju se kad se CleanIt ponovno pokrene. Kad je isključeno, vraća se samo prednji prozor, i to samo uz „Ponovno otvori posljednju mapu”.";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Vrati prozore: svi otvoreni prozori vraćaju se kad se CleanIt ponovno pokrene. Kad je isključeno, vraća se samo prednji prozor, i to samo uz „Ponovno otvori posljednju mapu”.";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Nije uvezeno: %@ je ovdje ostao od ranije SQLite baze podataka nazvane %@, i SQLite bi ga čitao kao dio uvezene datoteke. Uvezite datoteku pod drugim nazivom.";
 "Edit Order…" = "Uredi redoslijed…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Prijenos nije uspio: veza je prekinuta. Držite CleanIt otvorenim i na zaslonu dok se prijenos ne završi.";
@@ -1491,11 +1523,13 @@
 "Rename Backup…" = "Preimenuj sigurnosnu kopiju…";
 "Rename which backup?" = "Koju sigurnosnu kopiju želite preimenovati?";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Mijenja se samo naziv prikazan u aplikaciji CleanIt. Ostavite ga praznim da se ponovno prikaže izvorni naziv.";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "Mijenja se samo naziv prikazan u aplikaciji CleanIt. Ostavite ga praznim da se ponovno prikaže izvorni naziv.";
 "Save to Files…" = "Spremi u Datoteke…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Izostavljeno: %lu. Te stavke nije bilo moguće pročitati ili su poveznice ili posebne datoteke.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Ovo je dio vaše biblioteke fotografija, glazbe ili melodija zvona. Brisanje ovdje može oštetiti biblioteku. Ako je moguće, izbrišite to u aplikaciji Foto ili Glazba.";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Dopuštenja ove stavke (način %03o) to ne dopuštaju, ali ih možete promijeniti: dodirnite i držite stavku, zatim %@ → %@ → %03o.";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Dopuštenja ove stavke (način %03o) ne dopuštaju aplikaciji CleanIt da je otvori. CleanIt ih može promijeniti u %03o i otvoriti stavku. Aplikacija kojoj pripada možda ih je namjerno postavila.";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Dopuštenja ove stavke (način %03o) ne dopuštaju aplikaciji CleanIt da je otvori. CleanIt ih može promijeniti u %03o i otvoriti stavku. Aplikacija kojoj pripada možda ih je namjerno postavila.";
 "Change and Open" = "Promijeni i otvori";
 "Delete from Photos" = "Obriši iz Fotografija";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Ako obrišete samo datoteku, njezin unos ostaje u Fotografijama. „Obriši iz Fotografija” umjesto toga premješta stavku u Nedavno obrisano u aplikaciji Fotografije, a iOS uklanja datoteku nakon otprilike 30 dana. Uz iCloud fotografije briše se na svim vašim uređajima.";

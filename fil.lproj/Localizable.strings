@@ -9,6 +9,7 @@
 "Restore failed" = "Nabigo ang pagbabalik";
 "Restore recovery" = "Pagbawi ng pagpapanumbalik";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "Mga Container";
 "Tools" = "Mga Tool";
 "App Data" = "Data ng App";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "Mga ordinaryong file lang ang maaaring ibahagi.";
 "Symbolic link" = "Simbolikong link";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "Hindi sinusundan ng CleanIt ang mga symbolic link kapag tumitingin, nagbabahagi o nag-e-edit.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "Hindi sinusundan ng CleanIt ang mga symbolic link kapag tumitingin, nagbabahagi o nag-e-edit.";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "Hindi sinusundan ng CleanIt ang mga symbolic link kapag tumitingin, nagbabahagi o nag-e-edit. Gamitin ang Kopyahin ang Path upang tahasang buksan ang target.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "Hindi sinusundan ng CleanIt ang mga symbolic link kapag tumitingin, nagbabahagi o nag-e-edit. Gamitin ang Kopyahin ang Path upang tahasang buksan ang target.";
 "Symbolic links are not followed for viewing, sharing or editing." = "Hindi sinusundan ang mga symbolic link kapag tumitingin, nagbabahagi o nag-e-edit.";
 "Delete backups?" = "Tanggalin ang mga backup?";
 "Delete backup?" = "Tanggalin ang backup?";
@@ -539,8 +542,10 @@
 "Not Now" = "Hindi Ngayon";
 "Start Scan" = "Simulan ang Scan";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "Upang mailista ang %@, kailangang suriin ng CleanIt nang isang beses ang bawat file sa device na ito: %@ file, %@.\n\nKailangan lang ito sa unang pagkakataon; susuriin lang ng mga susunod na scan ang mga bagong file at ilang segundo lang ang itatagal.\n\nPanatilihing bukas ang CleanIt habang nag-i-scan.";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "Upang mailista ang %@, kailangang suriin ng CleanIt nang isang beses ang bawat file sa device na ito: %@ file, %@.\n\nKailangan lang ito sa unang pagkakataon; susuriin lang ng mga susunod na scan ang mga bagong file at ilang segundo lang ang itatagal.\n\nPanatilihing bukas ang CleanIt habang nag-i-scan.";
 "Scanning all files" = "Ini-scan ang lahat ng file";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "Hindi pinapayagan ng iOS ang CleanIt na direktang ilista ang mga folder na ito, kaya minsan nitong sinusuri ang bawat file sa device. Mabagal lang ito sa unang pagkakataon: mga bagong file lang ang susuriin sa mga susunod na scan.\n\nPanatilihing bukas ang CleanIt. Kapag lumipat sa ibang app o ni-lock ang screen, hihinto muna ang scan.";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "Hindi pinapayagan ng iOS ang CleanIt na direktang ilista ang mga folder na ito, kaya minsan nitong sinusuri ang bawat file sa device. Mabagal lang ito sa unang pagkakataon: mga bagong file lang ang susuriin sa mga susunod na scan.\n\nPanatilihing bukas ang CleanIt. Kapag lumipat sa ibang app o ni-lock ang screen, hihinto muna ang scan.";
 "Starting…" = "Nagsisimula…";
 "Hide" = "Itago";
 "Stop Scan" = "Ihinto ang Scan";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "Kopyahin ang Bundle ID";
 "%@ of data" = "%@ ng data";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "Walang App Group ang CleanIt kaya hindi nito mabubuksan ang mga folder ng ibang app. Lagdaan itong muli gamit ang tool na nagpapanatili ng App Group (tingnan ang Signing sa README).";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "Walang App Group ang CleanIt kaya hindi nito mabubuksan ang mga folder ng ibang app. Lagdaan itong muli gamit ang tool na nagpapanatili ng App Group (tingnan ang Signing sa README).";
 "Save in progress" = "May isinasagawang pag-save";
 "Wait for the current save to finish before leaving or making more changes." = "Hintaying matapos ang kasalukuyang pag-save bago umalis o gumawa ng iba pang pagbabago.";
 "Discard changes?" = "Itapon ang mga pagbabago?";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "hindi kumpleto ang mga na-scan na cache target";
 "the app container identity or ancestry is unavailable" = "hindi available ang identity o pinagmulan ng app container";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
 "0 KB" = "0 KB";
 "Discard" = "Itapon";
 "%@ · %@ · no identifier" = "%@ · %@ · walang identifier";
@@ -751,6 +758,7 @@
 "There is no complete backup of %@ to restore." = "Walang kumpletong backup ng %@ na maaaring ibalik.";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "Napili: %lu. Permanenteng buburahin ang mga napili at ang lahat ng nilalaman ng mga ito. Hindi na ito mababawi.";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "I-on ang Payagan ang Pagtanggal sa panimulang screen ng CleanIt upang makapagtanggal, mag-clear o maglinis.";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "I-on ang Payagan ang Pagtanggal sa panimulang screen ng CleanIt upang makapagtanggal, mag-clear o maglinis.";
 
 /* 0.9.1: offloaded apps, Import as Backup, Keep Data Before Restore */
 " · offloaded" = " · inalis ang app";
@@ -779,7 +787,9 @@
 "Language" = "Wika";
 "System Default" = "Default ng System";
 "Restart WQ Files" = "I-restart ang CleanIt";
+"Restart CleanIt" = "I-restart ang CleanIt";
 "The new language is used the next time WQ Files starts." = "Gagamitin ang bagong wika sa susunod na pagsisimula ng CleanIt.";
+"The new language is used the next time CleanIt starts." = "Gagamitin ang bagong wika sa susunod na pagsisimula ng CleanIt.";
 "Later" = "Mamaya";
 "Quit Now" = "Isara Ngayon";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "%lld row ang nabago sa kopya. Isinusulat ng Save sa database screen ang mga ito sa app.";
@@ -825,6 +835,7 @@
 "Continue" = "Magpatuloy";
 "Continue Anyway" = "Magpatuloy Pa Rin";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Binubuksan pa rin ang CleanIt sa kasalukuyang kalagayan nito: maaaring walang laman o mali ang mga listahan, at walang dapat ibalik o tanggalin batay sa mga ito.";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Binubuksan pa rin ang CleanIt sa kasalukuyang kalagayan nito: maaaring walang laman o mali ang mga listahan, at walang dapat ibalik o tanggalin batay sa mga ito.";
 "Continue Anyway?" = "Magpatuloy Pa Rin?";
 "Copy Original Path" = "Kopyahin ang Orihinal na Path";
 "Delete All" = "Tanggalin Lahat";
@@ -852,12 +863,15 @@
 "They can't be found on this device (see Log for the reason)." = "Hindi sila mahanap sa device na ito (tingnan ang Log para sa dahilan).";
 "Try Again" = "Subukang Muli";
 "WQ Files can't work properly here" = "Hindi gagana nang maayos dito ang CleanIt";
+"CleanIt can't work properly here" = "Hindi gagana nang maayos dito ang CleanIt";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "Huminto rito ang CleanIt sa halip na magpakita ng walang laman o maling mga listahan. Maaaring harangan ng bagong bersyon ng iOS ang sandbox access nito; ipadala ang Talaan kasama ang modelo ng device at bersyon ng iOS.";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "Huminto rito ang CleanIt sa halip na magpakita ng walang laman o maling mga listahan. Maaaring harangan ng bagong bersyon ng iOS ang sandbox access nito; ipadala ang Talaan kasama ang modelo ng device at bersyon ng iOS.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "Hindi pa nasusubukan ang iOS %@ sa bersyong ito ng CleanIt.";
 "iOS version" = "Bersyon ng iOS";
 "Reset Access Cache" = "I-reset ang Access Cache";
 "Reset Access Cache?" = "I-reset ang Access Cache?";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Maaaring maiwan ng ibang app na gumagamit ng App Group ng CleanIt (halimbawa, app na nilagdaan gamit ang parehong tool) ang cache folder nito sa estadong humaharang sa sandbox access. Ibinabalik nito ang dating estado; walang tinatanggal.";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Maaaring maiwan ng ibang app na gumagamit ng App Group ng CleanIt (halimbawa, app na nilagdaan gamit ang parehong tool) ang cache folder nito sa estadong humaharang sa sandbox access. Ibinabalik nito ang dating estado; walang tinatanggal.";
 "Reset" = "I-reset";
 "Reset failed" = "Nabigo ang pag-reset";
 "The App Group is missing." = "Nawawala ang App Group.";
@@ -959,7 +973,9 @@
 "Reopen Last Folder" = "Muling Buksan ang Huling Folder";
 "Check for Updates" = "Tingnan kung may Update";
 "WQ Files %@ is available" = "Available na ang CleanIt %@";
+"CleanIt %@ is available" = "Available na ang CleanIt %@";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Muling Buksan ang Huling Folder: magsisimula ang CleanIt sa folder na huli mong binuksan. Tingnan kung may Update: dalawang beses sa isang araw, binabasa ng CleanIt ang pampublikong listahan ng release sa GitHub at nagpapakita ng abiso kapag may bagong bersyon; walang ipinapadalang impormasyon tungkol sa device mo.";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Muling Buksan ang Huling Folder: magsisimula ang CleanIt sa folder na huli mong binuksan. Tingnan kung may Update: dalawang beses sa isang araw, binabasa ng CleanIt ang pampublikong listahan ng release sa GitHub at nagpapakita ng abiso kapag may bagong bersyon; walang ipinapadalang impormasyon tungkol sa device mo.";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "Walang access ang CleanIt sa data ng app sa ngayon (%@). Walang na-backup; subukang muli.";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "Walang Documents o Library sa data folder ng app kaya walang dapat i-backup.";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "Walang laman ang backup na ito (ginawa ito noong walang access ang CleanIt sa app). Mabubura ang data ng app kung ibabalik ito, kaya walang binago.";
@@ -976,12 +992,14 @@
 "New Design" = "Bagong Disenyo";
 "Troubleshooting" = "Pag-troubleshoot";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "I-reset ang Access Cache: gamitin ito kapag nananatiling walang laman ang mga folder o sinasabi ng startup check na nabigo ang sandbox access. Inaayos nito ang sariling cache folder ng CleanIt sa App Group nito; walang tinatanggal.";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "I-reset ang Access Cache: gamitin ito kapag nananatiling walang laman ang mga folder o sinasabi ng startup check na nabigo ang sandbox access. Inaayos nito ang sariling cache folder ng CleanIt sa App Group nito; walang tinatanggal.";
 "Access Cache Reset" = "Na-reset ang Access Cache";
 "The access cache was repaired. If folders still stay empty, send the Log." = "Naayos na ang access cache. Kung nananatiling walang laman ang mga folder, ipadala ang Talaan.";
 "Plain Background" = "Payak na Background";
 "Plain Background: a plain black (or white) background instead of the colored one." = "Payak na Background: simpleng itim (o puti) na background sa halip na may kulay.";
 "No access" = "Walang access";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "Pag-aari ito ng %@ (mode %o). Tumatakbo ang CleanIt bilang mobile (uid %d) at hindi ito mabubuksan; walang app na walang root access ang makakagawa nito.";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "Pag-aari ito ng %@ (mode %o). Tumatakbo ang CleanIt bilang mobile (uid %d) at hindi ito mabubuksan; walang app na walang root access ang makakagawa nito.";
 "iOS %@ isn't supported" = "Hindi suportado ang iOS %@";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "Kailangan ng CleanIt ang iOS 26 o 27. Doon lang umiiral ang sandbox escape na ginagamit nito, kaya sarado ang lahat ng folder sa bersyong ito.\n\nSa iOS 17 at 18, maaaring i-browse ng Cyanide ang mga folder na ito.";
 "Cyanide on GitHub" = "Cyanide sa GitHub";
@@ -1097,6 +1115,7 @@
 "Custom Inspector" = "Pasadyang Inspektor";
 "Custom Inspector…" = "Pasadyang Inspektor…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Ang mga custom inspector ay maliliit na JavaScript program na nagpapakita ng nilalaman ng file ayon sa gusto mo. Maglagay ng isang folder bawat inspector (manifest.json at inspect.js) sa folder na Inspectors ng CleanIt, na maa-access din sa Files app. Inilalarawan ng README sa GitHub ang format.";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Ang mga custom inspector ay maliliit na JavaScript program na nagpapakita ng nilalaman ng file ayon sa gusto mo. Maglagay ng isang folder bawat inspector (manifest.json at inspect.js) sa folder na Inspectors ng CleanIt, na maa-access din sa Files app. Inilalarawan ng README sa GitHub ang format.";
 "Fix the inspector's script, then tap to run it again." = "Ayusin ang script ng inspector, pagkatapos ay i-tap upang patakbuhin itong muli.";
 "From the inspector in %@. Tap a value to copy it." = "Mula sa inspector sa %@. I-tap ang value upang kopyahin ito.";
 "Inspectors" = "Mga Inspector";
@@ -1149,6 +1168,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "Palaging Piliin: pipiliin ito pagkatapos ng bawat scan at kapag ginamit ang Piliin Lahat, gaya ng mga cache. Piliin nang Mano-mano: ikaw ang pipili nito sa bawat pagkakataon. Maaari mo itong baguhin sa ibang pagkakataon sa pamamagitan ng pagpindot nang matagal dito sa Cache Cleaner.\n\nIdagdag lamang ang kayang mawala sa app: anumang iniimbak nito roon (draft, download, login) ay mawawala kapag nilinis.";
 "App Store Icons" = "Mga Icon ng App Store";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "Mga Icon ng App Store: madalas hindi pinapayagan ng iOS ang CleanIt na basahin ang mga icon ng ibang app. Kapag naka-on, hinihingi ito ng CleanIt sa App Store ng Apple, kaya ipinapadala sa Apple ang mga id ng iyong mga app kasama ang iyong rehiyon at mga gustong wika. Para sa sideloaded na app, pindutin ito nang matagal at gamitin ang “Pumili ng Icon”.";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "Mga Icon ng App Store: madalas hindi pinapayagan ng iOS ang CleanIt na basahin ang mga icon ng ibang app. Kapag naka-on, hinihingi ito ng CleanIt sa App Store ng Apple, kaya ipinapadala sa Apple ang mga id ng iyong mga app kasama ang iyong rehiyon at mga gustong wika. Para sa sideloaded na app, pindutin ito nang matagal at gamitin ang “Pumili ng Icon”.";
 "Another app is using this file and has locked it. Quit that app and try again." = "Ginagamit at ni-lock ng ibang app ang file na ito. Isara ang app na iyon at subukang muli.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "Hindi binago: kabilang ang %@ sa parehong SQLite database at ginagamit ito ng ibang app. Magkakasabay lang mababago ang mga file nito. Isara ang app na iyon at subukang muli.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "Hindi binago: nabigo ang %@ ng parehong SQLite database, at magkakasabay lang mababago ang mga file nito.";
@@ -1166,6 +1186,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "Hindi maaaring magbasa ng mga file ang Shortcuts. I-on ang Payagan ang Shortcuts na Basahin ang mga File sa settings ng CleanIt.";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "Hindi maaaring magbago ng mga file ang Shortcuts. I-on ang Payagan ang Shortcuts na Baguhin ang mga File sa settings ng CleanIt.";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Payagan ang Shortcuts na Basahin at Baguhin ang mga File: Nagdadagdag ang CleanIt ng mga action sa Shortcuts app. Tumatakbo ang mga ito nang hindi binubuksan ang CleanIt at nang hindi nagtatanong. Ang pagbasa ay nagpapahintulot sa mga shortcut at automation na ilista ang mga folder at backup at kumuha ng mga file mula sa data ng anumang app. Ang pagbabago ay nagpapahintulot sa kanila na kopyahin, ilipat, palitan ang pangalan, i-save at burahin ang mga file, linisin ang cache ng isang app, at i-back up at i-restore ang mga app; kailangan din ng pagbura at paglilinis ang Payagan ang Pagtanggal. I-on lang ang mga ito kung mga shortcut na pinagkakatiwalaan mo ang pinapatakbo mo: ang shortcut na nakakabasa ng mga file ay maaari ring ipadala ang mga ito kahit saan.";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Payagan ang Shortcuts na Basahin at Baguhin ang mga File: Nagdadagdag ang CleanIt ng mga action sa Shortcuts app. Tumatakbo ang mga ito nang hindi binubuksan ang CleanIt at nang hindi nagtatanong. Ang pagbasa ay nagpapahintulot sa mga shortcut at automation na ilista ang mga folder at backup at kumuha ng mga file mula sa data ng anumang app. Ang pagbabago ay nagpapahintulot sa kanila na kopyahin, ilipat, palitan ang pangalan, i-save at burahin ang mga file, linisin ang cache ng isang app, at i-back up at i-restore ang mga app; kailangan din ng pagbura at paglilinis ang Payagan ang Pagtanggal. I-on lang ang mga ito kung mga shortcut na pinagkakatiwalaan mo ang pinapatakbo mo: ang shortcut na nakakabasa ng mga file ay maaari ring ipadala ang mga ito kahit saan.";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "Pumili ng ZIP o Apps Manager .adbk file, o folder na naglalaman ng Documents o Library.";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "Walang nahanap na app na may ganitong identifier. Gamitin ang Kopyahin ang Bundle ID sa Apps o Cache Cleaner upang makuha ito.";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "Hindi maililipat o mapapalitan ang pangalan ng folder na ito: naglalaman ito ng data ng app o ng system.";
@@ -1180,6 +1201,7 @@
 "Enter three octal digits, like 644 or 755." = "Maglagay ng tatlong octal digit, gaya ng 644 o 755.";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "Pinapahintulutan ng Execute na buksan ang folder. Tanging may-ari ng item ang maaaring magbago ng mga pahintulot nito.";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "Kung walang read at write para sa may-ari (at execute para sa folder), maaaring hindi na ito magamit ng app na kinabibilangan nito at ng CleanIt. Baguhin pa rin?";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "Kung walang read at write para sa may-ari (at execute para sa folder), maaaring hindi na ito magamit ng app na kinabibilangan nito at ng CleanIt. Baguhin pa rin?";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "Hindi mababago ang mga pahintulot ng folder na ito: naglalaman ito ng data ng app o ng system.";
 "Only the permissions of files and folders can be changed." = "Mga pahintulot lang ng mga file at folder ang maaaring baguhin.";
 "The item changed while its permissions were being changed." = "Nagbago ang item habang binabago ang mga pahintulot nito.";
@@ -1203,6 +1225,7 @@
 "Release Notes" = "Mga Tala sa Release";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Patuloy na binago ng app ang mga file habang kinokopya ang mga ito. Isara ito sa pamamagitan ng pag-swipe pataas sa app switcher, maghintay sandali, at subukan ulit.";
 "WQ Files Quit Unexpectedly" = "Biglang nagsara ang CleanIt";
+"CleanIt Quit Unexpectedly" = "Biglang nagsara ang CleanIt";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "Nag-crash ang CleanIt noong huling ginamit ito. Nasa Talaan ang ulat ng pag-crash. Ilakip ito sa isang issue sa GitHub para makatulong na maayos ang sanhi.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Pumili ng backup ng grupo ng app na ibinahagi mula sa CleanIt: ang ZIP file o ang na-extract na folder.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "May ilang backup ng grupo ng app dito (%@). Pumili ng isa sa mga folder na iyon.";
@@ -1348,7 +1371,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "Pinutol ng Siri Shortcuts service na dinadaanan ng hotd0g ang koneksyon sa CleanIt, at walang application-identifier ang signature ng install na ito, na kailangan ng service kahit man lang sa iOS 16 at 17 (pinapanatili ng TrollStore ang sariling entitlements ng IPA, at wala nito ang CleanIt.ipa). I-install ang CleanIt-trollstore.tipa mula sa release gamit ang TrollStore; mananatili ang iyong data.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "Sumasagot lang ang Siri Shortcuts service na dinadaanan ng hotd0g sa mga app na naka-register sa iOS, at wala pang record ang iOS ng CleanIt (%@). I-restart ang device; sa jailbroken na device, nire-register din ito ng uicache.";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "Gamit ang hotd0g, naaabot ng CleanIt ang data ng app, extension, daemon at App Group at ang Media sa ilalim ng /var/mobile. Sa iOS 18 at mas luma, tinatanggihan ang Library (/var/mobile/Library). Hindi maaabot ang Data ng System, Mga System Group at iba pang folder sa ilalim ng /var/containers.";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "Gamit ang hotd0g, naaabot ng CleanIt ang data ng app, extension, daemon at App Group at ang Media sa ilalim ng /var/mobile. Sa iOS 18 at mas luma, tinatanggihan ang Library (/var/mobile/Library). Hindi maaabot ang Data ng System, Mga System Group at iba pang folder sa ilalim ng /var/containers.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Hindi sumasagot ang Siri Shortcuts service na dinadaanan ng hotd0g. I-restart ang device, pagkatapos ay buksan muli ang CleanIt. Sa jailbroken na device, pareho ang epekto ng pag-kill sa siriactionsd (halimbawa gamit ang CocoaTop): magsisimula itong muli sa susunod na koneksyon.";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Hindi sumasagot ang Siri Shortcuts service na dinadaanan ng hotd0g. I-restart ang device, pagkatapos ay buksan muli ang CleanIt. Sa jailbroken na device, pareho ang epekto ng pag-kill sa siriactionsd (halimbawa gamit ang CocoaTop): magsisimula itong muli sa susunod na koneksyon.";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "Mga sandbox escape: worse_query ni @forcequitOS at hotd0g ni @lost_fnm";
 "Prefer hotd0g" = "Unahin ang hotd0g";
 "worse_query only" = "worse_query lang";
@@ -1366,14 +1391,17 @@
 "%@\n\nSee Log for details." = "%@\n\nTingnan ang Log para sa mga detalye.";
 "Using worse_query" = "Ginagamit ang worse_query";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "Hindi mailista ng hotd0g ang mga folder nang walang carrier, kaya patuloy na ginagamit ng CleanIt ang worse_query, na gumagana na rito.";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "Hindi mailista ng hotd0g ang mga folder nang walang carrier, kaya patuloy na ginagamit ng CleanIt ang worse_query, na gumagana na rito.";
 "Testing hotd0g" = "Sinusubukan ang hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Kumokonekta sa Siri Shortcuts at inililista ang mga folder ng app…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pumili ng anumang folder sa ilalim ng On My iPhone. Sine-save ng CleanIt ang FileProvider bookmark nito para sa hotd0g; hindi binabasa, kinokopya, o binabago ang folder mismo. Kailangan mo lang gawin itong muli kung tumigil sa paggana ang naka-save na bookmark.";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pumili ng anumang folder sa ilalim ng On My iPhone. Sine-save ng CleanIt ang FileProvider bookmark nito para sa hotd0g; hindi binabasa, kinokopya, o binabago ang folder mismo. Kailangan mo lang gawin itong muli kung tumigil sa paggana ang naka-save na bookmark.";
 "Choose Folder" = "Pumili ng Folder";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Hindi nagbigay ng FileProvider bookmark ang napiling item. Pumili ng folder sa ilalim ng On My iPhone o ibang file provider. Tingnan ang Log para sa mga detalye.";
 "hotd0g Still Can't Connect" = "Hindi Pa Rin Makakonekta ang hotd0g";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Na-save na ang carrier, pero hindi mailista ng hotd0g ang isang folder: %@\n\nTingnan ang Log para sa mga detalye.";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Suriin ang hotd0g: sinusubukan kung mabubuksan ng hotd0g ang mga folder ng app. Kusang sine-set up ng CleanIt ang hotd0g; hihingi lang ito ng folder kung pumalya iyon.";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "Suriin ang hotd0g: sinusubukan kung mabubuksan ng hotd0g ang mga folder ng app. Kusang sine-set up ng CleanIt ang hotd0g; hihingi lang ito ng folder kung pumalya iyon.";
 "%@. The previous data was put back.%@" = "%@. Naibalik ang dating data.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, at nabigo rin ang pagbabalik ng dating data (%@). Nasa backup %@ ito; tingnan ang Talaan.%@";
 "%@ Some selected backups may still exist." = "%@ Maaaring may mga napiling backup pang natitira.";
@@ -1389,6 +1417,7 @@
 "Flow" = "Daloy";
 "Minimal" = "Minimalista";
 "WQ Files requires iOS 15 or later." = "Kailangan ng CleanIt ang iOS 15 o mas bago.";
+"CleanIt requires iOS 15 or later." = "Kailangan ng CleanIt ang iOS 15 o mas bago.";
 "no FileProvider carrier" = "walang FileProvider carrier";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "walang FileProvider carrier, at tinatanggihan ang karaniwang ruta ng bookmark sa bersyong ito ng iOS";
 "failed" = "nabigo";
@@ -1419,6 +1448,7 @@
 "Search this folder and subfolders" = "Maghanap sa folder na ito at sa mga subfolder";
 "Show in Folder" = "Ipakita sa Folder";
 "Update to WQ Files %@" = "Mag-update sa CleanIt %@";
+"Update to CleanIt %@" = "Mag-update sa CleanIt %@";
 "Install with TrollStore" = "I-install gamit ang TrollStore";
 "Download in Browser" = "I-download sa Browser";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Kailangang naka-on ang URL Scheme sa settings ng TrollStore para sa “I-install gamit ang TrollStore”; kung hindi, bubuksan ng iOS ang Magnifier app. Sine-save ng “I-download sa Browser” ang .tipa para buksan sa TrollStore.";
@@ -1439,6 +1469,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Hindi makapili ng folder";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "Tumanggi ang iOS na buksan ang folder picker: binabago ng tool na nag-install ng CleanIt kung paano pinipili ang mga file, at hindi gumagana ang pagbabagong iyon sa mga folder. I-install ang CleanIt nang walang ganoong opsyon sa pag-import ng file, o sa LiveContainer, i-on ang Fix File Import.";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "Tumanggi ang iOS na buksan ang folder picker: binabago ng tool na nag-install ng CleanIt kung paano pinipili ang mga file, at hindi gumagana ang pagbabagong iyon sa mga folder. I-install ang CleanIt nang walang ganoong opsyon sa pag-import ng file, o sa LiveContainer, i-on ang Fix File Import.";
 "%@ was removed from the Cache Cleaner" = "Inalis ang %@ sa Cache Cleaner";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "Basahin lang: ira-round ng XML ang mga petsa nito sa segundo. I-edit ito sa plist editor.";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Hindi binura: may hawak ang %@ na mga pagbabago ng SQLite database na %@ na wala pa rito. Burahin na lang ang %@: sabay na binubura at ibinabalik ang mga file nito.";
@@ -1462,6 +1493,7 @@
 "Windows with unsaved changes stay open." = "Mananatiling bukas ang mga window na may hindi na-save na pagbabago.";
 "Restore Windows" = "Ibalik ang mga Window";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Ibalik ang mga Window: babalik ang lahat ng nakabukas na window kapag muling binuksan ang CleanIt. Kapag naka-off, ang window lang sa harap ang babalik, at kapag naka-on lang ang Muling Buksan ang Huling Folder.";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Ibalik ang mga Window: babalik ang lahat ng nakabukas na window kapag muling binuksan ang CleanIt. Kapag naka-off, ang window lang sa harap ang babalik, at kapag naka-on lang ang Muling Buksan ang Huling Folder.";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Hindi na-import: naiwan dito ang %@ mula sa naunang SQLite database na %@, at babasahin ito ng SQLite bilang bahagi ng ini-import na file. I-import ang file sa ibang pangalan.";
 "Edit Order…" = "I-edit ang Pagkakasunod…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Nabigo ang pag-upload: naputol ang koneksyon. Panatilihing bukas at nasa screen ang CleanIt hanggang matapos ang pag-upload.";
@@ -1491,11 +1523,13 @@
 "Rename Backup…" = "Palitan ang Pangalan ng Backup…";
 "Rename which backup?" = "Aling backup ang papalitan ng pangalan?";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Ang pangalang ipinapakita sa CleanIt lang ang magbabago. Iwanan itong walang laman para ipakita ulit ang orihinal na pangalan.";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "Ang pangalang ipinapakita sa CleanIt lang ang magbabago. Iwanan itong walang laman para ipakita ulit ang orihinal na pangalan.";
 "Save to Files…" = "I-save sa Files…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Hindi isinama: %lu. Hindi mabasa ang mga item na ito, o mga link o espesyal na file ang mga ito.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Bahagi ito ng iyong library ng larawan, musika, o ringtone. Maaaring masira ang library kung buburahin ito rito. Kung maaari, burahin ito sa Photos o Music app.";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Hindi ito pinapayagan ng mga pahintulot ng item na ito (mode %03o), pero puwede mong baguhin ang mga ito: pindutin nang matagal ang item, pagkatapos ay %@ → %@ → %03o.";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Hindi hinahayaan ng mga pahintulot ng item na ito (mode %03o) na buksan ito ng CleanIt. Puwedeng baguhin ng CleanIt ang mga ito sa %03o at buksan ang item. Maaaring sinadya ng app na may-ari nito ang pagtatakda sa mga ito.";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Hindi hinahayaan ng mga pahintulot ng item na ito (mode %03o) na buksan ito ng CleanIt. Puwedeng baguhin ng CleanIt ang mga ito sa %03o at buksan ang item. Maaaring sinadya ng app na may-ari nito ang pagtatakda sa mga ito.";
 "Change and Open" = "Baguhin at Buksan";
 "Delete from Photos" = "Burahin sa Photos";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Kung ang file lang ang buburahin, maiiwan ang entry nito sa Photos. Sa halip, inililipat ng “Burahin sa Photos” ang item sa Recently Deleted sa Photos app, at aalisin ng iOS ang file makalipas ang mga 30 araw. Kung may iCloud Photos, mabubura ito sa lahat ng device mo.";

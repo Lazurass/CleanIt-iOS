@@ -9,6 +9,7 @@
 "Restore failed" = "Pemulihan gagal";
 "Restore recovery" = "Pemulihan pemulihan";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "Kontainer";
 "Tools" = "Alat";
 "App Data" = "Data Aplikasi";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "Hanya file biasa yang dapat dibagikan.";
 "Symbolic link" = "Tautan simbolis";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "CleanIt tidak mengikuti tautan simbolis saat melihat, membagikan, atau mengedit.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "CleanIt tidak mengikuti tautan simbolis saat melihat, membagikan, atau mengedit.";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt tidak mengikuti tautan simbolis saat melihat, membagikan, atau mengedit. Gunakan Salin Path untuk membuka target secara langsung.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt tidak mengikuti tautan simbolis saat melihat, membagikan, atau mengedit. Gunakan Salin Path untuk membuka target secara langsung.";
 "Symbolic links are not followed for viewing, sharing or editing." = "Tautan simbolis tidak diikuti saat melihat, membagikan, atau mengedit.";
 "Delete backups?" = "Hapus cadangan?";
 "Delete backup?" = "Hapus cadangan?";
@@ -539,8 +542,10 @@
 "Not Now" = "Jangan Sekarang";
 "Start Scan" = "Mulai Pemindaian";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "Untuk menampilkan %@, CleanIt harus memeriksa setiap file di perangkat ini sekali: %@ file, %@.\n\nIni hanya diperlukan pertama kali; pemindaian berikutnya hanya memeriksa file baru dan memerlukan beberapa detik.\n\nBiarkan CleanIt tetap terbuka selama pemindaian.";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "Untuk menampilkan %@, CleanIt harus memeriksa setiap file di perangkat ini sekali: %@ file, %@.\n\nIni hanya diperlukan pertama kali; pemindaian berikutnya hanya memeriksa file baru dan memerlukan beberapa detik.\n\nBiarkan CleanIt tetap terbuka selama pemindaian.";
 "Scanning all files" = "Memindai semua file";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "iOS tidak mengizinkan CleanIt menampilkan daftar folder ini secara langsung, jadi aplikasi memeriksa setiap file di perangkat ini sekali. Proses ini hanya lambat pertama kali: pemindaian berikutnya hanya memeriksa file baru.\n\nBiarkan CleanIt tetap terbuka. Beralih ke aplikasi lain atau mengunci layar akan menjeda pemindaian.";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "iOS tidak mengizinkan CleanIt menampilkan daftar folder ini secara langsung, jadi aplikasi memeriksa setiap file di perangkat ini sekali. Proses ini hanya lambat pertama kali: pemindaian berikutnya hanya memeriksa file baru.\n\nBiarkan CleanIt tetap terbuka. Beralih ke aplikasi lain atau mengunci layar akan menjeda pemindaian.";
 "Starting…" = "Memulai…";
 "Hide" = "Sembunyikan";
 "Stop Scan" = "Hentikan Pemindaian";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "Salin Bundle ID";
 "%@ of data" = "%@ data";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt tidak memiliki App Group, sehingga tidak dapat membuka folder aplikasi lain. Tanda tangani ulang dengan alat yang mempertahankan App Group (lihat bagian Signing di README).";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt tidak memiliki App Group, sehingga tidak dapat membuka folder aplikasi lain. Tanda tangani ulang dengan alat yang mempertahankan App Group (lihat bagian Signing di README).";
 "Save in progress" = "Penyimpanan sedang berlangsung";
 "Wait for the current save to finish before leaving or making more changes." = "Tunggu hingga penyimpanan saat ini selesai sebelum keluar atau membuat perubahan lain.";
 "Discard changes?" = "Buang perubahan?";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "target cache yang dipindai tidak lengkap";
 "the app container identity or ancestry is unavailable" = "identitas atau asal-usul kontainer aplikasi tidak tersedia";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
 "0 KB" = "0 KB";
 "Discard" = "Buang";
 "%@ · %@ · no identifier" = "%@ · %@ · tanpa identifier";
@@ -751,6 +758,7 @@
 "There is no complete backup of %@ to restore." = "Tidak ada cadangan lengkap %@ untuk dipulihkan.";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "Dipilih: %lu. Item yang dipilih beserta seluruh isinya akan dihapus permanen. Tindakan ini tidak dapat diurungkan.";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "Aktifkan Izinkan Penghapusan di layar awal CleanIt untuk menghapus atau membersihkan.";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "Aktifkan Izinkan Penghapusan di layar awal CleanIt untuk menghapus atau membersihkan.";
 
 /* 0.9.1: offloaded apps, Import as Backup, Keep Data Before Restore */
 " · offloaded" = " · dibongkar";
@@ -779,7 +787,9 @@
 "Language" = "Bahasa";
 "System Default" = "Default Sistem";
 "Restart WQ Files" = "Mulai Ulang CleanIt";
+"Restart CleanIt" = "Mulai Ulang CleanIt";
 "The new language is used the next time WQ Files starts." = "Bahasa baru akan digunakan saat CleanIt dijalankan berikutnya.";
+"The new language is used the next time CleanIt starts." = "Bahasa baru akan digunakan saat CleanIt dijalankan berikutnya.";
 "Later" = "Nanti";
 "Quit Now" = "Keluar Sekarang";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "%lld baris diubah dalam salinan. Simpan di layar database untuk menulisnya ke aplikasi.";
@@ -825,6 +835,7 @@
 "Continue" = "Lanjutkan";
 "Continue Anyway" = "Tetap Lanjutkan";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Tetap Lanjutkan akan membuka CleanIt dalam kondisi saat ini: daftar mungkin kosong atau salah, dan tidak ada yang boleh dipulihkan atau dihapus berdasarkan daftar tersebut.";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Tetap Lanjutkan akan membuka CleanIt dalam kondisi saat ini: daftar mungkin kosong atau salah, dan tidak ada yang boleh dipulihkan atau dihapus berdasarkan daftar tersebut.";
 "Continue Anyway?" = "Tetap Lanjutkan?";
 "Copy Original Path" = "Salin Path Asli";
 "Delete All" = "Hapus Semua";
@@ -852,12 +863,15 @@
 "They can't be found on this device (see Log for the reason)." = "Item tersebut tidak dapat ditemukan di perangkat ini (lihat Log untuk alasannya).";
 "Try Again" = "Coba Lagi";
 "WQ Files can't work properly here" = "CleanIt tidak dapat berfungsi dengan baik di sini";
+"CleanIt can't work properly here" = "CleanIt tidak dapat berfungsi dengan baik di sini";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt berhenti di sini alih-alih menampilkan daftar kosong atau salah. Versi iOS baru dapat memblokir akses sandbox-nya; kirimkan Catatan beserta model perangkat dan versi iOS Anda.";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt berhenti di sini alih-alih menampilkan daftar kosong atau salah. Versi iOS baru dapat memblokir akses sandbox-nya; kirimkan Catatan beserta model perangkat dan versi iOS Anda.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ belum diuji dengan versi CleanIt ini.";
 "iOS version" = "Versi iOS";
 "Reset Access Cache" = "Atur Ulang Cache Akses";
 "Reset Access Cache?" = "Atur Ulang Cache Akses?";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Aplikasi lain yang berbagi App Group CleanIt (misalnya aplikasi yang ditandatangani dengan alat yang sama) dapat meninggalkan folder cache dalam keadaan yang memblokir akses sandbox. Ini mengembalikannya ke kondisi semula; tidak ada yang dihapus.";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Aplikasi lain yang berbagi App Group CleanIt (misalnya aplikasi yang ditandatangani dengan alat yang sama) dapat meninggalkan folder cache dalam keadaan yang memblokir akses sandbox. Ini mengembalikannya ke kondisi semula; tidak ada yang dihapus.";
 "Reset" = "Atur Ulang";
 "Reset failed" = "Pengaturan ulang gagal";
 "The App Group is missing." = "App Group tidak ditemukan.";
@@ -959,7 +973,9 @@
 "Reopen Last Folder" = "Buka Kembali Folder Terakhir";
 "Check for Updates" = "Periksa Pembaruan";
 "WQ Files %@ is available" = "CleanIt %@ tersedia";
+"CleanIt %@ is available" = "CleanIt %@ tersedia";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Buka Kembali Folder Terakhir: CleanIt dimulai di folder yang terakhir Anda buka. Periksa Pembaruan: dua kali sehari CleanIt membaca daftar rilis publik di GitHub dan menampilkan pemberitahuan saat versi baru tersedia; tidak ada informasi perangkat yang dikirim.";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Buka Kembali Folder Terakhir: CleanIt dimulai di folder yang terakhir Anda buka. Periksa Pembaruan: dua kali sehari CleanIt membaca daftar rilis publik di GitHub dan menampilkan pemberitahuan saat versi baru tersedia; tidak ada informasi perangkat yang dikirim.";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "CleanIt tidak memiliki akses ke data aplikasi saat ini (%@). Tidak ada yang dicadangkan; coba lagi.";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "Folder data aplikasi tidak berisi Documents maupun Library, jadi tidak ada yang dapat dicadangkan.";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "Cadangan ini kosong (dibuat saat CleanIt tidak memiliki akses ke aplikasi). Memulihkannya akan menghapus data aplikasi, jadi tidak ada yang diubah.";
@@ -976,12 +992,14 @@
 "New Design" = "Desain Baru";
 "Troubleshooting" = "Pemecahan Masalah";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "Atur Ulang Cache Akses: gunakan saat folder tetap kosong atau pemeriksaan saat mulai menyatakan akses sandbox gagal. Ini memperbaiki folder cache milik CleanIt di App Group-nya; tidak ada yang dihapus.";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "Atur Ulang Cache Akses: gunakan saat folder tetap kosong atau pemeriksaan saat mulai menyatakan akses sandbox gagal. Ini memperbaiki folder cache milik CleanIt di App Group-nya; tidak ada yang dihapus.";
 "Access Cache Reset" = "Cache Akses Diatur Ulang";
 "The access cache was repaired. If folders still stay empty, send the Log." = "Cache akses telah diperbaiki. Jika folder tetap kosong, kirim Catatan.";
 "Plain Background" = "Latar Belakang Polos";
 "Plain Background: a plain black (or white) background instead of the colored one." = "Latar Belakang Polos: latar belakang hitam (atau putih) polos sebagai pengganti latar berwarna.";
 "No access" = "Tidak ada akses";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "Item ini milik %@ (mode %o). CleanIt berjalan sebagai mobile (uid %d) dan tidak dapat membukanya; tidak ada aplikasi tanpa root yang dapat melakukannya.";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "Item ini milik %@ (mode %o). CleanIt berjalan sebagai mobile (uid %d) dan tidak dapat membukanya; tidak ada aplikasi tanpa root yang dapat melakukannya.";
 "iOS %@ isn't supported" = "iOS %@ tidak didukung";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "CleanIt memerlukan iOS 26 atau 27. Sandbox escape yang digunakannya hanya tersedia di versi tersebut, jadi pada versi ini semua folder tetap tertutup.\n\nDi iOS 17 dan 18, Cyanide dapat menelusuri folder ini.";
 "Cyanide on GitHub" = "Cyanide di GitHub";
@@ -1097,6 +1115,7 @@
 "Custom Inspector" = "Inspektur Kustom";
 "Custom Inspector…" = "Inspektur Kustom…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Inspektur kustom adalah program JavaScript kecil yang menampilkan isi file sesuai keinginan Anda. Letakkan satu folder untuk setiap inspektur (manifest.json dan inspect.js) ke folder Inspectors milik CleanIt, yang juga dapat diakses melalui aplikasi Files. README di GitHub menjelaskan formatnya.";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Inspektur kustom adalah program JavaScript kecil yang menampilkan isi file sesuai keinginan Anda. Letakkan satu folder untuk setiap inspektur (manifest.json dan inspect.js) ke folder Inspectors milik CleanIt, yang juga dapat diakses melalui aplikasi Files. README di GitHub menjelaskan formatnya.";
 "Fix the inspector's script, then tap to run it again." = "Perbaiki skrip inspektur, lalu ketuk untuk menjalankannya lagi.";
 "From the inspector in %@. Tap a value to copy it." = "Dari inspektur di %@. Ketuk nilai untuk menyalinnya.";
 "Inspectors" = "Inspektur";
@@ -1149,6 +1168,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "Selalu Pilih: item dipilih setelah setiap pemindaian dan melalui Pilih Semua, seperti cache. Pilih Manual: Anda memilihnya setiap kali. Anda dapat mengubahnya nanti dengan menekan lama item di Pembersih Cache.\n\nHanya tambahkan hal yang tidak diperlukan aplikasi: apa pun yang disimpan di sana (draf, unduhan, login) akan hilang setelah dibersihkan.";
 "App Store Icons" = "Ikon App Store";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "Ikon App Store: iOS sering tidak mengizinkan CleanIt membaca ikon app lain. Jika dinyalakan, CleanIt memintanya dari App Store Apple, sehingga id app Anda dikirim ke Apple beserta wilayah dan bahasa pilihan Anda. Untuk app yang di-sideload, sentuh dan tahan app tersebut lalu gunakan “Pilih Ikon”.";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "Ikon App Store: iOS sering tidak mengizinkan CleanIt membaca ikon app lain. Jika dinyalakan, CleanIt memintanya dari App Store Apple, sehingga id app Anda dikirim ke Apple beserta wilayah dan bahasa pilihan Anda. Untuk app yang di-sideload, sentuh dan tahan app tersebut lalu gunakan “Pilih Ikon”.";
 "Another app is using this file and has locked it. Quit that app and try again." = "Aplikasi lain sedang menggunakan dan mengunci file ini. Tutup aplikasi tersebut lalu coba lagi.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "Tidak diubah: %@ termasuk dalam database SQLite yang sama dan sedang digunakan aplikasi lain. File-file tersebut hanya dapat diubah bersama. Tutup aplikasi itu lalu coba lagi.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "Tidak diubah: %@ dari database SQLite yang sama gagal, dan file-file tersebut hanya dapat diubah bersama.";
@@ -1166,6 +1186,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "Pintasan tidak dapat membaca file. Aktifkan Izinkan Pintasan Membaca File di pengaturan CleanIt.";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "Pintasan tidak dapat mengubah file. Aktifkan Izinkan Pintasan Mengubah File di pengaturan CleanIt.";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Izinkan Pintasan Membaca dan Mengubah File: CleanIt menambahkan tindakan ke app Pintasan. Tindakan ini berjalan tanpa membuka CleanIt dan tanpa bertanya. Membaca memungkinkan pintasan dan otomatisasi menampilkan folder dan cadangan serta mengambil file dari data app mana pun. Mengubah memungkinkan mereka menyalin, memindahkan, mengganti nama, menyimpan, dan menghapus file, membersihkan cache app, serta mencadangkan dan memulihkan app; menghapus dan membersihkan juga memerlukan Izinkan Penghapusan. Aktifkan hanya jika Anda menjalankan pintasan yang Anda percayai: pintasan yang dapat membaca file juga dapat mengirimnya ke mana saja.";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Izinkan Pintasan Membaca dan Mengubah File: CleanIt menambahkan tindakan ke app Pintasan. Tindakan ini berjalan tanpa membuka CleanIt dan tanpa bertanya. Membaca memungkinkan pintasan dan otomatisasi menampilkan folder dan cadangan serta mengambil file dari data app mana pun. Mengubah memungkinkan mereka menyalin, memindahkan, mengganti nama, menyimpan, dan menghapus file, membersihkan cache app, serta mencadangkan dan memulihkan app; menghapus dan membersihkan juga memerlukan Izinkan Penghapusan. Aktifkan hanya jika Anda menjalankan pintasan yang Anda percayai: pintasan yang dapat membaca file juga dapat mengirimnya ke mana saja.";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "Pilih file ZIP atau .adbk Apps Manager, atau folder yang berisi Documents atau Library.";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "Tidak ditemukan aplikasi dengan identifier ini. Gunakan Salin Bundle ID di Aplikasi atau Pembersih Cache untuk mendapatkannya.";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "Folder ini tidak dapat dipindahkan atau diganti namanya: folder berisi data aplikasi atau sistem.";
@@ -1180,6 +1201,7 @@
 "Enter three octal digits, like 644 or 755." = "Masukkan tiga digit oktal, seperti 644 atau 755.";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "Izin Jalankan memungkinkan folder dibuka. Hanya pemilik item yang dapat mengubah izinnya.";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "Tanpa izin baca dan tulis untuk pemilik (serta jalankan untuk folder), aplikasi pemilik dan CleanIt mungkin tidak dapat menggunakannya lagi. Tetap ubah?";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "Tanpa izin baca dan tulis untuk pemilik (serta jalankan untuk folder), aplikasi pemilik dan CleanIt mungkin tidak dapat menggunakannya lagi. Tetap ubah?";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "Izin folder ini tidak dapat diubah: folder berisi data aplikasi atau sistem.";
 "Only the permissions of files and folders can be changed." = "Hanya izin file dan folder yang dapat diubah.";
 "The item changed while its permissions were being changed." = "Item berubah saat izinnya sedang diubah.";
@@ -1203,6 +1225,7 @@
 "Release Notes" = "Catatan Rilis";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Aplikasi terus mengubah file saat disalin. Tutup aplikasi dengan menggesernya dari pengalih aplikasi, tunggu sebentar, lalu coba lagi.";
 "WQ Files Quit Unexpectedly" = "CleanIt berhenti secara tiba-tiba";
+"CleanIt Quit Unexpectedly" = "CleanIt berhenti secara tiba-tiba";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "CleanIt mengalami crash saat terakhir dijalankan. Laporannya ada di Catatan. Lampirkan laporan itu pada laporan masalah di GitHub untuk membantu memperbaiki penyebabnya.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Pilih cadangan Grup Aplikasi yang dibagikan dari CleanIt, berupa file ZIP atau folder hasil ekstrak.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Lokasi ini berisi beberapa cadangan Grup Aplikasi (%@). Pilih salah satu folder tersebut.";
@@ -1348,7 +1371,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "Layanan Pintasan Siri, yang dilalui hotd0g, memutus CleanIt, dan tanda tangan instalasi ini tidak memiliki application-identifier, yang dibutuhkan layanan itu setidaknya di iOS 16 dan 17 (TrollStore mempertahankan entitlement milik IPA itu sendiri, dan CleanIt.ipa tidak memilikinya). Instal CleanIt-trollstore.tipa dari rilis dengan TrollStore; data Anda tetap tersimpan.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "Layanan Pintasan Siri, yang dilalui hotd0g, hanya merespons aplikasi yang telah didaftarkan iOS, dan iOS belum memiliki catatan tentang CleanIt (%@). Mulai ulang perangkat; di perangkat yang di-jailbreak, uicache juga dapat mendaftarkannya.";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "Dengan hotd0g, CleanIt dapat menjangkau data aplikasi, ekstensi, daemon, dan App Group, serta Media di bawah /var/mobile. Di iOS 18 dan versi sebelumnya, akses ke Library (/var/mobile/Library) ditolak. Data Sistem, Grup Sistem, dan folder lain di bawah /var/containers tidak dapat dijangkau.";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "Dengan hotd0g, CleanIt dapat menjangkau data aplikasi, ekstensi, daemon, dan App Group, serta Media di bawah /var/mobile. Di iOS 18 dan versi sebelumnya, akses ke Library (/var/mobile/Library) ditolak. Data Sistem, Grup Sistem, dan folder lain di bawah /var/containers tidak dapat dijangkau.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Layanan Pintasan Siri, yang dilalui hotd0g, tidak merespons. Mulai ulang perangkat, lalu buka CleanIt lagi. Di perangkat yang di-jailbreak, menghentikan siriactionsd (misalnya dengan CocoaTop) memberi hasil yang sama: layanan akan berjalan lagi pada koneksi berikutnya.";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Layanan Pintasan Siri, yang dilalui hotd0g, tidak merespons. Mulai ulang perangkat, lalu buka CleanIt lagi. Di perangkat yang di-jailbreak, menghentikan siriactionsd (misalnya dengan CocoaTop) memberi hasil yang sama: layanan akan berjalan lagi pada koneksi berikutnya.";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "Sandbox escape: worse_query oleh @forcequitOS dan hotd0g oleh @lost_fnm";
 "Prefer hotd0g" = "Utamakan hotd0g";
 "worse_query only" = "Hanya worse_query";
@@ -1366,14 +1391,17 @@
 "%@\n\nSee Log for details." = "%@\n\nLihat Log untuk detail.";
 "Using worse_query" = "Menggunakan worse_query";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g tidak dapat menampilkan daftar folder tanpa carrier, jadi CleanIt tetap menggunakan worse_query, yang sudah berfungsi di sini.";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "hotd0g tidak dapat menampilkan daftar folder tanpa carrier, jadi CleanIt tetap menggunakan worse_query, yang sudah berfungsi di sini.";
 "Testing hotd0g" = "Menguji hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Menghubungkan ke Siri Shortcuts dan menampilkan daftar folder aplikasi…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pilih folder mana pun di bawah “Di iPhone Saya”. CleanIt menyimpan bookmark FileProvider untuk hotd0g; folder itu sendiri tidak dibaca, disalin, atau diubah. Anda hanya perlu melakukan ini lagi jika bookmark yang tersimpan berhenti berfungsi.";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pilih folder mana pun di bawah “Di iPhone Saya”. CleanIt menyimpan bookmark FileProvider untuk hotd0g; folder itu sendiri tidak dibaca, disalin, atau diubah. Anda hanya perlu melakukan ini lagi jika bookmark yang tersimpan berhenti berfungsi.";
 "Choose Folder" = "Pilih Folder";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Item yang dipilih tidak memberikan bookmark FileProvider. Pilih folder di bawah “Di iPhone Saya” atau penyedia file lain. Lihat Log untuk detail.";
 "hotd0g Still Can't Connect" = "hotd0g Masih Tidak Dapat Terhubung";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Carrier sudah disimpan, tetapi hotd0g tidak dapat menampilkan daftar folder: %@\n\nLihat Log untuk detail.";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Periksa hotd0g: menguji apakah hotd0g dapat membuka folder app. CleanIt menyiapkan hotd0g sendiri; folder hanya diminta jika itu gagal.";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "Periksa hotd0g: menguji apakah hotd0g dapat membuka folder app. CleanIt menyiapkan hotd0g sendiri; folder hanya diminta jika itu gagal.";
 "%@. The previous data was put back.%@" = "%@. Data sebelumnya telah dipulihkan.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, dan memulihkan data sebelumnya juga gagal (%@). Data itu ada di cadangan %@; lihat Catatan.%@";
 "%@ Some selected backups may still exist." = "%@ Beberapa cadangan yang dipilih mungkin masih ada.";
@@ -1389,6 +1417,7 @@
 "Flow" = "Alur";
 "Minimal" = "Minimalis";
 "WQ Files requires iOS 15 or later." = "CleanIt memerlukan iOS 15 atau lebih baru.";
+"CleanIt requires iOS 15 or later." = "CleanIt memerlukan iOS 15 atau lebih baru.";
 "no FileProvider carrier" = "tidak ada carrier FileProvider";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "tidak ada carrier FileProvider, dan rute bookmark biasa ditolak pada versi iOS ini";
 "failed" = "gagal";
@@ -1419,6 +1448,7 @@
 "Search this folder and subfolders" = "Cari di folder ini dan subfolder";
 "Show in Folder" = "Tampilkan di Folder";
 "Update to WQ Files %@" = "Perbarui ke CleanIt %@";
+"Update to CleanIt %@" = "Perbarui ke CleanIt %@";
 "Install with TrollStore" = "Instal dengan TrollStore";
 "Download in Browser" = "Unduh di Browser";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Instal dengan TrollStore” memerlukan Skema URL diaktifkan di pengaturan TrollStore; jika tidak, iOS membuka app Kaca Pembesar. “Unduh di Browser” menyimpan file .tipa untuk dibuka di TrollStore.";
@@ -1439,6 +1469,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Tidak dapat memilih folder";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS menolak membuka pemilih folder: alat yang memasang CleanIt mengubah cara file dipilih, dan perubahan itu tidak berfungsi untuk folder. Pasang CleanIt tanpa opsi impor file tersebut, atau di LiveContainer aktifkan Fix File Import.";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS menolak membuka pemilih folder: alat yang memasang CleanIt mengubah cara file dipilih, dan perubahan itu tidak berfungsi untuk folder. Pasang CleanIt tanpa opsi impor file tersebut, atau di LiveContainer aktifkan Fix File Import.";
 "%@ was removed from the Cache Cleaner" = "%@ dihapus dari Pembersih Cache";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "Hanya baca: XML akan membulatkan tanggalnya ke detik. Edit di editor plist.";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Tidak dihapus: %@ berisi perubahan database SQLite %@ yang belum ada di dalamnya. Hapus %@ saja: file-filenya dihapus dan dipulihkan bersama.";
@@ -1462,6 +1493,7 @@
 "Windows with unsaved changes stay open." = "Jendela dengan perubahan yang belum disimpan tetap terbuka.";
 "Restore Windows" = "Pulihkan Jendela";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Pulihkan Jendela: semua jendela yang terbuka kembali saat CleanIt dibuka lagi. Jika nonaktif, hanya jendela di depan yang kembali, dan hanya dengan Buka Kembali Folder Terakhir.";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Pulihkan Jendela: semua jendela yang terbuka kembali saat CleanIt dibuka lagi. Jika nonaktif, hanya jendela di depan yang kembali, dan hanya dengan Buka Kembali Folder Terakhir.";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Tidak diimpor: %@ tertinggal di sini dari basis data SQLite sebelumnya bernama %@, dan SQLite akan membacanya sebagai bagian dari file yang diimpor. Impor file dengan nama lain.";
 "Edit Order…" = "Ubah Urutan…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Unggahan gagal: koneksi terputus. Biarkan CleanIt tetap terbuka dan di layar sampai unggahan selesai.";
@@ -1491,11 +1523,13 @@
 "Rename Backup…" = "Ubah Nama Cadangan…";
 "Rename which backup?" = "Cadangan mana yang ingin diubah namanya?";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Hanya nama yang ditampilkan di CleanIt yang berubah. Kosongkan untuk menampilkan kembali nama aslinya.";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "Hanya nama yang ditampilkan di CleanIt yang berubah. Kosongkan untuk menampilkan kembali nama aslinya.";
 "Save to Files…" = "Simpan ke File…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Tidak disertakan: %lu. Item ini tidak dapat dibaca, atau merupakan tautan atau file khusus.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Ini bagian dari perpustakaan foto, musik, atau nada dering Anda. Menghapusnya di sini dapat merusak perpustakaan. Jika bisa, hapus di app Foto atau Musik.";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Izin item ini (mode %03o) tidak memperbolehkannya, tetapi Anda dapat mengubahnya: sentuh lama item, lalu %@ → %@ → %03o.";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Izin item ini (mode %03o) tidak memperbolehkan CleanIt membukanya. CleanIt dapat mengubahnya menjadi %03o dan membuka item ini. App pemiliknya mungkin sengaja mengaturnya demikian.";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Izin item ini (mode %03o) tidak memperbolehkan CleanIt membukanya. CleanIt dapat mengubahnya menjadi %03o dan membuka item ini. App pemiliknya mungkin sengaja mengaturnya demikian.";
 "Change and Open" = "Ubah dan Buka";
 "Delete from Photos" = "Hapus dari Foto";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Jika hanya file yang dihapus, entrinya tetap ada di Foto. “Hapus dari Foto” justru memindahkan item ke Baru Dihapus di app Foto, dan iOS menghapus filenya sekitar 30 hari kemudian. Dengan Foto iCloud, item dihapus dari semua perangkat Anda.";

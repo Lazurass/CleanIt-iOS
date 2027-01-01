@@ -9,6 +9,7 @@
 "Restore failed" = "復元に失敗しました";
 "Restore recovery" = "復元のリカバリ";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "コンテナ";
 "Tools" = "ツール";
 "App Data" = "アプリデータ";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "共有できるのは通常のファイルのみです。";
 "Symbolic link" = "シンボリックリンク";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "CleanIt は表示、共有、編集でシンボリックリンクをたどりません。";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "CleanIt は表示、共有、編集でシンボリックリンクをたどりません。";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt は表示、共有、編集でシンボリックリンクをたどりません。対象を明示的に開くには「パスをコピー」を使ってください。";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt は表示、共有、編集でシンボリックリンクをたどりません。対象を明示的に開くには「パスをコピー」を使ってください。";
 "Symbolic links are not followed for viewing, sharing or editing." = "表示、共有、編集でシンボリックリンクはたどられません。";
 "Delete backups?" = "バックアップを削除しますか？";
 "Delete backup?" = "バックアップを削除しますか？";
@@ -539,8 +542,10 @@
 "Not Now" = "あとで";
 "Start Scan" = "走査を開始";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "%@ を一覧するには、この端末の全ファイルを一度確認する必要があります: %@ 個のファイル、%@。\n\n必要なのは初回のみです。以降の走査は新しいファイルだけを確認するため数秒で終わります。\n\n走査中は CleanIt を開いたままにしてください。";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "%@ を一覧するには、この端末の全ファイルを一度確認する必要があります: %@ 個のファイル、%@。\n\n必要なのは初回のみです。以降の走査は新しいファイルだけを確認するため数秒で終わります。\n\n走査中は CleanIt を開いたままにしてください。";
 "Scanning all files" = "すべてのファイルを走査中";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "iOS では CleanIt がこれらのフォルダを直接一覧できないため、この端末の全ファイルを一度確認します。遅いのは初回のみで、以降の走査は新しいファイルだけを確認します。\n\nCleanIt を開いたままにしてください。別のアプリに切り替えたり画面をロックしたりすると、走査は一時停止します。";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "iOS では CleanIt がこれらのフォルダを直接一覧できないため、この端末の全ファイルを一度確認します。遅いのは初回のみで、以降の走査は新しいファイルだけを確認します。\n\nCleanIt を開いたままにしてください。別のアプリに切り替えたり画面をロックしたりすると、走査は一時停止します。";
 "Starting…" = "開始中…";
 "Hide" = "隠す";
 "Stop Scan" = "走査を停止";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "バンドル ID をコピー";
 "%@ of data" = "データ %@";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt には App グループがないため、他のアプリのフォルダを開けません。App グループを保持するツールで再署名してください（README の「署名」を参照）。";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt には App グループがないため、他のアプリのフォルダを開けません。App グループを保持するツールで再署名してください（README の「署名」を参照）。";
 "Save in progress" = "保存中";
 "Wait for the current save to finish before leaving or making more changes." = "保存が終わるまで、画面を離れたりさらに変更したりしないでください。";
 "Discard changes?" = "変更を破棄しますか？";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "走査したキャッシュ対象が不完全です";
 "the app container identity or ancestry is unavailable" = "アプリのコンテナの識別情報または親階層を取得できません";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@（%@）\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@（%@）\n%@\n\n%@";
 "0 KB" = "0 KB";
 "Discard" = "破棄";
 "%@ · %@ · no identifier" = "%@・%@・識別子なし";
@@ -749,6 +756,7 @@
 "There is no complete backup of %@ to restore." = "%@ の完全なバックアップがないため復元できません。";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "選択済み：%lu。選択した項目とその内容がすべて完全に削除されます。この操作は取り消せません。";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "削除、消去、クリーンを行うには、CleanIt の開始画面で「削除を許可」をオンにしてください。";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "削除、消去、クリーンを行うには、CleanIt の開始画面で「削除を許可」をオンにしてください。";
 " · offloaded" = "・オフロード済み";
 "Installed" = "インストール済み";
 "Offloaded" = "オフロード済み";
@@ -775,7 +783,9 @@
 "Language" = "言語";
 "System Default" = "システムの既定";
 "Restart WQ Files" = "CleanIt を再起動";
+"Restart CleanIt" = "CleanIt を再起動";
 "The new language is used the next time WQ Files starts." = "新しい言語は次回 CleanIt の起動時に使われます。";
+"The new language is used the next time CleanIt starts." = "新しい言語は次回 CleanIt の起動時に使われます。";
 "Later" = "あとで";
 "Quit Now" = "今すぐ終了";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "コピー内で %lld 行が変更されました。データベース画面で保存するとアプリに書き込まれます。";
@@ -821,6 +831,7 @@
 "Continue" = "続ける";
 "Continue Anyway" = "そのまま続ける";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "「そのまま続ける」は CleanIt を現状のまま開きます。リストが空だったり誤っていたりする可能性があり、それに基づいて復元や削除をしないでください。";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "「そのまま続ける」は CleanIt を現状のまま開きます。リストが空だったり誤っていたりする可能性があり、それに基づいて復元や削除をしないでください。";
 "Continue Anyway?" = "そのまま続けますか？";
 "Copy Original Path" = "元のパスをコピー";
 "Delete All" = "すべて削除";
@@ -848,12 +859,15 @@
 "They can't be found on this device (see Log for the reason)." = "この端末では見つかりません（理由はログを参照）。";
 "Try Again" = "再試行";
 "WQ Files can't work properly here" = "この環境では CleanIt は正常に動作できません";
+"CleanIt can't work properly here" = "この環境では CleanIt は正常に動作できません";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt は空や誤ったリストを表示する代わりにここで停止しました。新しい iOS バージョンがサンドボックスアクセスを妨げている可能性があります。端末と iOS バージョンを添えてログを送ってください。";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt は空や誤ったリストを表示する代わりにここで停止しました。新しい iOS バージョンがサンドボックスアクセスを妨げている可能性があります。端末と iOS バージョンを添えてログを送ってください。";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ はこのバージョンの CleanIt ではテストされていません。";
 "iOS version" = "iOS バージョン";
 "Reset Access Cache" = "アクセスキャッシュをリセット";
 "Reset Access Cache?" = "アクセスキャッシュをリセットしますか？";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "CleanIt の App グループを共有する別のアプリ（同じツールで署名されたものなど）が、キャッシュフォルダをサンドボックスアクセスを妨げる状態にする場合があります。ここで元に戻します。何も削除されません。";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "CleanIt の App グループを共有する別のアプリ（同じツールで署名されたものなど）が、キャッシュフォルダをサンドボックスアクセスを妨げる状態にする場合があります。ここで元に戻します。何も削除されません。";
 "Reset" = "リセット";
 "Reset failed" = "リセットに失敗しました";
 "The App Group is missing." = "App グループがありません。";
@@ -955,7 +969,9 @@
 "Reopen Last Folder" = "前回のフォルダを再度開く";
 "Check for Updates" = "アップデートを確認";
 "WQ Files %@ is available" = "CleanIt %@ が利用可能です";
+"CleanIt %@ is available" = "CleanIt %@ が利用可能です";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "前回のフォルダを再度開く: 前回いたフォルダから起動します。アップデートを確認: 1日2回、GitHub の公開リリース一覧を読み、新しいバージョンがあれば通知します。端末に関する情報は送信しません。";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "前回のフォルダを再度開く: 前回いたフォルダから起動します。アップデートを確認: 1日2回、GitHub の公開リリース一覧を読み、新しいバージョンがあれば通知します。端末に関する情報は送信しません。";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "CleanIt は現在このアプリのデータにアクセスできません（%@）。何もバックアップされていません。もう一度お試しください。";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "アプリのデータフォルダに Documents も Library もないため、バックアップするものがありません。";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "このバックアップは空です（CleanIt がアプリにアクセスできないときに作成されました）。復元するとアプリのデータが削除されるため、何も変更されていません。";
@@ -972,12 +988,14 @@
 "New Design" = "新しいデザイン";
 "Troubleshooting" = "トラブルシューティング";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "アクセスキャッシュをリセット: フォルダが空のままの場合や、起動時チェックでサンドボックスアクセスに失敗したと表示された場合に使います。App グループ内の CleanIt 自身のキャッシュフォルダを修復します。何も削除されません。";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "アクセスキャッシュをリセット: フォルダが空のままの場合や、起動時チェックでサンドボックスアクセスに失敗したと表示された場合に使います。App グループ内の CleanIt 自身のキャッシュフォルダを修復します。何も削除されません。";
 "Access Cache Reset" = "アクセスキャッシュをリセットしました";
 "The access cache was repaired. If folders still stay empty, send the Log." = "アクセスキャッシュを修復しました。それでもフォルダが空のままなら、ログを送ってください。";
 "Plain Background" = "単色の背景";
 "Plain Background: a plain black (or white) background instead of the colored one." = "単色の背景: 色付きの背景の代わりに、単色の黒（または白）の背景を使います。";
 "No access" = "アクセスできません";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "この項目は %@（モード %o）に属します。CleanIt は mobile（uid %d）として動作するため開けません。root なしではどのアプリも開けません。";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "この項目は %@（モード %o）に属します。CleanIt は mobile（uid %d）として動作するため開けません。root なしではどのアプリも開けません。";
 "iOS %@ isn't supported" = "iOS %@ は未対応です";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "CleanIt には iOS 26 または 27 が必要です。使用するサンドボックスエスケープはそこにしか存在しないため、このバージョンではすべてのフォルダが開けません。\n\niOS 17 と 18 では Cyanide でこれらのフォルダを閲覧できます。";
 "Cyanide on GitHub" = "GitHub の Cyanide";
@@ -1093,6 +1111,7 @@
 "Custom Inspector" = "カスタムインスペクタ";
 "Custom Inspector…" = "カスタムインスペクタ…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "カスタムインスペクタは、ファイルの内容を好きな形で表示する小さな JavaScript プログラムです。インスペクタごとに 1 つのフォルダ（manifest.json と inspect.js）を CleanIt の Inspectors フォルダに入れてください。このフォルダは「ファイル」App からも開けます。形式は GitHub の README で説明しています。";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "カスタムインスペクタは、ファイルの内容を好きな形で表示する小さな JavaScript プログラムです。インスペクタごとに 1 つのフォルダ（manifest.json と inspect.js）を CleanIt の Inspectors フォルダに入れてください。このフォルダは「ファイル」App からも開けます。形式は GitHub の README で説明しています。";
 "Fix the inspector's script, then tap to run it again." = "インスペクタのスクリプトを修正してから、タップしてもう一度実行してください。";
 "From the inspector in %@. Tap a value to copy it." = "%@ のインスペクタによる結果です。値をタップするとコピーできます。";
 "Inspectors" = "インスペクタ";
@@ -1145,6 +1164,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "常に選択: キャッシュと同じように、スキャンのたびに、また「すべて選択」で選択されます。手動で選択: 毎回自分で選びます。あとでキャッシュクリーナーで長押しして変更できます。\n\nApp がなくても困らないものだけを追加してください。そこに保存されているもの（下書き、ダウンロード、ログイン）はクリーン後に失われます。";
 "App Store Icons" = "App Store のアイコン";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "App Store のアイコン: iOS では、他の App のアイコンを CleanIt が読み取れないことがよくあります。オンにすると、CleanIt が Apple の App Store に問い合わせ、App の ID を地域や優先する言語とともに Apple に送信します。サイドロードした App は、長押しして「アイコンを選択」を使ってください。";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "App Store のアイコン: iOS では、他の App のアイコンを CleanIt が読み取れないことがよくあります。オンにすると、CleanIt が Apple の App Store に問い合わせ、App の ID を地域や優先する言語とともに Apple に送信します。サイドロードした App は、長押しして「アイコンを選択」を使ってください。";
 "Another app is using this file and has locked it. Quit that app and try again." = "別のアプリがこのファイルを使用中で、ロックしています。そのアプリを終了してからもう一度お試しください。";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "変更されていません: %@ は同じ SQLite データベースのファイルで、別のアプリが使用中です。データベースのファイルはまとめてのみ変更されます。そのアプリを終了してからもう一度お試しください。";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "変更されていません: 同じ SQLite データベースの %@ が失敗しました。データベースのファイルはまとめてのみ変更されます。";
@@ -1162,6 +1182,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "ショートカットはファイルを読み取れません。CleanIt の設定で「ショートカットによるファイルの読み取りを許可」をオンにしてください。";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "ショートカットはファイルを変更できません。CleanIt の設定で「ショートカットによるファイルの変更を許可」をオンにしてください。";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "ショートカットによるファイルの読み取りと変更を許可: CleanIt はショートカット App にアクションを追加します。これらは CleanIt を開かず、確認もせずに実行されます。読み取りをオンにすると、ショートカットやオートメーションがフォルダやバックアップを一覧表示し、どの App のデータからもファイルを取得できます。変更をオンにすると、ファイルのコピー、移動、名前変更、保存、削除、App のキャッシュの消去、App のバックアップと復元ができます。削除と消去には「削除を許可」も必要です。信頼できるショートカットだけを実行する場合にのみオンにしてください。ファイルを読み取れるショートカットは、それをどこにでも送信できます。";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "ショートカットによるファイルの読み取りと変更を許可: CleanIt はショートカット App にアクションを追加します。これらは CleanIt を開かず、確認もせずに実行されます。読み取りをオンにすると、ショートカットやオートメーションがフォルダやバックアップを一覧表示し、どの App のデータからもファイルを取得できます。変更をオンにすると、ファイルのコピー、移動、名前変更、保存、削除、App のキャッシュの消去、App のバックアップと復元ができます。削除と消去には「削除を許可」も必要です。信頼できるショートカットだけを実行する場合にのみオンにしてください。ファイルを読み取れるショートカットは、それをどこにでも送信できます。";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "ZIP または Apps Manager の .adbk ファイル、あるいは Documents か Library を含むフォルダを選択してください。";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "この識別子のアプリが見つかりません。アプリ または キャッシュクリーナー の「バンドル ID をコピー」で取得してください。";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "このフォルダは移動も名称変更もできません。アプリまたはシステムのデータが入っています。";
@@ -1176,6 +1197,7 @@
 "Enter three octal digits, like 644 or 755." = "644 や 755 のように 8 進数を 3 桁入力してください。";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "フォルダは「実行」があると開けます。パーミッションを変更できるのは項目の所有者だけです。";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "所有者の読み取りと書き込み（フォルダの場合は実行も）がないと、この項目のアプリと CleanIt が使えなくなる可能性があります。変更しますか？";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "所有者の読み取りと書き込み（フォルダの場合は実行も）がないと、この項目のアプリと CleanIt が使えなくなる可能性があります。変更しますか？";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "このフォルダのパーミッションは変更できません: アプリまたはシステムのデータが含まれています。";
 "Only the permissions of files and folders can be changed." = "変更できるのはファイルとフォルダのパーミッションだけです。";
 "The item changed while its permissions were being changed." = "パーミッションの変更中に項目が変わりました。";
@@ -1199,6 +1221,7 @@
 "Release Notes" = "リリースノート";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "コピー中にアプリがファイルを変更し続けました。アプリを閉じて（Appスイッチャーで上にスワイプ）、少し待ってからもう一度お試しください";
 "WQ Files Quit Unexpectedly" = "CleanIt が予期せず終了しました";
+"CleanIt Quit Unexpectedly" = "CleanIt が予期せず終了しました";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "前回の実行はクラッシュで終了しました。クラッシュレポートはログにあります。GitHub の issue で共有すると、原因の修正に役立ちます。";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "CleanIt から共有された App グループのバックアップを選んでください。ZIP ファイルまたは展開したフォルダです。";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "複数の App グループのバックアップが含まれています（%@）。代わりにこれらのフォルダのいずれかを選んでください。";
@@ -1344,7 +1367,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "hotd0g が経由する Siri ショートカットのサービスが CleanIt との接続を切りました。このインストールの署名には、少なくとも iOS 16 と 17 でこのサービスが必要とする application-identifier がありません（TrollStore は IPA 自身のエンタイトルメントを保持し、CleanIt.ipa にはありません）。リリースの CleanIt-trollstore.tipa を TrollStore でインストールしてください。データは保持されます。";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "hotd0g が経由する Siri ショートカットのサービスは iOS に登録されたアプリにのみ応答しますが、iOS にはまだ CleanIt（%@）の記録がありません。端末を再起動してください。脱獄済みの端末では uicache でも登録できます。";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "hotd0g では、CleanIt は /var/mobile 以下のアプリ、拡張機能、デーモン、App グループのデータと Media にアクセスできます。iOS 18 以前では、Library（/var/mobile/Library）へのアクセスは拒否されます。システムデータ、システムグループ、その他の /var/containers 以下のフォルダにはアクセスできません。";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "hotd0g では、CleanIt は /var/mobile 以下のアプリ、拡張機能、デーモン、App グループのデータと Media にアクセスできます。iOS 18 以前では、Library（/var/mobile/Library）へのアクセスは拒否されます。システムデータ、システムグループ、その他の /var/containers 以下のフォルダにはアクセスできません。";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "hotd0g が経由する Siri ショートカットのサービスが応答しません。端末を再起動してから、CleanIt をもう一度開いてください。脱獄済みの端末では、siriactionsd を終了しても（CocoaTop など）同じ効果があり、次の接続時に再び起動します。";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "hotd0g が経由する Siri ショートカットのサービスが応答しません。端末を再起動してから、CleanIt をもう一度開いてください。脱獄済みの端末では、siriactionsd を終了しても（CocoaTop など）同じ効果があり、次の接続時に再び起動します。";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "サンドボックスエスケープ: worse_query（@forcequitOS）、hotd0g（@lost_fnm）";
 "Prefer hotd0g" = "hotd0g を優先";
 "worse_query only" = "worse_query のみ";
@@ -1362,14 +1387,17 @@
 "%@\n\nSee Log for details." = "%@\n\n詳細は Log を参照してください。";
 "Using worse_query" = "worse_query を使用中";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g はキャリアなしでフォルダを一覧表示できなかったため、CleanIt はここで既に機能している worse_query を使い続けます。";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "hotd0g はキャリアなしでフォルダを一覧表示できなかったため、CleanIt はここで既に機能している worse_query を使い続けます。";
 "Testing hotd0g" = "hotd0g をテスト中";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Siri Shortcuts に接続し、アプリのフォルダを一覧表示しています…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "「このiPhone内」 内の任意のフォルダを選択してください。CleanIt は hotd0g 用の FileProvider ブックマークを保存します。フォルダ自体は読み取り、コピー、変更されません。保存されたブックマークが機能しなくなった場合にのみ、再度この操作が必要です。";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "「このiPhone内」 内の任意のフォルダを選択してください。CleanIt は hotd0g 用の FileProvider ブックマークを保存します。フォルダ自体は読み取り、コピー、変更されません。保存されたブックマークが機能しなくなった場合にのみ、再度この操作が必要です。";
 "Choose Folder" = "フォルダを選択";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "選択した項目は FileProvider ブックマークを提供しませんでした。「このiPhone内」 または別のファイルプロバイダ内のフォルダを選択してください。詳細は Log を参照してください。";
 "hotd0g Still Can't Connect" = "hotd0g がまだ接続できません";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "キャリアは保存されましたが、hotd0g はフォルダを一覧表示できませんでした：%@\n\n詳細は Log を参照してください。";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "hotd0gを確認：hotd0gがアプリのフォルダを開けるかどうかをテストします。hotd0gはCleanItが自動で設定し、失敗した場合にのみフォルダの選択を求めます。";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "hotd0gを確認：hotd0gがアプリのフォルダを開けるかどうかをテストします。hotd0gはCleanItが自動で設定し、失敗した場合にのみフォルダの選択を求めます。";
 "%@. The previous data was put back.%@" = "%@。以前のデータは元に戻されました。%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@。また、以前のデータを元に戻すことにも失敗しました（%@）。データはバックアップ %@ にあります。ログを参照してください。%@";
 "%@ Some selected backups may still exist." = "%@ 選択されたバックアップの一部がまだ存在する可能性があります。";
@@ -1385,6 +1413,7 @@
 "Flow" = "フロー";
 "Minimal" = "ミニマル";
 "WQ Files requires iOS 15 or later." = "CleanIt には iOS 15 以降が必要です。";
+"CleanIt requires iOS 15 or later." = "CleanIt には iOS 15 以降が必要です。";
 "no FileProvider carrier" = "FileProvider キャリアがありません";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "FileProvider キャリアがなく、この iOS バージョンでは通常のブックマーク経路が拒否されます";
 "failed" = "失敗しました";
@@ -1415,6 +1444,7 @@
 "Search this folder and subfolders" = "このフォルダとサブフォルダを検索";
 "Show in Folder" = "フォルダで表示";
 "Update to WQ Files %@" = "CleanIt %@ にアップデート";
+"Update to CleanIt %@" = "CleanIt %@ にアップデート";
 "Install with TrollStore" = "TrollStoreでインストール";
 "Download in Browser" = "ブラウザでダウンロード";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "「TrollStoreでインストール」には、TrollStoreの設定でURLスキームをオンにする必要があります。オフの場合、iOSは拡大鏡アプリを開きます。「ブラウザでダウンロード」は、TrollStoreで開く.tipaを保存します。";
@@ -1435,6 +1465,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "フォルダを選択できません";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOSがフォルダピッカーを開くことを拒否しました。CleanItをインストールしたツールがファイルの選択方法を変更しており、その変更はフォルダでは機能しません。そのファイル読み込みオプションなしでCleanItをインストールするか、LiveContainerで「Fix File Import」をオンにしてください。";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "iOSがフォルダピッカーを開くことを拒否しました。CleanItをインストールしたツールがファイルの選択方法を変更しており、その変更はフォルダでは機能しません。そのファイル読み込みオプションなしでCleanItをインストールするか、LiveContainerで「Fix File Import」をオンにしてください。";
 "%@ was removed from the Cache Cleaner" = "%@ はキャッシュクリーナーから削除されました";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "読み取り専用：XMLでは日付が秒単位に丸められます。plistエディタで編集してください。";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "削除しませんでした：%1$@ には、SQLiteデータベース %2$@ にまだ反映されていない変更があります。代わりに %3$@ を削除してください。ファイルはまとめて削除され、まとめて復元されます。";
@@ -1458,6 +1489,7 @@
 "Windows with unsaved changes stay open." = "保存していない変更があるウインドウは開いたままになります。";
 "Restore Windows" = "ウインドウを復元";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "ウインドウを復元：CleanItを再度起動したときに、開いていたすべてのウインドウが戻ります。オフの場合は前面のウインドウだけが、「前回のフォルダを再度開く」がオンのときにのみ戻ります。";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "ウインドウを復元：CleanItを再度起動したときに、開いていたすべてのウインドウが戻ります。オフの場合は前面のウインドウだけが、「前回のフォルダを再度開く」がオンのときにのみ戻ります。";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "読み込みませんでした: %@ は以前の SQLite データベース %@ の残りで、SQLite は読み込んだファイルの一部として読んでしまいます。別の名前で読み込んでください。";
 "Edit Order…" = "順序を編集…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "アップロードに失敗しました: 接続が切れました。アップロードが終わるまで CleanIt を開いたまま画面に表示しておいてください。";
@@ -1487,11 +1519,13 @@
 "Rename Backup…" = "バックアップの名前を変更…";
 "Rename which backup?" = "どのバックアップの名前を変更しますか？";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "変更されるのはCleanItに表示される名前だけです。空欄にすると元の名前の表示に戻ります。";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "変更されるのはCleanItに表示される名前だけです。空欄にすると元の名前の表示に戻ります。";
 "Save to Files…" = "“ファイル”に保存…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "除外: %lu。これらの項目は読み取れなかったか、リンクまたは特殊ファイルです。";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "これは写真、ミュージック、または着信音のライブラリの一部です。ここで削除するとライブラリが壊れることがあります。可能であれば、写真アプリまたはミュージックアプリで削除してください。";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "この項目のパーミッション（モード %03o）では許可されていませんが、変更できます：項目を長押しし、%@ → %@ → %03o。";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "この項目のパーミッション（モード %03o）では、CleanItで開けません。CleanItでパーミッションを%03oに変更して開くことができます。この項目を所有するAppが意図的に設定した可能性があります。";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "この項目のパーミッション（モード %03o）では、CleanItで開けません。CleanItでパーミッションを%03oに変更して開くことができます。この項目を所有するAppが意図的に設定した可能性があります。";
 "Change and Open" = "変更して開く";
 "Delete from Photos" = "写真Appから削除";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "ファイルだけを削除すると、写真Appに項目が残ります。「写真Appから削除」を選ぶと、項目は写真Appの「最近削除した項目」に移動し、約30日後にiOSがファイルを削除します。iCloud写真を使っている場合は、すべてのデバイスから削除されます。";

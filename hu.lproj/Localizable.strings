@@ -9,6 +9,7 @@
 "Restore failed" = "A visszaállítás nem sikerült";
 "Restore recovery" = "Helyreállítás visszaállítása";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "Konténerek";
 "Tools" = "Eszközök";
 "App Data" = "Alkalmazásadatok";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "Csak normál fájlok oszthatók meg.";
 "Symbolic link" = "Szimbolikus hivatkozás";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "A CleanIt megtekintéskor, megosztáskor és szerkesztéskor nem követi a szimbolikus hivatkozásokat.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "A CleanIt megtekintéskor, megosztáskor és szerkesztéskor nem követi a szimbolikus hivatkozásokat.";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "A CleanIt megtekintéskor, megosztáskor és szerkesztéskor nem követi a szimbolikus hivatkozásokat. A cél közvetlen megnyitásához használja az Útvonal másolása műveletet.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "A CleanIt megtekintéskor, megosztáskor és szerkesztéskor nem követi a szimbolikus hivatkozásokat. A cél közvetlen megnyitásához használja az Útvonal másolása műveletet.";
 "Symbolic links are not followed for viewing, sharing or editing." = "A szimbolikus hivatkozások megtekintéskor, megosztáskor és szerkesztéskor nem követhetők.";
 "Delete backups?" = "Törli a biztonsági mentéseket?";
 "Delete backup?" = "Törli a biztonsági mentést?";
@@ -539,8 +542,10 @@
 "Not Now" = "Most nem";
 "Start Scan" = "Vizsgálat indítása";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "A(z) %@ listázásához a CleanIt alkalmazásnak egyszer ellenőriznie kell az eszköz minden fájlját: %@ fájl, %@.\n\nErre csak első alkalommal van szükség; a későbbi vizsgálatok csak az új fájlokat ellenőrzik, és néhány másodpercig tartanak.\n\nA vizsgálat alatt tartsa nyitva a CleanIt alkalmazást.";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "A(z) %@ listázásához a CleanIt alkalmazásnak egyszer ellenőriznie kell az eszköz minden fájlját: %@ fájl, %@.\n\nErre csak első alkalommal van szükség; a későbbi vizsgálatok csak az új fájlokat ellenőrzik, és néhány másodpercig tartanak.\n\nA vizsgálat alatt tartsa nyitva a CleanIt alkalmazást.";
 "Scanning all files" = "Összes fájl vizsgálata";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "Az iOS nem teszi lehetővé, hogy a CleanIt közvetlenül listázza ezeket a mappákat, ezért egyszer ellenőrzi az eszköz minden fájlját. Ez csak első alkalommal lassú: a későbbi vizsgálatok csak az új fájlokat ellenőrzik.\n\nTartsa nyitva a CleanIt alkalmazást. Másik alkalmazásra váltás vagy a képernyő zárolása szünetelteti a vizsgálatot.";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "Az iOS nem teszi lehetővé, hogy a CleanIt közvetlenül listázza ezeket a mappákat, ezért egyszer ellenőrzi az eszköz minden fájlját. Ez csak első alkalommal lassú: a későbbi vizsgálatok csak az új fájlokat ellenőrzik.\n\nTartsa nyitva a CleanIt alkalmazást. Másik alkalmazásra váltás vagy a képernyő zárolása szünetelteti a vizsgálatot.";
 "Starting…" = "Indítás…";
 "Hide" = "Elrejtés";
 "Stop Scan" = "Vizsgálat leállítása";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "Bundle-azonosító másolása";
 "%@ of data" = "%@ adat";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "A CleanIt nem rendelkezik App Grouppal, ezért nem tudja megnyitni más alkalmazások mappáit. Írja alá újra olyan eszközzel, amely megtartja az App Group jogosultságát (lásd az aláírásról szóló részt a README fájlban).";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "A CleanIt nem rendelkezik App Grouppal, ezért nem tudja megnyitni más alkalmazások mappáit. Írja alá újra olyan eszközzel, amely megtartja az App Group jogosultságát (lásd az aláírásról szóló részt a README fájlban).";
 "Save in progress" = "Mentés folyamatban";
 "Wait for the current save to finish before leaving or making more changes." = "Kilépés vagy további módosítások előtt várja meg az aktuális mentés befejezését.";
 "Discard changes?" = "Elveti a módosításokat?";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "a vizsgált gyorsítótár-célok hiányosak";
 "the app container identity or ancestry is unavailable" = "az alkalmazáskonténer azonossága vagy származása nem érhető el";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
 "0 KB" = "0 KB";
 "Discard" = "Elvetés";
 "%@ · %@ · no identifier" = "%@ · %@ · nincs azonosító";
@@ -751,6 +758,7 @@
 "There is no complete backup of %@ to restore." = "Nincs visszaállítható teljes biztonsági mentés erről: %@.";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "Kijelölve: %lu. A kijelölt elemek és teljes tartalmuk végleg törlődik. A művelet nem vonható vissza.";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "A törléshez, ürítéshez vagy tisztításhoz kapcsolja be a Törlés engedélyezése lehetőséget a CleanIt kezdőképernyőjén.";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "A törléshez, ürítéshez vagy tisztításhoz kapcsolja be a Törlés engedélyezése lehetőséget a CleanIt kezdőképernyőjén.";
 
 /* 0.9.1: offloaded apps, Import as Backup, Keep Data Before Restore */
 " · offloaded" = " · eltávolítva";
@@ -779,7 +787,9 @@
 "Language" = "Nyelv";
 "System Default" = "Rendszer alapértelmezése";
 "Restart WQ Files" = "CleanIt újraindítása";
+"Restart CleanIt" = "CleanIt újraindítása";
 "The new language is used the next time WQ Files starts." = "Az új nyelv a CleanIt következő indításakor lép életbe.";
+"The new language is used the next time CleanIt starts." = "Az új nyelv a CleanIt következő indításakor lép életbe.";
 "Later" = "Később";
 "Quit Now" = "Kilépés most";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "A másolatban %lld sor változott. Az adatbázis képernyőjén a Mentés művelet írja be ezeket az alkalmazásba.";
@@ -825,6 +835,7 @@
 "Continue" = "Folytatás";
 "Continue Anyway" = "Folytatás mindenképpen";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "A Folytatás mindenképpen a CleanIt alkalmazást a jelenlegi állapotában nyitja meg: a listák üresek vagy hibásak lehetnek, ezért ezek alapján semmit sem szabad visszaállítani vagy törölni.";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "A Folytatás mindenképpen a CleanIt alkalmazást a jelenlegi állapotában nyitja meg: a listák üresek vagy hibásak lehetnek, ezért ezek alapján semmit sem szabad visszaállítani vagy törölni.";
 "Continue Anyway?" = "Mindenképpen folytatja?";
 "Copy Original Path" = "Eredeti útvonal másolása";
 "Delete All" = "Összes törlése";
@@ -852,12 +863,15 @@
 "They can't be found on this device (see Log for the reason)." = "Ezek nem találhatók ezen az eszközön (az okért lásd a Naplót).";
 "Try Again" = "Újra";
 "WQ Files can't work properly here" = "A CleanIt itt nem működik megfelelően";
+"CleanIt can't work properly here" = "A CleanIt itt nem működik megfelelően";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "A CleanIt itt leállt ahelyett, hogy üres vagy hibás listákat jelenített volna meg. Egy új iOS-verzió blokkolhatja a sandbox-hozzáférést; küldje el a Naplót az eszköz és az iOS-verzió adataival együtt.";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "A CleanIt itt leállt ahelyett, hogy üres vagy hibás listákat jelenített volna meg. Egy új iOS-verzió blokkolhatja a sandbox-hozzáférést; küldje el a Naplót az eszköz és az iOS-verzió adataival együtt.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "Az iOS %@ verziót nem tesztelték a CleanIt ezen verziójával.";
 "iOS version" = "iOS-verzió";
 "Reset Access Cache" = "Hozzáférési gyorsítótár visszaállítása";
 "Reset Access Cache?" = "Visszaállítja a hozzáférési gyorsítótárat?";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Egy másik alkalmazás, amely megosztja a CleanIt App Groupját (például ugyanazzal az eszközzel aláírt alkalmazás), olyan állapotban hagyhatja a gyorsítótár mappáját, amely blokkolja a sandbox-hozzáférést. Ez visszaállítja az eredeti állapotot; semmi nem törlődik.";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Egy másik alkalmazás, amely megosztja a CleanIt App Groupját (például ugyanazzal az eszközzel aláírt alkalmazás), olyan állapotban hagyhatja a gyorsítótár mappáját, amely blokkolja a sandbox-hozzáférést. Ez visszaállítja az eredeti állapotot; semmi nem törlődik.";
 "Reset" = "Visszaállítás";
 "Reset failed" = "A visszaállítás nem sikerült";
 "The App Group is missing." = "Az App Group hiányzik.";
@@ -959,7 +973,9 @@
 "Reopen Last Folder" = "Utolsó mappa újbóli megnyitása";
 "Check for Updates" = "Frissítések keresése";
 "WQ Files %@ is available" = "A CleanIt %@ elérhető";
+"CleanIt %@ is available" = "A CleanIt %@ elérhető";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Utolsó mappa újbóli megnyitása: a CleanIt abban a mappában indul, amelyben korábban tartózkodott. Frissítések keresése: a CleanIt naponta kétszer beolvassa a GitHub nyilvános kiadási listáját, és értesítést jelenít meg új verzió megjelenésekor; az eszközéről semmilyen adatot nem küld.";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Utolsó mappa újbóli megnyitása: a CleanIt abban a mappában indul, amelyben korábban tartózkodott. Frissítések keresése: a CleanIt naponta kétszer beolvassa a GitHub nyilvános kiadási listáját, és értesítést jelenít meg új verzió megjelenésekor; az eszközéről semmilyen adatot nem küld.";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "A CleanIt jelenleg nem fér hozzá az alkalmazás adataihoz (%@). Nem készült biztonsági mentés; próbálja újra.";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "Az alkalmazás adatokat tartalmazó mappájában sem Documents, sem Library mappa nincs, ezért nincs mit menteni.";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "Ez a biztonsági mentés üres (akkor készült, amikor a CleanIt nem fért hozzá az alkalmazáshoz). A visszaállítása törölné az alkalmazás adatait, ezért semmi nem változott.";
@@ -976,12 +992,14 @@
 "New Design" = "Új megjelenés";
 "Troubleshooting" = "Hibaelhárítás";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "Hozzáférési gyorsítótár visszaállítása: akkor használja, ha a mappák üresek maradnak, vagy az indítási ellenőrzés sandbox-hozzáférési hibát jelez. Javítja a CleanIt saját gyorsítótármappáját az App Groupban; semmi nem törlődik.";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "Hozzáférési gyorsítótár visszaállítása: akkor használja, ha a mappák üresek maradnak, vagy az indítási ellenőrzés sandbox-hozzáférési hibát jelez. Javítja a CleanIt saját gyorsítótármappáját az App Groupban; semmi nem törlődik.";
 "Access Cache Reset" = "Hozzáférési gyorsítótár visszaállítva";
 "The access cache was repaired. If folders still stay empty, send the Log." = "A hozzáférési gyorsítótár javítása megtörtént. Ha a mappák továbbra is üresek, küldje el a Naplót.";
 "Plain Background" = "Egyszerű háttér";
 "Plain Background: a plain black (or white) background instead of the colored one." = "Egyszerű háttér: egyszínű fekete (vagy fehér) háttér a színes helyett.";
 "No access" = "Nincs hozzáférés";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "Ez az elem ehhez tartozik: %@ (mód: %o). A CleanIt mobile felhasználóként fut (uid %d), ezért nem tudja megnyitni; root jogosultság nélkül egyetlen alkalmazás sem képes erre.";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "Ez az elem ehhez tartozik: %@ (mód: %o). A CleanIt mobile felhasználóként fut (uid %d), ezért nem tudja megnyitni; root jogosultság nélkül egyetlen alkalmazás sem képes erre.";
 "iOS %@ isn't supported" = "Az iOS %@ nem támogatott";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "A CleanIt használatához iOS 26 vagy 27 szükséges. Az általa használt sandbox-megkerülés csak ezekben létezik, ezért ebben a verzióban minden mappa elérhetetlen marad.\n\niOS 17 és 18 alatt a Cyanide képes böngészni ezeket a mappákat.";
 "Cyanide on GitHub" = "Cyanide a GitHubon";
@@ -1097,6 +1115,7 @@
 "Custom Inspector" = "Egyéni vizsgáló";
 "Custom Inspector…" = "Egyéni vizsgáló…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Az egyéni vizsgálók kis JavaScript-programok, amelyek az Ön által kívánt módon jelenítik meg a fájlok tartalmát. Minden vizsgálóhoz helyezzen el egy mappát (manifest.json és inspect.js fájlokkal) a CleanIt Inspectors mappájában, amely a Fájlok alkalmazásból is elérhető. A formátumot a GitHubon található README ismerteti.";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Az egyéni vizsgálók kis JavaScript-programok, amelyek az Ön által kívánt módon jelenítik meg a fájlok tartalmát. Minden vizsgálóhoz helyezzen el egy mappát (manifest.json és inspect.js fájlokkal) a CleanIt Inspectors mappájában, amely a Fájlok alkalmazásból is elérhető. A formátumot a GitHubon található README ismerteti.";
 "Fix the inspector's script, then tap to run it again." = "Javítsa ki a vizsgáló szkriptjét, majd koppintson az újbóli futtatáshoz.";
 "From the inspector in %@. Tap a value to copy it." = "A(z) %@ vizsgálójából. Az érték másolásához koppintson rá.";
 "Inspectors" = "Vizsgálók";
@@ -1149,6 +1168,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "Mindig kijelölve: minden vizsgálat után és az Összes kijelölése művelettel is ki lesz jelölve, a gyorsítótárakhoz hasonlóan. Kézi kijelölés: minden alkalommal Ön választja ki. Ezt később a Gyorsítótár-tisztítóban az elem hosszan nyomva tartásával módosíthatja.\n\nCsak olyasmit adjon hozzá, amely nélkül az alkalmazás működni tud: a benne tárolt adatok (piszkozatok, letöltések, bejelentkezések) tisztításkor elvesznek.";
 "App Store Icons" = "App Store-ikonok";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "App Store-ikonok: az iOS gyakran nem engedi, hogy a CleanIt más appok ikonjait olvassa. Bekapcsolva a CleanIt az Apple App Store-jától kéri le őket, így az appjaid azonosítói a régióddal és az előnyben részesített nyelveiddel együtt az Apple-höz kerülnek. Sideloaddal telepített appnál tartsd lenyomva, és használd az „Ikon kiválasztása” lehetőséget.";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "App Store-ikonok: az iOS gyakran nem engedi, hogy a CleanIt más appok ikonjait olvassa. Bekapcsolva a CleanIt az Apple App Store-jától kéri le őket, így az appjaid azonosítói a régióddal és az előnyben részesített nyelveiddel együtt az Apple-höz kerülnek. Sideloaddal telepített appnál tartsd lenyomva, és használd az „Ikon kiválasztása” lehetőséget.";
 "Another app is using this file and has locked it. Quit that app and try again." = "Egy másik alkalmazás használja és zárolta ezt a fájlt. Lépjen ki abból az alkalmazásból, majd próbálja újra.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "Nem változott: %@ ugyanahhoz az SQLite-adatbázishoz tartozik, amelyet egy másik alkalmazás használ. A fájljai csak együtt módosíthatók. Lépjen ki abból az alkalmazásból, majd próbálja újra.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "Nem változott: ugyanazon SQLite-adatbázis %@ művelete nem sikerült, a fájlok pedig csak együtt módosíthatók.";
@@ -1166,6 +1186,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "A Parancsok nem olvashatják a fájlokat. Kapcsolja be A Parancsok olvashatják a fájlokat beállítást a CleanIt beállításaiban.";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "A Parancsok nem módosíthatják a fájlokat. Kapcsolja be A Parancsok módosíthatják a fájlokat beállítást a CleanIt beállításaiban.";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "A Parancsok olvashatják és módosíthatják a fájlokat: a CleanIt műveleteket ad a Parancsok apphoz. Ezek a CleanIt megnyitása és kérdés nélkül futnak. Az olvasás lehetővé teszi, hogy a parancsok és automatizálások mappákat és biztonsági mentéseket listázzanak, és fájlokat kérjenek le bármely app adataiból. A módosítás lehetővé teszi fájlok másolását, áthelyezését, átnevezését, mentését és törlését, appok gyorsítótárának ürítését, valamint appok mentését és visszaállítását; a törléshez és ürítéshez a Törlés engedélyezése is kell. Csak akkor kapcsolja be őket, ha megbízható parancsokat futtat: egy parancs, amely fájlokat olvashat, bárhová el is küldheti őket.";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "A Parancsok olvashatják és módosíthatják a fájlokat: a CleanIt műveleteket ad a Parancsok apphoz. Ezek a CleanIt megnyitása és kérdés nélkül futnak. Az olvasás lehetővé teszi, hogy a parancsok és automatizálások mappákat és biztonsági mentéseket listázzanak, és fájlokat kérjenek le bármely app adataiból. A módosítás lehetővé teszi fájlok másolását, áthelyezését, átnevezését, mentését és törlését, appok gyorsítótárának ürítését, valamint appok mentését és visszaállítását; a törléshez és ürítéshez a Törlés engedélyezése is kell. Csak akkor kapcsolja be őket, ha megbízható parancsokat futtat: egy parancs, amely fájlokat olvashat, bárhová el is küldheti őket.";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "Válasszon ZIP- vagy Apps Manager .adbk-fájlt, vagy Documents vagy Library mappát tartalmazó mappát.";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "Nem található ilyen azonosítójú alkalmazás. Az azonosító lekéréséhez használja a Bundle-azonosító másolása műveletet az Alkalmazások vagy a Gyorsítótár-tisztító részben.";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "Ez a mappa nem helyezhető át és nem nevezhető át: egy alkalmazás vagy a rendszer adatait tartalmazza.";
@@ -1180,6 +1201,7 @@
 "Enter three octal digits, like 644 or 755." = "Adjon meg három oktális számjegyet, például 644 vagy 755.";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "A végrehajtási jogosultság lehetővé teszi a mappa megnyitását. Egy elem jogosultságait csak a tulajdonosa módosíthatja.";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "Ha a tulajdonosnak nincs olvasási és írási jogosultsága (mappa esetén végrehajtási is), az elemhez tartozó alkalmazás és a CleanIt többé nem biztos, hogy használni tudja. Mindenképpen módosítja?";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "Ha a tulajdonosnak nincs olvasási és írási jogosultsága (mappa esetén végrehajtási is), az elemhez tartozó alkalmazás és a CleanIt többé nem biztos, hogy használni tudja. Mindenképpen módosítja?";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "Ennek a mappának az engedélyei nem módosíthatók: egy alkalmazás vagy a rendszer adatait tartalmazza.";
 "Only the permissions of files and folders can be changed." = "Csak fájlok és mappák engedélyei módosíthatók.";
 "The item changed while its permissions were being changed." = "Az elem az engedélyek módosítása közben megváltozott.";
@@ -1203,6 +1225,7 @@
 "Release Notes" = "Kiadási megjegyzések";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Az alkalmazás másolás közben is módosította a fájljait. Zárja be az alkalmazást az alkalmazásváltóból felfelé húzva, várjon egy kicsit, majd próbálkozzon újra.";
 "WQ Files Quit Unexpectedly" = "A CleanIt váratlanul bezárult";
+"CleanIt Quit Unexpectedly" = "A CleanIt váratlanul bezárult";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "A CleanIt legutóbb összeomlott. Az összeomlási jelentés a naplóban található. Csatolja egy GitHub-hibajegyhez a hiba okának javításához.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Válasszon a CleanItból megosztott alkalmazáscsoport-mentést: ZIP-fájlt vagy kibontott mappát.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Itt több alkalmazáscsoport-mentés található (%@). Válasszon egyet a mappák közül.";
@@ -1348,7 +1371,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "A Siri-parancsok szolgáltatás, amelyen keresztül a hotd0g működik, lekapcsolta a CleanIt-t, és ennek a telepítésnek az aláírásában nincs application-identifier, amelyre a szolgáltatásnak legalább iOS 16-on és 17-en szüksége van (a TrollStore megtartja az IPA saját jogosultságait, a CleanIt.ipa-ban pedig nincs). Telepítse a kiadásból a CleanIt-trollstore.tipa fájlt a TrollStore-ral; az adatai megmaradnak.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "A Siri-parancsok szolgáltatás, amelyen keresztül a hotd0g működik, csak az iOS által regisztrált alkalmazásoknak válaszol, és az iOS-nek még nincs nyilvántartása a CleanIt alkalmazásról (%@). Indítsa újra az eszközt; jailbreakelt eszközön az uicache is regisztrálja.";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "A hotd0g segítségével a CleanIt eléri a /var/mobile alatti alkalmazások, bővítmények, démonok és App Groupok adatait, valamint a Media mappát. iOS 18-on és korábbi verziókon a Library (/var/mobile/Library) megnyitása elutasításra kerül. A Rendszeradatok, a Rendszercsoportok és a /var/containers alatti többi mappa nem érhető el.";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "A hotd0g segítségével a CleanIt eléri a /var/mobile alatti alkalmazások, bővítmények, démonok és App Groupok adatait, valamint a Media mappát. iOS 18-on és korábbi verziókon a Library (/var/mobile/Library) megnyitása elutasításra kerül. A Rendszeradatok, a Rendszercsoportok és a /var/containers alatti többi mappa nem érhető el.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "A Siri-parancsok szolgáltatás, amelyen keresztül a hotd0g működik, nem válaszol. Indítsa újra az eszközt, majd nyissa meg újra a CleanIt alkalmazást. Jailbreakelt eszközön a siriactionsd leállítása (például a CocoaToppal) ugyanezt eredményezi: a következő kapcsolódáskor újraindul.";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "A Siri-parancsok szolgáltatás, amelyen keresztül a hotd0g működik, nem válaszol. Indítsa újra az eszközt, majd nyissa meg újra a CleanIt alkalmazást. Jailbreakelt eszközön a siriactionsd leállítása (például a CocoaToppal) ugyanezt eredményezi: a következő kapcsolódáskor újraindul.";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "Sandbox-kitörések: a worse_query @forcequitOS, a hotd0g @lost_fnm munkája";
 "Prefer hotd0g" = "hotd0g előnyben részesítése";
 "worse_query only" = "Csak worse_query";
@@ -1366,14 +1391,17 @@
 "%@\n\nSee Log for details." = "%@\n\nA részleteket lásd a Logban.";
 "Using worse_query" = "worse_query használata";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "a hotd0g hordozó nélkül nem tudta felsorolni a mappákat, ezért a CleanIt továbbra is a worse_query-t használja, amely itt már működik.";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "a hotd0g hordozó nélkül nem tudta felsorolni a mappákat, ezért a CleanIt továbbra is a worse_query-t használja, amely itt már működik.";
 "Testing hotd0g" = "hotd0g tesztelése";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Csatlakozás a Siri Shortcuts szolgáltatáshoz és az appmappák felsorolása…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Válasszon bármelyik mappát az „Saját iPhone-on” alatt. A CleanIt elmenti a hotd0g FileProvider-jelölőjét; maga a mappa nem lesz olvasva, másolva vagy módosítva. Ezt csak akkor kell megismételnie, ha a mentett jelölő már nem működik.";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Válasszon bármelyik mappát az „Saját iPhone-on” alatt. A CleanIt elmenti a hotd0g FileProvider-jelölőjét; maga a mappa nem lesz olvasva, másolva vagy módosítva. Ezt csak akkor kell megismételnie, ha a mentett jelölő már nem működik.";
 "Choose Folder" = "Mappa kiválasztása";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "A kiválasztott elem nem adott FileProvider-jelölőt. Válasszon mappát az „Saját iPhone-on” alatt vagy egy másik fájlszolgáltatónál. A részleteket lásd a Logban.";
 "hotd0g Still Can't Connect" = "a hotd0g továbbra sem tud csatlakozni";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "A hordozó elmentve, de a hotd0g nem tudta felsorolni a mappát: %@\n\nA részleteket lásd a Logban.";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "hotd0g ellenőrzése: teszteli, hogy a hotd0g meg tudja-e nyitni az appok mappáit. A CleanIt magától beállítja a hotd0g-ot, és csak akkor kér mappát, ha ez nem sikerül.";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "hotd0g ellenőrzése: teszteli, hogy a hotd0g meg tudja-e nyitni az appok mappáit. A CleanIt magától beállítja a hotd0g-ot, és csak akkor kér mappát, ha ez nem sikerül.";
 "%@. The previous data was put back.%@" = "%@. Az előző adatok visszaállítva.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, és az előző adatok visszaállítása is meghiúsult (%@). Ezek a(z) %@ biztonsági mentésben vannak; lásd a Naplót.%@";
 "%@ Some selected backups may still exist." = "%@ Néhány kiválasztott biztonsági mentés még létezhet.";
@@ -1389,6 +1417,7 @@
 "Flow" = "Folyamat";
 "Minimal" = "Minimális";
 "WQ Files requires iOS 15 or later." = "A CleanIt iOS 15-öt vagy újabbat igényel.";
+"CleanIt requires iOS 15 or later." = "A CleanIt iOS 15-öt vagy újabbat igényel.";
 "no FileProvider carrier" = "nincs FileProvider-hordozó";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "nincs FileProvider-hordozó, és az egyszerű jelölőútvonal elutasított ezen az iOS-verzión";
 "failed" = "meghiúsult";
@@ -1419,6 +1448,7 @@
 "Search this folder and subfolders" = "Keresés a mappában és almappáiban";
 "Show in Folder" = "Megjelenítés a mappában";
 "Update to WQ Files %@" = "Frissítés erre: CleanIt %@";
+"Update to CleanIt %@" = "Frissítés erre: CleanIt %@";
 "Install with TrollStore" = "Telepítés TrollStore-ral";
 "Download in Browser" = "Letöltés böngészőben";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "A „Telepítés TrollStore-ral” működéséhez be kell kapcsolni az URL-sémát a TrollStore beállításaiban; különben az iOS a Nagyító appot nyitja meg. A „Letöltés böngészőben” elmenti a .tipa fájlt, amelyet a TrollStore-ban lehet megnyitni.";
@@ -1439,6 +1469,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Nem lehet mappát választani";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "Az iOS nem nyitotta meg a mappaválasztót: az eszköz, amellyel a CleanIt telepítve lett, megváltoztatja a fájlok kiválasztását, és ez a változtatás mappákkal nem működik. Telepítsd a CleanIt-t e fájlimportálási beállítás nélkül, vagy a LiveContainerben kapcsold be a Fix File Import opciót.";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "Az iOS nem nyitotta meg a mappaválasztót: az eszköz, amellyel a CleanIt telepítve lett, megváltoztatja a fájlok kiválasztását, és ez a változtatás mappákkal nem működik. Telepítsd a CleanIt-t e fájlimportálási beállítás nélkül, vagy a LiveContainerben kapcsold be a Fix File Import opciót.";
 "%@ was removed from the Cache Cleaner" = "%@ el lett távolítva a Gyorsítótár-tisztítóból";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "Csak olvasható: az XML másodpercre kerekítené a dátumokat. Szerkessze a plist-szerkesztőben.";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Nincs törölve: %@ a(z) %@ SQLite-adatbázis olyan módosításait tárolja, amelyek még nincsenek benne. Inkább a(z) %@ fájlt törölje: a fájljai együtt törlődnek és együtt állnak vissza.";
@@ -1462,6 +1493,7 @@
 "Windows with unsaved changes stay open." = "A nem mentett módosításokat tartalmazó ablakok nyitva maradnak.";
 "Restore Windows" = "Ablakok visszaállítása";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Ablakok visszaállítása: minden nyitott ablak visszatér, amikor a CleanIt újra elindul. Kikapcsolva csak az elöl lévő ablak tér vissza, és csak az „Utolsó mappa újbóli megnyitása” bekapcsolásával.";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Ablakok visszaállítása: minden nyitott ablak visszatér, amikor a CleanIt újra elindul. Kikapcsolva csak az elöl lévő ablak tér vissza, és csak az „Utolsó mappa újbóli megnyitása” bekapcsolásával.";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Nincs importálva: %@ egy korábbi, %@ nevű SQLite-adatbázisból maradt itt, és az SQLite az importált fájl részeként olvasná. Importáld a fájlt más néven.";
 "Edit Order…" = "Sorrend szerkesztése…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "A feltöltés nem sikerült: megszakadt a kapcsolat. Tartsd nyitva és a képernyőn a CleanIt-t, amíg a feltöltés be nem fejeződik.";
@@ -1491,11 +1523,13 @@
 "Rename Backup…" = "Biztonsági mentés átnevezése…";
 "Rename which backup?" = "Melyik biztonsági mentést nevezi át?";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Csak a CleanItban megjelenő név változik. Hagyja üresen, hogy újra az eredeti név jelenjen meg.";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "Csak a CleanItban megjelenő név változik. Hagyja üresen, hogy újra az eredeti név jelenjen meg.";
 "Save to Files…" = "Mentés a Fájlokba…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Kihagyva: %lu. Ezeket az elemeket nem sikerült beolvasni, vagy hivatkozások, illetve speciális fájlok.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Ez a fotó-, zene- vagy csengőhangkönyvtár része. Ha itt törli, a könyvtár megsérülhet. Ha lehet, inkább a Fotók vagy a Zene appban törölje.";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Az elem engedélyei (mód: %03o) ezt nem teszik lehetővé, de módosíthatja őket: tartsa az ujját az elemen, majd %@ → %@ → %03o.";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Az elem engedélyei (mód: %03o) miatt a CleanIt nem tudja megnyitni. A CleanIt módosíthatja őket erre: %03o, majd megnyithatja az elemet. Lehet, hogy az app, amelyhez tartozik, szándékosan állította be így.";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Az elem engedélyei (mód: %03o) miatt a CleanIt nem tudja megnyitni. A CleanIt módosíthatja őket erre: %03o, majd megnyithatja az elemet. Lehet, hogy az app, amelyhez tartozik, szándékosan állította be így.";
 "Change and Open" = "Módosítás és megnyitás";
 "Delete from Photos" = "Törlés a Fotókból";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Ha csak a fájlt törli, a bejegyzése megmarad a Fotókban. A „Törlés a Fotókból” ehelyett a Fotók app Nemrég törölt albumába helyezi az elemet, és az iOS kb. 30 nap múlva eltávolítja a fájlt. iCloud Fotók használatakor az összes eszközéről törlődik.";

@@ -9,6 +9,7 @@
 "Restore failed" = "Palautus epäonnistui";
 "Restore recovery" = "Palautuksen korjaus";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "Säilöt";
 "Tools" = "Työkalut";
 "App Data" = "Sovellustiedot";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "Vain tavallisia tiedostoja voi jakaa.";
 "Symbolic link" = "Symbolinen linkki";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "CleanIt ei seuraa symbolisia linkkejä tarkastelua, jakamista tai muokkaamista varten.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "CleanIt ei seuraa symbolisia linkkejä tarkastelua, jakamista tai muokkaamista varten.";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt ei seuraa symbolisia linkkejä tarkastelua, jakamista tai muokkaamista varten. Avaa kohde erikseen valitsemalla Kopioi polku.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt ei seuraa symbolisia linkkejä tarkastelua, jakamista tai muokkaamista varten. Avaa kohde erikseen valitsemalla Kopioi polku.";
 "Symbolic links are not followed for viewing, sharing or editing." = "Symbolisia linkkejä ei seurata tarkastelua, jakamista tai muokkaamista varten.";
 "Delete backups?" = "Poistetaanko varmuuskopiot?";
 "Delete backup?" = "Poistetaanko varmuuskopio?";
@@ -539,8 +542,10 @@
 "Not Now" = "Ei nyt";
 "Start Scan" = "Aloita skannaus";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "Jotta %@ voidaan luetella, CleanItin on tarkistettava jokainen tämän laitteen tiedosto kerran: %@ tiedostoa, %@.\n\nTämä tarvitaan vain ensimmäisellä kerralla; myöhemmissä skannauksissa tarkistetaan vain uudet tiedostot, ja ne kestävät sekunteja.\n\nPidä CleanIt avoinna skannauksen ajan.";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "Jotta %@ voidaan luetella, CleanItin on tarkistettava jokainen tämän laitteen tiedosto kerran: %@ tiedostoa, %@.\n\nTämä tarvitaan vain ensimmäisellä kerralla; myöhemmissä skannauksissa tarkistetaan vain uudet tiedostot, ja ne kestävät sekunteja.\n\nPidä CleanIt avoinna skannauksen ajan.";
 "Scanning all files" = "Skannataan kaikkia tiedostoja";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "iOS ei salli CleanItin luetella näitä kansioita suoraan, joten se tarkistaa jokaisen tämän laitteen tiedoston kerran. Tämä on hidasta vain ensimmäisellä kerralla: myöhemmissä skannauksissa tarkistetaan vain uudet tiedostot.\n\nPidä CleanIt avoinna. Siirtyminen toiseen sovellukseen tai näytön lukitseminen keskeyttää skannauksen.";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "iOS ei salli CleanItin luetella näitä kansioita suoraan, joten se tarkistaa jokaisen tämän laitteen tiedoston kerran. Tämä on hidasta vain ensimmäisellä kerralla: myöhemmissä skannauksissa tarkistetaan vain uudet tiedostot.\n\nPidä CleanIt avoinna. Siirtyminen toiseen sovellukseen tai näytön lukitseminen keskeyttää skannauksen.";
 "Starting…" = "Käynnistetään…";
 "Hide" = "Piilota";
 "Stop Scan" = "Pysäytä skannaus";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "Kopioi bundle-tunnus";
 "%@ of data" = "%@ tietoja";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanItiltä puuttuu App Group, joten se ei voi avata muiden sovellusten kansioita. Allekirjoita se uudelleen työkalulla, joka säilyttää App Groupin (katso allekirjoitusohjeet README-tiedostosta).";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanItiltä puuttuu App Group, joten se ei voi avata muiden sovellusten kansioita. Allekirjoita se uudelleen työkalulla, joka säilyttää App Groupin (katso allekirjoitusohjeet README-tiedostosta).";
 "Save in progress" = "Tallennus käynnissä";
 "Wait for the current save to finish before leaving or making more changes." = "Odota nykyisen tallennuksen valmistumista ennen poistumista tai uusien muutosten tekemistä.";
 "Discard changes?" = "Hylätäänkö muutokset?";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "skannatut välimuistikohteet ovat puutteellisia";
 "the app container identity or ancestry is unavailable" = "sovellussäilön identiteetti tai alkuperäketju ei ole käytettävissä";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
 "0 KB" = "0 kt";
 "Discard" = "Hylkää";
 "%@ · %@ · no identifier" = "%@ · %@ · ei tunnistetta";
@@ -751,6 +758,7 @@
 "There is no complete backup of %@ to restore." = "Kohteesta %@ ei ole palautettavaa täydellistä varmuuskopiota.";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "Valittu: %lu. Valitut kohteet ja niiden koko sisältö poistetaan pysyvästi. Tätä toimintoa ei voi kumota.";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "Ota käyttöön Salli poistaminen CleanItin aloitusnäytössä, jotta voit poistaa, tyhjentää tai puhdistaa.";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "Ota käyttöön Salli poistaminen CleanItin aloitusnäytössä, jotta voit poistaa, tyhjentää tai puhdistaa.";
 
 /* 0.9.1: offloaded apps, Import as Backup, Keep Data Before Restore */
 " · offloaded" = " · poistettu käytöstä";
@@ -779,7 +787,9 @@
 "Language" = "Kieli";
 "System Default" = "Järjestelmän oletus";
 "Restart WQ Files" = "Käynnistä CleanIt uudelleen";
+"Restart CleanIt" = "Käynnistä CleanIt uudelleen";
 "The new language is used the next time WQ Files starts." = "Uusi kieli otetaan käyttöön, kun CleanIt käynnistetään seuraavan kerran.";
+"The new language is used the next time CleanIt starts." = "Uusi kieli otetaan käyttöön, kun CleanIt käynnistetään seuraavan kerran.";
 "Later" = "Myöhemmin";
 "Quit Now" = "Lopeta nyt";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "Kopiossa muutettiin %lld riviä. Tietokantanäkymän Tallenna-toiminto kirjoittaa ne sovellukseen.";
@@ -825,6 +835,7 @@
 "Continue" = "Jatka";
 "Continue Anyway" = "Jatka silti";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Jatka silti avaa CleanItin nykyisessä tilassa: luettelot voivat olla tyhjiä tai virheellisiä, eikä niiden perusteella pidä palauttaa tai poistaa mitään.";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Jatka silti avaa CleanItin nykyisessä tilassa: luettelot voivat olla tyhjiä tai virheellisiä, eikä niiden perusteella pidä palauttaa tai poistaa mitään.";
 "Continue Anyway?" = "Jatketaanko silti?";
 "Copy Original Path" = "Kopioi alkuperäinen polku";
 "Delete All" = "Poista kaikki";
@@ -852,12 +863,15 @@
 "They can't be found on this device (see Log for the reason)." = "Niitä ei löydy tältä laitteelta (katso syy lokista).";
 "Try Again" = "Yritä uudelleen";
 "WQ Files can't work properly here" = "CleanIt ei voi toimia täällä oikein";
+"CleanIt can't work properly here" = "CleanIt ei voi toimia täällä oikein";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt pysähtyi tähän sen sijaan, että näyttäisi tyhjiä tai virheellisiä luetteloita. Uusi iOS-versio voi estää sen hiekkalaatikkokäytön; lähetä loki sekä laitteesi ja iOS-versiosi tiedot.";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt pysähtyi tähän sen sijaan, että näyttäisi tyhjiä tai virheellisiä luetteloita. Uusi iOS-versio voi estää sen hiekkalaatikkokäytön; lähetä loki sekä laitteesi ja iOS-versiosi tiedot.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@:ta ei ole testattu tämän CleanIt -version kanssa.";
 "iOS version" = "iOS-versio";
 "Reset Access Cache" = "Nollaa käyttöoikeusvälimuisti";
 "Reset Access Cache?" = "Nollataanko käyttöoikeusvälimuisti?";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Toinen CleanItin App Groupin jakava sovellus (esimerkiksi samalla työkalulla allekirjoitettu) voi jättää välimuistikansionsa tilaan, joka estää hiekkalaatikkokäytön. Tämä palauttaa sen ennalleen; mitään ei poisteta.";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Toinen CleanItin App Groupin jakava sovellus (esimerkiksi samalla työkalulla allekirjoitettu) voi jättää välimuistikansionsa tilaan, joka estää hiekkalaatikkokäytön. Tämä palauttaa sen ennalleen; mitään ei poisteta.";
 "Reset" = "Nollaa";
 "Reset failed" = "Nollaus epäonnistui";
 "The App Group is missing." = "App Group puuttuu.";
@@ -959,7 +973,9 @@
 "Reopen Last Folder" = "Avaa viimeisin kansio uudelleen";
 "Check for Updates" = "Tarkista päivitykset";
 "WQ Files %@ is available" = "CleanIt %@ on saatavilla";
+"CleanIt %@ is available" = "CleanIt %@ on saatavilla";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Avaa viimeisin kansio uudelleen: CleanIt käynnistyy kansiossa, jossa olit viimeksi. Tarkista päivitykset: CleanIt lukee kahdesti päivässä GitHubin julkisen julkaisutiedotteen ja näyttää ilmoituksen uuden version ilmestyessä; laitteestasi ei lähetetä mitään tietoja.";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Avaa viimeisin kansio uudelleen: CleanIt käynnistyy kansiossa, jossa olit viimeksi. Tarkista päivitykset: CleanIt lukee kahdesti päivässä GitHubin julkisen julkaisutiedotteen ja näyttää ilmoituksen uuden version ilmestyessä; laitteestasi ei lähetetä mitään tietoja.";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "CleanItillä ei ole juuri nyt pääsyä sovelluksen tietoihin (%@). Mitään ei varmuuskopioitu; yritä uudelleen.";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "Sovelluksen tietokansiossa ei ole Documents- eikä Library-kansiota, joten varmuuskopioitavaa ei ole.";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "Tämä varmuuskopio on tyhjä (se tehtiin, kun CleanItillä ei ollut pääsyä sovellukseen). Sen palauttaminen poistaisi sovelluksen tiedot, joten mitään ei muutettu.";
@@ -976,12 +992,14 @@
 "New Design" = "Uusi ulkoasu";
 "Troubleshooting" = "Vianmääritys";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "Nollaa käyttöoikeusvälimuisti: käytä tätä, kun kansiot pysyvät tyhjinä tai käynnistystarkistus ilmoittaa hiekkalaatikkokäytön epäonnistuneen. Se korjaa CleanItin oman välimuistikansion App Groupissa; mitään ei poisteta.";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "Nollaa käyttöoikeusvälimuisti: käytä tätä, kun kansiot pysyvät tyhjinä tai käynnistystarkistus ilmoittaa hiekkalaatikkokäytön epäonnistuneen. Se korjaa CleanItin oman välimuistikansion App Groupissa; mitään ei poisteta.";
 "Access Cache Reset" = "Käyttöoikeusvälimuisti nollattu";
 "The access cache was repaired. If folders still stay empty, send the Log." = "Käyttöoikeusvälimuisti korjattiin. Jos kansiot ovat edelleen tyhjiä, lähetä loki.";
 "Plain Background" = "Yksivärinen tausta";
 "Plain Background: a plain black (or white) background instead of the colored one." = "Yksivärinen tausta: tavallinen musta (tai valkoinen) tausta värillisen sijaan.";
 "No access" = "Ei käyttöoikeutta";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "Tämä kohde kuuluu käyttäjälle %@ (tila %o). CleanIt toimii mobile-käyttäjänä (uid %d), eikä voi avata sitä; mikään sovellus ilman root-oikeuksia ei voi tehdä sitä.";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "Tämä kohde kuuluu käyttäjälle %@ (tila %o). CleanIt toimii mobile-käyttäjänä (uid %d), eikä voi avata sitä; mikään sovellus ilman root-oikeuksia ei voi tehdä sitä.";
 "iOS %@ isn't supported" = "iOS %@ ei ole tuettu";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "CleanIt edellyttää iOS 26:ta tai 27:ää. Sen käyttämä hiekkalaatikon ohitus on olemassa vain niissä, joten tässä versiossa kaikki kansiot pysyvät suljettuina.\n\niOS 17:ssä ja 18:ssa Cyanide voi selata näitä kansioita.";
 "Cyanide on GitHub" = "Cyanide GitHubissa";
@@ -1097,6 +1115,7 @@
 "Custom Inspector" = "Mukautettu tarkastin";
 "Custom Inspector…" = "Mukautettu tarkastin…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Mukautetut tarkastimet ovat pieniä JavaScript-ohjelmia, jotka näyttävät tiedoston sisällön haluamallasi tavalla. Lisää yksi kansio tarkastinta kohden (manifest.json ja inspect.js) CleanItin Inspectors-kansioon, joka on käytettävissä myös Tiedostot-apissa. GitHubin README kuvaa tiedostomuodon.";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Mukautetut tarkastimet ovat pieniä JavaScript-ohjelmia, jotka näyttävät tiedoston sisällön haluamallasi tavalla. Lisää yksi kansio tarkastinta kohden (manifest.json ja inspect.js) CleanItin Inspectors-kansioon, joka on käytettävissä myös Tiedostot-apissa. GitHubin README kuvaa tiedostomuodon.";
 "Fix the inspector's script, then tap to run it again." = "Korjaa tarkastimen skripti ja suorita se sitten uudelleen napauttamalla.";
 "From the inspector in %@. Tap a value to copy it." = "Tarkastimesta kohteessa %@. Kopioi arvo napauttamalla sitä.";
 "Inspectors" = "Tarkastimet";
@@ -1149,6 +1168,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "Valitse aina: kohde valitaan jokaisen skannauksen jälkeen ja Valitse kaikki -toiminnolla, kuten välimuistit. Valitse käsin: valitset sen joka kerta itse. Voit muuttaa tätä myöhemmin painamalla kohdetta pitkään Välimuistin puhdistuksessa.\n\nLisää vain sellaista, jota sovellus ei tarvitse: kaikki sinne tallennettu (luonnokset, lataukset, kirjautumistiedot) katoaa puhdistuksen yhteydessä.";
 "App Store Icons" = "App Store -kuvakkeet";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "App Store -kuvakkeet: iOS ei usein anna CleanItin lukea muiden appien kuvakkeita. Kun asetus on päällä, CleanIt hakee ne Applen App Storesta, jolloin appiesi tunnisteet lähetetään Applelle yhdessä alueesi ja ensisijaisten kieltesi kanssa. Sivuladatussa apissa pidä sitä painettuna ja valitse ”Valitse kuvake”.";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "App Store -kuvakkeet: iOS ei usein anna CleanItin lukea muiden appien kuvakkeita. Kun asetus on päällä, CleanIt hakee ne Applen App Storesta, jolloin appiesi tunnisteet lähetetään Applelle yhdessä alueesi ja ensisijaisten kieltesi kanssa. Sivuladatussa apissa pidä sitä painettuna ja valitse ”Valitse kuvake”.";
 "Another app is using this file and has locked it. Quit that app and try again." = "Toinen sovellus käyttää tätä tiedostoa ja on lukinnut sen. Sulje kyseinen sovellus ja yritä uudelleen.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "Ei muutettu: %@ kuuluu samaan SQLite-tietokantaan, jota toinen sovellus käyttää. Sen tiedostoja voidaan muuttaa vain yhdessä. Sulje kyseinen sovellus ja yritä uudelleen.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "Ei muutettu: saman SQLite-tietokannan %@ epäonnistui, ja sen tiedostoja voidaan muuttaa vain yhdessä.";
@@ -1166,6 +1186,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "Oikotiet eivät saa lukea tiedostoja. Ota käyttöön Salli Oikoteiden lukea tiedostoja CleanItin asetuksissa.";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "Oikotiet eivät saa muuttaa tiedostoja. Ota käyttöön Salli Oikoteiden muuttaa tiedostoja CleanItin asetuksissa.";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Salli Oikoteiden lukea ja muuttaa tiedostoja: CleanIt lisää toimintoja Oikotiet-appiin. Ne suoritetaan avaamatta CleanItia ja kysymättä. Lukeminen sallii oikoteiden ja automaatioiden listata kansioita ja varmuuskopioita ja hakea tiedostoja minkä tahansa apin tiedoista. Muuttaminen sallii niiden kopioida, siirtää, nimetä uudelleen, tallentaa ja poistaa tiedostoja, tyhjentää appien välimuistin sekä varmuuskopioida ja palauttaa appeja; poistaminen ja tyhjentäminen vaativat lisäksi Salli poistaminen -asetuksen. Ota ne käyttöön vain, jos suoritat luotettavia oikoteitä: oikotie, joka voi lukea tiedostoja, voi myös lähettää ne minne tahansa.";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Salli Oikoteiden lukea ja muuttaa tiedostoja: CleanIt lisää toimintoja Oikotiet-appiin. Ne suoritetaan avaamatta CleanItia ja kysymättä. Lukeminen sallii oikoteiden ja automaatioiden listata kansioita ja varmuuskopioita ja hakea tiedostoja minkä tahansa apin tiedoista. Muuttaminen sallii niiden kopioida, siirtää, nimetä uudelleen, tallentaa ja poistaa tiedostoja, tyhjentää appien välimuistin sekä varmuuskopioida ja palauttaa appeja; poistaminen ja tyhjentäminen vaativat lisäksi Salli poistaminen -asetuksen. Ota ne käyttöön vain, jos suoritat luotettavia oikoteitä: oikotie, joka voi lukea tiedostoja, voi myös lähettää ne minne tahansa.";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "Valitse ZIP- tai Apps Manager .adbk -tiedosto tai kansio, joka sisältää Documents- tai Library-kansion.";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "Tällä tunnisteella varustettua sovellusta ei löytynyt. Hae tunniste valitsemalla Kopioi bundle-tunnus Sovellukset- tai Välimuistin puhdistus -näkymässä.";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "Tätä kansiota ei voi siirtää eikä nimetä uudelleen: se sisältää sovelluksen tai järjestelmän tietoja.";
@@ -1180,6 +1201,7 @@
 "Enter three octal digits, like 644 or 755." = "Anna kolme oktaalilukua, esimerkiksi 644 tai 755.";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "Suoritusoikeus mahdollistaa kansion avaamisen. Vain kohteen omistaja voi muuttaa sen käyttöoikeuksia.";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "Jos omistajalla ei ole luku- ja kirjoitusoikeutta (ja kansiolla suoritusoikeutta), sovellus, jolle kohde kuuluu, ja CleanIt eivät ehkä enää voi käyttää sitä. Muutetaanko silti?";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "Jos omistajalla ei ole luku- ja kirjoitusoikeutta (ja kansiolla suoritusoikeutta), sovellus, jolle kohde kuuluu, ja CleanIt eivät ehkä enää voi käyttää sitä. Muutetaanko silti?";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "Tämän kansion käyttöoikeuksia ei voi muuttaa: se sisältää sovelluksen tai järjestelmän tietoja.";
 "Only the permissions of files and folders can be changed." = "Vain tiedostojen ja kansioiden käyttöoikeuksia voi muuttaa.";
 "The item changed while its permissions were being changed." = "Kohde muuttui, kun sen käyttöoikeuksia muutettiin.";
@@ -1203,6 +1225,7 @@
 "Release Notes" = "Julkaisutiedot";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Sovellus jatkoi tiedostojensa muuttamista kopioinnin aikana. Sulje sovellus pyyhkäisemällä se pois apinvaihtajassa, odota hetki ja yritä uudelleen.";
 "WQ Files Quit Unexpectedly" = "CleanIt sulkeutui odottamatta";
+"CleanIt Quit Unexpectedly" = "CleanIt sulkeutui odottamatta";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "CleanIt kaatui viimeksi. Kaatumisraportti on lokissa. Liitä se GitHub-virheraporttiin, jotta ongelman syy voidaan korjata.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Valitse CleanItista jaettu sovellusryhmän varmuuskopio: ZIP-tiedosto tai purettu kansio.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Tässä on useita sovellusryhmän varmuuskopioita (%@). Valitse jokin näistä kansioista.";
@@ -1348,7 +1371,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "Siri-pikakomentojen palvelu, jonka kautta hotd0g toimii, katkaisi yhteyden CleanItiin, eikä tämän asennuksen allekirjoituksessa ole application-identifieriä, jota palvelu tarvitsee ainakin iOS 16:ssa ja 17:ssä (TrollStore säilyttää IPA:n omat oikeudet, eikä CleanIt.ipa:ssa ole sitä). Asenna CleanIt-trollstore.tipa julkaisusta TrollStorella; tietosi säilyvät.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "Siri-pikakomentojen palvelu, jonka kautta hotd0g toimii, vastaa vain sovelluksille, jotka iOS on rekisteröinyt, eikä iOS:llä ole vielä tietoa CleanItista (%@). Käynnistä laite uudelleen; jailbreakatussa laitteessa myös uicache rekisteröi sen.";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "hotd0gin avulla CleanIt pääsee /var/mobile-hakemiston sovellusten, laajennusten, taustapalvelujen ja App Groupien tietoihin sekä Mediaan. iOS 18:ssa ja vanhemmissa pääsy Libraryyn (/var/mobile/Library) estetään. Järjestelmätietoihin, Järjestelmäryhmiin ja muihin /var/containers-hakemiston kansioihin ei pääse.";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "hotd0gin avulla CleanIt pääsee /var/mobile-hakemiston sovellusten, laajennusten, taustapalvelujen ja App Groupien tietoihin sekä Mediaan. iOS 18:ssa ja vanhemmissa pääsy Libraryyn (/var/mobile/Library) estetään. Järjestelmätietoihin, Järjestelmäryhmiin ja muihin /var/containers-hakemiston kansioihin ei pääse.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri-pikakomentojen palvelu, jonka kautta hotd0g toimii, ei vastaa. Käynnistä laite uudelleen ja avaa sitten CleanIt uudelleen. Jailbreakatussa laitteessa siriactionsd:n lopettaminen (esimerkiksi CocoaTopilla) tekee saman: se käynnistyy uudelleen seuraavasta yhteydestä.";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri-pikakomentojen palvelu, jonka kautta hotd0g toimii, ei vastaa. Käynnistä laite uudelleen ja avaa sitten CleanIt uudelleen. Jailbreakatussa laitteessa siriactionsd:n lopettaminen (esimerkiksi CocoaTopilla) tekee saman: se käynnistyy uudelleen seuraavasta yhteydestä.";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "Hiekkalaatikkopakotiet: worse_query, tekijä @forcequitOS, ja hotd0g, tekijä @lost_fnm";
 "Prefer hotd0g" = "Suosi hotd0gia";
 "worse_query only" = "Vain worse_query";
@@ -1366,14 +1391,17 @@
 "%@\n\nSee Log for details." = "%@\n\nKatso lisätietoja Lokista.";
 "Using worse_query" = "worse_query on käytössä";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g ei voinut listata kansioita ilman kantajaa, joten CleanIt jatkaa worse_queryn käyttöä, joka toimii jo täällä.";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "hotd0g ei voinut listata kansioita ilman kantajaa, joten CleanIt jatkaa worse_queryn käyttöä, joka toimii jo täällä.";
 "Testing hotd0g" = "Testataan hotd0giä";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Yhdistetään Siri Shortcutsiin ja listataan sovelluskansiot…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Valitse mikä tahansa kansio kohdasta ”Omassa iPhonessa”. CleanIt tallentaa FileProvider-kirjanmerkin hotd0gille; itse kansiota ei lueta, kopioida eikä muuteta. Sinun tarvitsee tehdä tämä uudelleen vain, jos tallennettu kirjanmerkki lakkaa toimimasta.";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Valitse mikä tahansa kansio kohdasta ”Omassa iPhonessa”. CleanIt tallentaa FileProvider-kirjanmerkin hotd0gille; itse kansiota ei lueta, kopioida eikä muuteta. Sinun tarvitsee tehdä tämä uudelleen vain, jos tallennettu kirjanmerkki lakkaa toimimasta.";
 "Choose Folder" = "Valitse kansio";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Valittu kohde ei tarjonnut FileProvider-kirjanmerkkiä. Valitse kansio kohdasta ”Omassa iPhonessa” tai toisesta tiedostopalvelusta. Katso lisätietoja Lokista.";
 "hotd0g Still Can't Connect" = "hotd0g ei edelleenkään voi muodostaa yhteyttä";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Kantaja on tallennettu, mutta hotd0g ei voinut listata kansiota: %@\n\nKatso lisätietoja Lokista.";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Tarkista hotd0g: testaa, pystyykö hotd0g avaamaan appien kansiot. CleanIt ottaa hotd0gin käyttöön itse ja pyytää kansiota vain, jos se ei onnistu.";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "Tarkista hotd0g: testaa, pystyykö hotd0g avaamaan appien kansiot. CleanIt ottaa hotd0gin käyttöön itse ja pyytää kansiota vain, jos se ei onnistu.";
 "%@. The previous data was put back.%@" = "%@. Aiemmat tiedot palautettiin.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, ja myös aiempien tietojen palauttaminen epäonnistui (%@). Ne ovat varmuuskopiossa %@; katso Lokista.%@";
 "%@ Some selected backups may still exist." = "%@ Jotkin valitut varmuuskopiot voivat yhä olla olemassa.";
@@ -1389,6 +1417,7 @@
 "Flow" = "Virtaus";
 "Minimal" = "Minimaalinen";
 "WQ Files requires iOS 15 or later." = "CleanIt vaatii iOS 15:n tai uudemman.";
+"CleanIt requires iOS 15 or later." = "CleanIt vaatii iOS 15:n tai uudemman.";
 "no FileProvider carrier" = "ei FileProvider-kantajaa";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "ei FileProvider-kantajaa, ja tavallinen kirjanmerkkipolku hylätään tässä iOS-versiossa";
 "failed" = "epäonnistui";
@@ -1419,6 +1448,7 @@
 "Search this folder and subfolders" = "Hae tästä kansiosta ja alikansioista";
 "Show in Folder" = "Näytä kansiossa";
 "Update to WQ Files %@" = "Päivitä versioon CleanIt %@";
+"Update to CleanIt %@" = "Päivitä versioon CleanIt %@";
 "Install with TrollStore" = "Asenna TrollStorella";
 "Download in Browser" = "Lataa selaimessa";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "”Asenna TrollStorella” vaatii, että URL-skeema on päällä TrollStoren asetuksissa; muuten iOS avaa Suurennuslasi-apin. ”Lataa selaimessa” tallentaa .tipa-tiedoston avattavaksi TrollStoressa.";
@@ -1439,6 +1469,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Kansiota ei voi valita";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS kieltäytyi avaamasta kansionvalitsinta: työkalu, jolla CleanIt asennettiin, muuttaa tapaa, jolla tiedostot valitaan, eikä se muutos toimi kansioille. Asenna CleanIt ilman tätä tiedostojen tuontiasetusta tai laita LiveContainerissa Fix File Import päälle.";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS kieltäytyi avaamasta kansionvalitsinta: työkalu, jolla CleanIt asennettiin, muuttaa tapaa, jolla tiedostot valitaan, eikä se muutos toimi kansioille. Asenna CleanIt ilman tätä tiedostojen tuontiasetusta tai laita LiveContainerissa Fix File Import päälle.";
 "%@ was removed from the Cache Cleaner" = "%@ poistettiin Välimuistin puhdistuksesta";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "Vain luku: XML pyöristäisi päivämäärät sekunteihin. Muokkaa sitä plist-editorissa.";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Ei poistettu: %@ sisältää SQLite-tietokannan %@ muutoksia, joita ei ole vielä siinä. Poista sen sijaan %@: sen tiedostot poistetaan ja palautetaan yhdessä.";
@@ -1462,6 +1493,7 @@
 "Windows with unsaved changes stay open." = "Ikkunat, joissa on tallentamattomia muutoksia, jäävät auki.";
 "Restore Windows" = "Palauta ikkunat";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Palauta ikkunat: kaikki avoimet ikkunat palaavat, kun CleanIt käynnistyy uudelleen. Kun asetus on pois, palaa vain edessä oleva ikkuna, ja vain jos ”Avaa viimeisin kansio uudelleen” on päällä.";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Palauta ikkunat: kaikki avoimet ikkunat palaavat, kun CleanIt käynnistyy uudelleen. Kun asetus on pois, palaa vain edessä oleva ikkuna, ja vain jos ”Avaa viimeisin kansio uudelleen” on päällä.";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Ei tuotu: %@ on jäänyt tähän aiemmasta SQLite-tietokannasta nimeltä %@, ja SQLite lukisi sen osaksi tuotua tiedostoa. Tuo tiedosto toisella nimellä.";
 "Edit Order…" = "Muokkaa järjestystä…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Palvelimelle lataaminen epäonnistui: yhteys katkesi. Pidä CleanIt auki ja näytöllä, kunnes lataus on valmis.";
@@ -1491,11 +1523,13 @@
 "Rename Backup…" = "Nimeä varmuuskopio uudelleen…";
 "Rename which backup?" = "Mikä varmuuskopio nimetään uudelleen?";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Vain CleanItissa näkyvä nimi muuttuu. Jätä tyhjäksi, niin alkuperäinen nimi näkyy taas.";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "Vain CleanItissa näkyvä nimi muuttuu. Jätä tyhjäksi, niin alkuperäinen nimi näkyy taas.";
 "Save to Files…" = "Tallenna Tiedostoihin…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Jätetty pois: %lu. Näitä kohteita ei voitu lukea, tai ne ovat linkkejä tai erikoistiedostoja.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Tämä on osa kuva-, musiikki- tai soittoäänikirjastoasi. Poistaminen täällä voi vahingoittaa kirjastoa. Poista se mieluiten Kuvat- tai Musiikki-apissa.";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Kohteen käyttöoikeudet (tila %03o) eivät salli tätä, mutta voit muuttaa niitä: kosketa kohdetta pitkään ja valitse sitten %@ → %@ → %03o.";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Kohteen käyttöoikeudet (tila %03o) estävät CleanItia avaamasta sitä. CleanIt voi muuttaa ne arvoon %03o ja avata kohteen. Appi, jolle kohde kuuluu, on voinut asettaa ne tarkoituksella.";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Kohteen käyttöoikeudet (tila %03o) estävät CleanItia avaamasta sitä. CleanIt voi muuttaa ne arvoon %03o ja avata kohteen. Appi, jolle kohde kuuluu, on voinut asettaa ne tarkoituksella.";
 "Change and Open" = "Muuta ja avaa";
 "Delete from Photos" = "Poista Kuvista";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Jos poistat vain tiedoston, sen merkintä jää Kuviin. ”Poista Kuvista” siirtää kohteen sen sijaan Kuvat-apin Äskettäin poistettuihin, ja iOS poistaa tiedoston noin 30 päivän kuluttua. Jos iCloud-kuvat on käytössä, kohde poistetaan kaikista laitteistasi.";
