@@ -9,6 +9,7 @@
 "Restore failed" = "还原失败";
 "Restore recovery" = "还原中断后的恢复";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "容器";
 "Tools" = "工具";
 "App Data" = "应用数据";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "只能分享普通文件。";
 "Symbolic link" = "符号链接";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "CleanIt 在查看、分享或编辑时不会跟随符号链接。";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "CleanIt 在查看、分享或编辑时不会跟随符号链接。";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt 在查看、分享或编辑时不会跟随符号链接。请使用“复制路径”显式打开目标。";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt 在查看、分享或编辑时不会跟随符号链接。请使用“复制路径”显式打开目标。";
 "Symbolic links are not followed for viewing, sharing or editing." = "查看、分享或编辑时不会跟随符号链接。";
 "Delete backups?" = "删除备份？";
 "Delete backup?" = "删除备份？";
@@ -539,8 +542,10 @@
 "Not Now" = "暂不";
 "Start Scan" = "开始扫描";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "要列出 %@，CleanIt 需要先检查此设备上的每个文件一次：%@ 个文件，%@。\n\n只有第一次需要这样做；后续扫描只检查新文件，只需几秒。\n\n扫描期间请保持 CleanIt 打开。";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "要列出 %@，CleanIt 需要先检查此设备上的每个文件一次：%@ 个文件，%@。\n\n只有第一次需要这样做；后续扫描只检查新文件，只需几秒。\n\n扫描期间请保持 CleanIt 打开。";
 "Scanning all files" = "正在扫描文件";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "iOS 不允许 CleanIt 直接列出这些文件夹，因此它需要先检查此设备上的每个文件一次。只有第一次较慢；后续扫描只检查新文件。\n\n请保持 CleanIt 打开。切换到其他 App 或锁屏会暂停扫描。";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "iOS 不允许 CleanIt 直接列出这些文件夹，因此它需要先检查此设备上的每个文件一次。只有第一次较慢；后续扫描只检查新文件。\n\n请保持 CleanIt 打开。切换到其他 App 或锁屏会暂停扫描。";
 "Starting…" = "正在启动…";
 "Hide" = "隐藏";
 "Stop Scan" = "停止扫描";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "复制 Bundle ID";
 "%@ of data" = "%@ 数据";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt 没有应用组，因此无法打开其他应用的文件夹。请使用保留应用组的工具重新签名（见 README 的 Signing 部分）。";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt 没有应用组，因此无法打开其他应用的文件夹。请使用保留应用组的工具重新签名（见 README 的 Signing 部分）。";
 "Save in progress" = "正在保存";
 "Wait for the current save to finish before leaving or making more changes." = "请等待当前保存完成后再离开或继续修改。";
 "Discard changes?" = "放弃更改？";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "扫描到的缓存目标不完整";
 "the app container identity or ancestry is unavailable" = "App 容器标识或祖先路径不可用";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@（%@）\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@（%@）\n%@\n\n%@";
 "0 KB" = "0 KB";
 "Discard" = "放弃";
 "%@ · %@ · no identifier" = "%@ · %@ · 无标识符";
@@ -751,6 +758,7 @@
 "There is no complete backup of %@ to restore." = "没有可还原的 %@ 完整备份。";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "已选择：%lu。所选项目及其全部内容将被永久删除。此操作无法撤销。";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "请在 CleanIt 首页开启“允许删除”后，才能删除、清除或清理。";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "请在 CleanIt 首页开启“允许删除”后，才能删除、清除或清理。";
 
 /* 0.9.1: offloaded apps, Import as Backup, Keep Data Before Restore */
 " · offloaded" = " · 已卸载";
@@ -779,7 +787,9 @@
 "Language" = "语言";
 "System Default" = "跟随系统";
 "Restart WQ Files" = "重新启动 CleanIt";
+"Restart CleanIt" = "重新启动 CleanIt";
 "The new language is used the next time WQ Files starts." = "新语言将在 CleanIt 下次启动时生效。";
+"The new language is used the next time CleanIt starts." = "新语言将在 CleanIt 下次启动时生效。";
 "Later" = "稍后";
 "Quit Now" = "立即退出";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "已在副本中更改 %lld 行。在数据库界面点按“保存”会将其写入 App。";
@@ -825,6 +835,7 @@
 "Continue" = "继续";
 "Continue Anyway" = "仍然继续";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "“仍然继续”会按当前状态打开 CleanIt：列表可能为空或有误，不应据此还原或删除任何内容。";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "“仍然继续”会按当前状态打开 CleanIt：列表可能为空或有误，不应据此还原或删除任何内容。";
 "Continue Anyway?" = "仍然继续？";
 "Copy Original Path" = "复制原始路径";
 "Delete All" = "全部删除";
@@ -852,12 +863,15 @@
 "They can't be found on this device (see Log for the reason)." = "在此设备上找不到它们（原因请查看日志）。";
 "Try Again" = "重试";
 "WQ Files can't work properly here" = "CleanIt 无法在此正常运行";
+"CleanIt can't work properly here" = "CleanIt 无法在此正常运行";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt 已在此停止，而不是显示空的或错误的列表。新的 iOS 版本可能会阻止其沙盒访问；请将日志连同你的设备和 iOS 版本一起发送。";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt 已在此停止，而不是显示空的或错误的列表。新的 iOS 版本可能会阻止其沙盒访问；请将日志连同你的设备和 iOS 版本一起发送。";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ 尚未在此版本的 CleanIt 上测试过。";
 "iOS version" = "iOS 版本";
 "Reset Access Cache" = "重置访问缓存";
 "Reset Access Cache?" = "重置访问缓存？";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "与 CleanIt 共用 App Group 的其他应用（例如用同一工具签名的应用）可能会让其缓存文件夹处于阻止沙盒访问的状态。此操作会将其恢复；不会删除任何内容。";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "与 CleanIt 共用 App Group 的其他应用（例如用同一工具签名的应用）可能会让其缓存文件夹处于阻止沙盒访问的状态。此操作会将其恢复；不会删除任何内容。";
 "Reset" = "重置";
 "Reset failed" = "重置失败";
 "The App Group is missing." = "缺少 App Group。";
@@ -959,7 +973,9 @@
 "Reopen Last Folder" = "重新打开上次的文件夹";
 "Check for Updates" = "检查更新";
 "WQ Files %@ is available" = "CleanIt %@ 现已推出";
+"CleanIt %@ is available" = "CleanIt %@ 现已推出";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "重新打开上次的文件夹：CleanIt 会在你上次所在的文件夹中启动。检查更新：CleanIt 每天两次读取 GitHub 上的公开发布列表，并在有新版本时显示提示；不会发送任何有关你设备的信息。";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "重新打开上次的文件夹：CleanIt 会在你上次所在的文件夹中启动。检查更新：CleanIt 每天两次读取 GitHub 上的公开发布列表，并在有新版本时显示提示；不会发送任何有关你设备的信息。";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "CleanIt 目前无法访问该应用的数据（%@）。未进行任何备份，请重试。";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "该应用的数据文件夹中既没有 Documents 也没有 Library，因此没有可备份的内容。";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "此备份为空（创建时 CleanIt 无法访问该应用）。恢复它会删除应用的数据，因此未做任何更改。";
@@ -976,12 +992,14 @@
 "New Design" = "新设计";
 "Troubleshooting" = "故障排除";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "重置访问缓存：当文件夹一直为空，或启动检查显示沙盒访问失败时使用。它会修复 CleanIt 在其 App Group 中自己的缓存文件夹；不会删除任何内容。";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "重置访问缓存：当文件夹一直为空，或启动检查显示沙盒访问失败时使用。它会修复 CleanIt 在其 App Group 中自己的缓存文件夹；不会删除任何内容。";
 "Access Cache Reset" = "访问缓存已重置";
 "The access cache was repaired. If folders still stay empty, send the Log." = "访问缓存已修复。如果文件夹仍然为空，请发送日志。";
 "Plain Background" = "纯色背景";
 "Plain Background: a plain black (or white) background instead of the colored one." = "纯色背景：使用纯黑（或纯白）背景代替彩色背景。";
 "No access" = "无访问权限";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "此项目属于 %@（模式 %o）。CleanIt 以 mobile（uid %d）身份运行，无法打开它；没有 root 的应用都无法打开。";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "此项目属于 %@（模式 %o）。CleanIt 以 mobile（uid %d）身份运行，无法打开它；没有 root 的应用都无法打开。";
 "iOS %@ isn't supported" = "不支持 iOS %@";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "CleanIt 需要 iOS 26 或 27。它使用的沙盒逃逸只存在于这些版本中，因此在此版本上所有文件夹都无法打开。\n\n在 iOS 17 和 18 上，可以用 Cyanide 浏览这些文件夹。";
 "Cyanide on GitHub" = "GitHub 上的 Cyanide";
@@ -1097,6 +1115,7 @@
 "Custom Inspector" = "自定义检查器";
 "Custom Inspector…" = "自定义检查器…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "自定义检查器是一些小型 JavaScript 程序，可按你的方式显示文件内容。请将每个检查器作为一个文件夹（manifest.json 和 inspect.js）放入 CleanIt 的 Inspectors 文件夹，该文件夹也可在“文件”App 中访问。格式说明见 GitHub 上的 README。";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "自定义检查器是一些小型 JavaScript 程序，可按你的方式显示文件内容。请将每个检查器作为一个文件夹（manifest.json 和 inspect.js）放入 CleanIt 的 Inspectors 文件夹，该文件夹也可在“文件”App 中访问。格式说明见 GitHub 上的 README。";
 "Fix the inspector's script, then tap to run it again." = "请修正检查器的脚本，然后轻点以重新运行。";
 "From the inspector in %@. Tap a value to copy it." = "来自 %@ 中的检查器。轻点某个值即可拷贝。";
 "Inspectors" = "检查器";
@@ -1149,6 +1168,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "始终选择：像缓存一样，在每次扫描后以及“全选”时被选中。手动选择：每次由你自己选择。之后可在缓存清理中按住它来更改。\n\n只添加 App 可以舍弃的内容：它保存在那里的东西（草稿、下载、登录）清理后将会丢失。";
 "App Store Icons" = "App Store 图标";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "App Store 图标：iOS 经常不允许 CleanIt 读取其他应用的图标。开启后，CleanIt 会向 Apple 的 App Store 获取这些图标，并将你的应用 ID 连同你的地区和首选语言发送给 Apple。对于侧载的应用，请长按它并使用“选择图标”。";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "App Store 图标：iOS 经常不允许 CleanIt 读取其他应用的图标。开启后，CleanIt 会向 Apple 的 App Store 获取这些图标，并将你的应用 ID 连同你的地区和首选语言发送给 Apple。对于侧载的应用，请长按它并使用“选择图标”。";
 "Another app is using this file and has locked it. Quit that app and try again." = "另一个 App 正在使用此文件并已将其锁定。请退出该 App 后重试。";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "未更改：%@ 属于同一个 SQLite 数据库，且另一个 App 正在使用它。数据库的文件只会一起更改。请退出该 App 后重试。";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "未更改：同一个 SQLite 数据库中的 %@ 失败，数据库的文件只会一起更改。";
@@ -1166,6 +1186,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "快捷指令不能读取文件。请在 CleanIt 的设置中打开“允许快捷指令读取文件”。";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "快捷指令不能更改文件。请在 CleanIt 的设置中打开“允许快捷指令更改文件”。";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "允许快捷指令读取和更改文件：CleanIt 会向“快捷指令”App 添加操作。这些操作运行时不会打开 CleanIt，也不会询问。读取可让快捷指令和自动化列出文件夹和备份，并从任何 App 的数据中获取文件。更改可让它们复制、移动、重命名、保存和删除文件，清理 App 的缓存，以及备份和恢复 App；删除和清理还需要打开“允许删除”。只有在你只运行可信的快捷指令时才打开：能读取文件的快捷指令也能把文件发送到任何地方。";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "允许快捷指令读取和更改文件：CleanIt 会向“快捷指令”App 添加操作。这些操作运行时不会打开 CleanIt，也不会询问。读取可让快捷指令和自动化列出文件夹和备份，并从任何 App 的数据中获取文件。更改可让它们复制、移动、重命名、保存和删除文件，清理 App 的缓存，以及备份和恢复 App；删除和清理还需要打开“允许删除”。只有在你只运行可信的快捷指令时才打开：能读取文件的快捷指令也能把文件发送到任何地方。";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "选择 ZIP 或 Apps Manager 的 .adbk 文件，或包含 Documents 或 Library 的文件夹。";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "未找到使用此标识符的 App。请在“App”或“缓存清理”中使用“复制 Bundle ID”获取。";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "无法移动或重命名此文件夹：其中包含某个 App 或系统的数据。";
@@ -1180,6 +1201,7 @@
 "Enter three octal digits, like 644 or 755." = "请输入三位八进制数字，例如 644 或 755。";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "对文件夹而言，“执行”表示可以打开它。只有项目的所有者才能更改其权限。";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "如果所有者没有读取和写入权限（文件夹还需执行权限），它所属的应用和 CleanIt 可能都无法再使用它。仍要更改吗？";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "如果所有者没有读取和写入权限（文件夹还需执行权限），它所属的应用和 CleanIt 可能都无法再使用它。仍要更改吗？";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "无法更改此文件夹的权限：它包含应用或系统的数据。";
 "Only the permissions of files and folders can be changed." = "只能更改文件和文件夹的权限。";
 "The item changed while its permissions were being changed." = "更改权限时该项目发生了变化。";
@@ -1203,6 +1225,7 @@
 "Release Notes" = "版本说明";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "复制期间该应用一直在更改其文件。请关闭该应用（在应用切换器中将其上滑），稍等片刻后重试";
 "WQ Files Quit Unexpectedly" = "CleanIt 意外退出";
+"CleanIt Quit Unexpectedly" = "CleanIt 意外退出";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "上次运行以崩溃结束。崩溃报告已写入日志。在 GitHub issue 中分享它有助于修复问题。";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "选择从 CleanIt 分享的应用组备份：ZIP 文件或解压后的文件夹。";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "其中包含多个应用组备份（%@）。请改为选择其中一个文件夹。";
@@ -1348,7 +1371,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "hotd0g 所经由的 Siri 快捷指令服务已切断 CleanIt，而此安装的签名中没有该服务至少在 iOS 16 和 17 上所需的 application-identifier（TrollStore 会保留 IPA 自身的权限，而 CleanIt.ipa 中没有）。请用 TrollStore 安装发布页中的 CleanIt-trollstore.tipa；你的数据会保留。";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "hotd0g 所经由的 Siri 快捷指令服务只响应 iOS 已注册的应用，而 iOS 尚无 CleanIt（%@）的记录。请重新启动设备；在越狱设备上，uicache 也能注册它。";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "借助 hotd0g，CleanIt 可以访问 /var/mobile 下的 App、扩展、守护进程和应用组数据以及 Media。在 iOS 18 及更早版本上，Library（/var/mobile/Library）会被拒绝访问。系统数据、系统组以及 /var/containers 下的其他文件夹无法访问。";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "借助 hotd0g，CleanIt 可以访问 /var/mobile 下的 App、扩展、守护进程和应用组数据以及 Media。在 iOS 18 及更早版本上，Library（/var/mobile/Library）会被拒绝访问。系统数据、系统组以及 /var/containers 下的其他文件夹无法访问。";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "hotd0g 所经由的 Siri 快捷指令服务没有响应。请重新启动设备，然后再次打开 CleanIt。在越狱设备上，结束 siriactionsd（例如使用 CocoaTop）效果相同：它会在下次连接时重新启动。";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "hotd0g 所经由的 Siri 快捷指令服务没有响应。请重新启动设备，然后再次打开 CleanIt。在越狱设备上，结束 siriactionsd（例如使用 CocoaTop）效果相同：它会在下次连接时重新启动。";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "沙盒逃逸：worse_query 来自 @forcequitOS，hotd0g 来自 @lost_fnm";
 "Prefer hotd0g" = "优先使用 hotd0g";
 "worse_query only" = "仅 worse_query";
@@ -1366,14 +1391,17 @@
 "%@\n\nSee Log for details." = "%@\n\n详情请查看 Log。";
 "Using worse_query" = "正在使用 worse_query";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g 在没有载体的情况下无法列出文件夹，因此 CleanIt 继续使用在此处已经可用的 worse_query。";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "hotd0g 在没有载体的情况下无法列出文件夹，因此 CleanIt 继续使用在此处已经可用的 worse_query。";
 "Testing hotd0g" = "正在测试 hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "正在连接 Siri Shortcuts 并列出应用文件夹…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "在 “我的 iPhone” 下选择任意文件夹。CleanIt 会为其保存 hotd0g 的 FileProvider 书签；该文件夹本身不会被读取、复制或更改。只有当保存的书签失效时，你才需要再次执行此操作。";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "在 “我的 iPhone” 下选择任意文件夹。CleanIt 会为其保存 hotd0g 的 FileProvider 书签；该文件夹本身不会被读取、复制或更改。只有当保存的书签失效时，你才需要再次执行此操作。";
 "Choose Folder" = "选择文件夹";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "所选项目未提供 FileProvider 书签。请在 “我的 iPhone” 或其他文件提供程序下选择一个文件夹。详情请查看 Log。";
 "hotd0g Still Can't Connect" = "hotd0g 仍无法连接";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "载体已保存，但 hotd0g 无法列出文件夹：%@\n\n详情请查看 Log。";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "检查 hotd0g：测试 hotd0g 能否打开 App 文件夹。CleanIt 会自动设置 hotd0g，只有失败时才会要求选择文件夹。";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "检查 hotd0g：测试 hotd0g 能否打开 App 文件夹。CleanIt 会自动设置 hotd0g，只有失败时才会要求选择文件夹。";
 "%@. The previous data was put back.%@" = "%@。之前的数据已放回。%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@，并且放回之前的数据也失败了（%@）。它位于备份 %@ 中；请查看日志。%@";
 "%@ Some selected backups may still exist." = "%@ 部分所选备份可能仍然存在。";
@@ -1389,6 +1417,7 @@
 "Flow" = "流式";
 "Minimal" = "极简";
 "WQ Files requires iOS 15 or later." = "CleanIt 需要 iOS 15 或更高版本。";
+"CleanIt requires iOS 15 or later." = "CleanIt 需要 iOS 15 或更高版本。";
 "no FileProvider carrier" = "没有 FileProvider 载体";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "没有 FileProvider 载体，并且在此 iOS 版本上普通书签途径被拒绝";
 "failed" = "失败";
@@ -1419,6 +1448,7 @@
 "Search this folder and subfolders" = "搜索此文件夹及子文件夹";
 "Show in Folder" = "在文件夹中显示";
 "Update to WQ Files %@" = "更新到 CleanIt %@";
+"Update to CleanIt %@" = "更新到 CleanIt %@";
 "Install with TrollStore" = "用 TrollStore 安装";
 "Download in Browser" = "在浏览器中下载";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“用 TrollStore 安装”需要在 TrollStore 设置中打开 URL Scheme，否则 iOS 会打开“放大器”App。“在浏览器中下载”会保存 .tipa 文件，以便在 TrollStore 中打开。";
@@ -1439,6 +1469,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "无法选择文件夹";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS 拒绝打开文件夹选择器：安装 CleanIt 的工具改变了选择文件的方式，而这种改变不适用于文件夹。请在不启用该文件导入选项的情况下安装 CleanIt，或在 LiveContainer 中打开 Fix File Import。";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS 拒绝打开文件夹选择器：安装 CleanIt 的工具改变了选择文件的方式，而这种改变不适用于文件夹。请在不启用该文件导入选项的情况下安装 CleanIt，或在 LiveContainer 中打开 Fix File Import。";
 "%@ was removed from the Cache Cleaner" = "%@ 已从缓存清理中移除";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "只读：XML 会把日期舍入到秒。请在 plist 编辑器中编辑。";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "未删除：%@ 包含 SQLite 数据库 %@ 中尚未写入的更改。请改为删除 %@：其文件会一起删除、一起恢复。";
@@ -1462,6 +1493,7 @@
 "Windows with unsaved changes stay open." = "有未保存更改的窗口会保持打开。";
 "Restore Windows" = "恢复窗口";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "恢复窗口：再次启动 CleanIt 时，所有打开的窗口都会回来。关闭时，只有最前面的窗口会回来，而且仅在开启“重新打开上次的文件夹”时。";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "恢复窗口：再次启动 CleanIt 时，所有打开的窗口都会回来。关闭时，只有最前面的窗口会回来，而且仅在开启“重新打开上次的文件夹”时。";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "未导入：%@ 是此前名为 %@ 的 SQLite 数据库留下的文件，SQLite 会把它当作导入文件的一部分读取。请用其他名称导入该文件。";
 "Edit Order…" = "编辑顺序…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "上传失败：连接已断开。请让 CleanIt 保持打开并显示在屏幕上，直到上传完成。";
@@ -1491,11 +1523,13 @@
 "Rename Backup…" = "重命名备份…";
 "Rename which backup?" = "重命名哪个备份？";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "只更改在 CleanIt 中显示的名称。留空则恢复显示原名称。";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "只更改在 CleanIt 中显示的名称。留空则恢复显示原名称。";
 "Save to Files…" = "存储到“文件”…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "已略过：%lu 个。这些项目无法读取，或是链接或特殊文件。";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "这是照片、音乐或铃声资料库的一部分。在此删除可能会损坏资料库。如有可能，请改在“照片”或“音乐”App 中删除。";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "此项目的权限（模式 %03o）不允许此操作，但您可以更改：长按该项目，然后 %@ → %@ → %03o。";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "此项目的权限（模式 %03o）不允许 CleanIt 打开它。CleanIt 可以将权限更改为 %03o 并打开它。此项目所属的 App 可能是有意这样设置的。";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "此项目的权限（模式 %03o）不允许 CleanIt 打开它。CleanIt 可以将权限更改为 %03o 并打开它。此项目所属的 App 可能是有意这样设置的。";
 "Change and Open" = "更改并打开";
 "Delete from Photos" = "从“照片”中删除";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "只删除文件会在“照片”中留下它的条目。“从“照片”中删除”则会把该项目移到“照片”App 的“最近删除”中，iOS 会在约 30 天后移除文件。如果使用 iCloud 照片，它会从您的所有设备上删除。";
