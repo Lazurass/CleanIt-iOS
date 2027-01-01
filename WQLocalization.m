@@ -76,7 +76,7 @@ NSString *WQLocalized(NSString *key)
     NSString *localized = [wq_strings_bundle() localizedStringForKey:key value:nil table:nil];
     // The source project ships translations that still use its upstream name.
     // Keep the CleanIt brand consistent without rewriting every translation.
-    return [localized stringByReplacingOccurrencesOfString:@"WQ Files" withString:@"CleanIt"];
+    return [[localized stringByReplacingOccurrencesOfString:@"WQ Files" withString:@"CleanIt"] stringByReplacingOccurrencesOfString:@"WQFiles" withString:@"CleanIt"];
 }
 
 NSString *WQLocalizedNullable(NSString *text)
