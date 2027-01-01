@@ -237,7 +237,7 @@ class StagedBuildTests(unittest.TestCase):
             environment = self._fake_environment(root)
             environment.pop("WQFILES_FINAL_IPA", None)
             result = subprocess.run(
-                [str(project / "build.sh")], cwd=project, env=environment,
+                ["bash", str(project / "build.sh")], cwd=project, env=environment,
                 text=True, capture_output=True, check=False,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -273,7 +273,7 @@ class StagedBuildTests(unittest.TestCase):
             environment.pop("WQ_SKIP_PREFLIGHT", None)
         environment["PREFLIGHT_MARKER"] = str(root / "preflight-ran")
         result = subprocess.run(
-            [str(project / "build.sh")], cwd=project, env=environment,
+            ["bash", str(project / "build.sh")], cwd=project, env=environment,
             text=True, capture_output=True, check=False, timeout=120,
         )
         return result, project, root / "preflight-ran"
@@ -324,7 +324,7 @@ class StagedBuildTests(unittest.TestCase):
             environment["WQFILES_FINAL_IPA"] = str(final)
             environment["FAKE_CLANG_ARGS"] = str(root / "clang-args")
             result = subprocess.run(
-                [str(BUILD)], cwd=ROOT, env=environment,
+                ["bash", str(BUILD)], cwd=ROOT, env=environment,
                 text=True, capture_output=True, check=False, timeout=120,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -350,7 +350,7 @@ class StagedBuildTests(unittest.TestCase):
             environment = self._fake_environment(root)
             environment["WQFILES_FINAL_IPA"] = str(final)
             result = subprocess.run(
-                [str(project / "build.sh")], cwd=project, env=environment,
+                ["bash", str(project / "build.sh")], cwd=project, env=environment,
                 text=True, capture_output=True, check=False, timeout=120,
             )
             self.assertNotEqual(result.returncode, 0)
@@ -366,7 +366,7 @@ class StagedBuildTests(unittest.TestCase):
             environment = self._fake_environment(root)
             environment["WQFILES_FINAL_IPA"] = str(final)
             result = subprocess.run(
-                [str(BUILD)], cwd=ROOT, env=environment,
+                ["bash", str(BUILD)], cwd=ROOT, env=environment,
                 text=True, capture_output=True, check=False,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -399,7 +399,7 @@ class StagedBuildTests(unittest.TestCase):
             environment["WQFILES_FINAL_IPA"] = str(final)
             environment["FAKE_ZIP_FAIL"] = "1"
             result = subprocess.run(
-                [str(BUILD)], cwd=ROOT, env=environment,
+                ["bash", str(BUILD)], cwd=ROOT, env=environment,
                 text=True, capture_output=True, check=False,
             )
             self.assertNotEqual(result.returncode, 0)
@@ -418,7 +418,7 @@ class StagedBuildTests(unittest.TestCase):
             environment["WQFILES_FINAL_IPA"] = str(final)
             environment["FAKE_DROP_GROUP"] = "1"
             result = subprocess.run(
-                [str(BUILD)], cwd=ROOT, env=environment,
+                ["bash", str(BUILD)], cwd=ROOT, env=environment,
                 text=True, capture_output=True, check=False,
             )
             self.assertNotEqual(result.returncode, 0)
@@ -433,7 +433,7 @@ class StagedBuildTests(unittest.TestCase):
             environment["WQFILES_FINAL_IPA"] = str(final)
             environment[variable] = "1"
             result = subprocess.run(
-                [str(BUILD)], cwd=ROOT, env=environment,
+                ["bash", str(BUILD)], cwd=ROOT, env=environment,
                 text=True, capture_output=True, check=False,
             )
             return result, final.exists()
@@ -448,7 +448,7 @@ class StagedBuildTests(unittest.TestCase):
             environment["FAKE_VTOOL_LOG"] = str(root / "vtool.log")
             environment.update(variables)
             result = subprocess.run(
-                [str(BUILD)], cwd=ROOT, env=environment,
+                ["bash", str(BUILD)], cwd=ROOT, env=environment,
                 text=True, capture_output=True, check=False, timeout=120,
             )
             log = root / "vtool.log"
