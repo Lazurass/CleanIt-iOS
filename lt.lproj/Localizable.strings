@@ -9,6 +9,7 @@
 "Restore failed" = "Atkurti nepavyko";
 "Restore recovery" = "Atkūrimas iš atsarginės kopijos";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "Konteineriai";
 "Tools" = "Įrankiai";
 "App Data" = "Programų duomenys";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "Galima bendrinti tik įprastus failus.";
 "Symbolic link" = "Simbolinė nuoroda";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "CleanIt neseka simbolinėmis nuorodomis, kai failai peržiūrimi, bendrinami ar redaguojami.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "CleanIt neseka simbolinėmis nuorodomis, kai failai peržiūrimi, bendrinami ar redaguojami.";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "„CleanIt“ neseka simbolinių nuorodų jų peržiūrint, bendrinant ar redaguojant. Norėdami tiesiogiai atverti paskirties vietą, naudokite „Kopijuoti kelią“.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "„CleanIt“ neseka simbolinių nuorodų jų peržiūrint, bendrinant ar redaguojant. Norėdami tiesiogiai atverti paskirties vietą, naudokite „Kopijuoti kelią“.";
 "Symbolic links are not followed for viewing, sharing or editing." = "Simbolinės nuorodos nesekamos jų peržiūrint, bendrinant ar redaguojant.";
 "Delete backups?" = "Ištrinti atsargines kopijas?";
 "Delete backup?" = "Ištrinti atsarginę kopiją?";
@@ -539,8 +542,10 @@
 "Not Now" = "Ne dabar";
 "Start Scan" = "Pradėti nuskaitymą";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "Norint išvardyti %@, CleanIt turi kartą patikrinti kiekvieną failą šiame įrenginyje: %@ failai, %@.\n\nTai reikia tik pirmą kartą; vėlesni nuskaitymai tikrina tik naujus failus ir užtrunka sekundes.\n\nLaikykite CleanIt atidarytą nuskaitymo metu.";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "Norint išvardyti %@, CleanIt turi kartą patikrinti kiekvieną failą šiame įrenginyje: %@ failai, %@.\n\nTai reikia tik pirmą kartą; vėlesni nuskaitymai tikrina tik naujus failus ir užtrunka sekundes.\n\nLaikykite CleanIt atidarytą nuskaitymo metu.";
 "Scanning all files" = "Nuskaitomi visi failai";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "iOS neleidžia CleanIt tiesiogiai išvardyti šių aplankų, todėl ji kartą patikrina kiekvieną failą šiame įrenginyje. Tai lėta tik pirmą kartą: vėlesni nuskaitymai tikrina tik naujus failus.\n\nLaikykite CleanIt atidarytą. Perjungus į kitą programą ar užrakinus ekraną nuskaitymas pristabdomas.";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "iOS neleidžia CleanIt tiesiogiai išvardyti šių aplankų, todėl ji kartą patikrina kiekvieną failą šiame įrenginyje. Tai lėta tik pirmą kartą: vėlesni nuskaitymai tikrina tik naujus failus.\n\nLaikykite CleanIt atidarytą. Perjungus į kitą programą ar užrakinus ekraną nuskaitymas pristabdomas.";
 "Starting…" = "Pradedama…";
 "Hide" = "Slėpti";
 "Stop Scan" = "Stabdyti nuskaitymą";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "Kopijuoti paketo ID";
 "%@ of data" = "%@ duomenų";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt neturi programų grupės, todėl negali atidaryti kitų programų aplankų. Perparašuokite ją įrankiu, kuris išsaugo programų grupę (žr. Signing README).";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt neturi programų grupės, todėl negali atidaryti kitų programų aplankų. Perparašuokite ją įrankiu, kuris išsaugo programų grupę (žr. Signing README).";
 "Save in progress" = "Išsaugojimas vyksta";
 "Wait for the current save to finish before leaving or making more changes." = "Palaukite, kol dabartinis išsaugojimas baigsis, prieš išeidami ar darydami daugiau pakeitimų.";
 "Discard changes?" = "Atmesti pakeitimus?";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "nuskaityti podėlio tikslai yra neišsamūs";
 "the app container identity or ancestry is unavailable" = "programos konteinerio tapatybė ar kilmė nepasiekiama";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
 "0 KB" = "0 KB";
 "Discard" = "Atmesti";
 "%@ · %@ · no identifier" = "%@ · %@ · nėra identifikatoriaus";
@@ -749,6 +756,7 @@
 "There is no complete backup of %@ to restore." = "Nėra pilnos %@ atsarginės kopijos atkūrimui.";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "Pasirinkta: %lu. Pasirinkti elementai ir visas jų turinys bus ištrinti visam laikui. Šio veiksmo atšaukti negalima.";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "Įjunkite Leisti trinti CleanIt pradžios ekrane, kad galėtumėte trinti, valyti ar valyti podėlį.";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "Įjunkite Leisti trinti CleanIt pradžios ekrane, kad galėtumėte trinti, valyti ar valyti podėlį.";
 " · offloaded" = " · iškrauta";
 "Installed" = "Įdiegta";
 "Offloaded" = "Iškrauta";
@@ -775,7 +783,9 @@
 "Language" = "Kalba";
 "System Default" = "Sistemos numatytoji";
 "Restart WQ Files" = "Paleisti CleanIt iš naujo";
+"Restart CleanIt" = "Paleisti CleanIt iš naujo";
 "The new language is used the next time WQ Files starts." = "Nauja kalba naudojama kitą kartą paleidus CleanIt.";
+"The new language is used the next time CleanIt starts." = "Nauja kalba naudojama kitą kartą paleidus CleanIt.";
 "Later" = "Vėliau";
 "Quit Now" = "Išeiti dabar";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "%lld eilutės pakeistos kopijoje. Išsaugojimas duomenų bazės ekrane įrašo jas į programą.";
@@ -821,6 +831,7 @@
 "Continue" = "Tęsti";
 "Continue Anyway" = "Tęsti vis tiek";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Tęsti vis tiek atidaro CleanIt tokią, kokia yra: sąrašai gali būti tušti ar neteisingi, ir pagal juos nieko neturėtų būti atkurta ar ištrinta.";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Tęsti vis tiek atidaro CleanIt tokią, kokia yra: sąrašai gali būti tušti ar neteisingi, ir pagal juos nieko neturėtų būti atkurta ar ištrinta.";
 "Continue Anyway?" = "Tęsti vis tiek?";
 "Copy Original Path" = "Kopijuoti originalų kelią";
 "Delete All" = "Ištrinti viską";
@@ -848,12 +859,15 @@
 "They can't be found on this device (see Log for the reason)." = "Jų nepavyko rasti šiame įrenginyje (žr. žurnalą dėl priežasties).";
 "Try Again" = "Bandyti dar kartą";
 "WQ Files can't work properly here" = "CleanIt čia negali tinkamai veikti";
+"CleanIt can't work properly here" = "CleanIt čia negali tinkamai veikti";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt čia sustojo, užuot rodžiusi tuščius ar neteisingus sąrašus. Nauja iOS versija gali blokuoti jos smėlio dėžės prieigą; prašome atsiųsti Žurnalą su įrenginiu ir iOS versija.";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt čia sustojo, užuot rodžiusi tuščius ar neteisingus sąrašus. Nauja iOS versija gali blokuoti jos smėlio dėžės prieigą; prašome atsiųsti Žurnalą su įrenginiu ir iOS versija.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ nebuvo išbandyta su šia CleanIt versija.";
 "iOS version" = "iOS versija";
 "Reset Access Cache" = "Atstatyti prieigos podėlį";
 "Reset Access Cache?" = "Atstatyti prieigos podėlį?";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Kita programa, kuri dalijasi CleanIt programų grupe (pvz. pasirašyta tuo pačiu įrankiu), gali palikti savo podėlio aplanką būsenoje, kuri blokuoja smėlio dėžės prieigą. Tai grąžina jį; nieko neištrinama.";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Kita programa, kuri dalijasi CleanIt programų grupe (pvz. pasirašyta tuo pačiu įrankiu), gali palikti savo podėlio aplanką būsenoje, kuri blokuoja smėlio dėžės prieigą. Tai grąžina jį; nieko neištrinama.";
 "Reset" = "Atstatyti";
 "Reset failed" = "Atstatymas nepavyko";
 "The App Group is missing." = "Programų grupė trūksta.";
@@ -955,7 +969,9 @@
 "Reopen Last Folder" = "Atidaryti paskutinį aplanką";
 "Check for Updates" = "Tikrinti atnaujinimus";
 "WQ Files %@ is available" = "CleanIt %@ yra prieinama";
+"CleanIt %@ is available" = "CleanIt %@ yra prieinama";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Atidaryti paskutinį aplanką: CleanIt prasideda aplanke, kuriame buvote. Tikrinti atnaujinimus: du kartus per dieną CleanIt skaito viešą leidimų sąrašą GitHub ir rodo pastabą, kai yra nauja versija; nieko apie jūsų įrenginį nesiunčiama.";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Atidaryti paskutinį aplanką: CleanIt prasideda aplanke, kuriame buvote. Tikrinti atnaujinimus: du kartus per dieną CleanIt skaito viešą leidimų sąrašą GitHub ir rodo pastabą, kai yra nauja versija; nieko apie jūsų įrenginį nesiunčiama.";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "CleanIt šiuo metu neturi prieigos prie programos duomenų (%@). Nieko nebuvo išsaugota; bandykite dar kartą.";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "Programos duomenų aplanke nėra nei Documents, nei Library, todėl nėra ką saugoti.";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "Ši atsarginė kopija tuščia (sukurtа, kai CleanIt neturėjo prieigos prie programos). Atkūrus ją būtų ištrinti programos duomenys, todėl nieko nebuvo pakeista.";
@@ -972,12 +988,14 @@
 "New Design" = "Naujas dizainas";
 "Troubleshooting" = "Trikčių šalinimas";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "Atstatyti prieigos podėlį: naudokite, kai aplankai lieka tušti arba paleidimo patikrinimas sako, kad smėlio dėžės prieiga nepavyko. Tai taiso CleanIt pačios podėlio aplanką jos programų grupėje; nieko neištrinama.";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "Atstatyti prieigos podėlį: naudokite, kai aplankai lieka tušti arba paleidimo patikrinimas sako, kad smėlio dėžės prieiga nepavyko. Tai taiso CleanIt pačios podėlio aplanką jos programų grupėje; nieko neištrinama.";
 "Access Cache Reset" = "Prieigos podėlio atstatymas";
 "The access cache was repaired. If folders still stay empty, send the Log." = "Prieigos podėlis buvo pataisytas. Jei aplankai vis dar lieka tušti, atsiųskite Žurnalą.";
 "Plain Background" = "Paprastas fonas";
 "Plain Background: a plain black (or white) background instead of the colored one." = "Paprastas fonas: paprastas juodas (ar baltas) fonas vietoj spalvoto.";
 "No access" = "Nėra prieigos";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "Šis elementas priklauso %@ (režimas %o). CleanIt veikia kaip mobile (uid %d) ir negali jo atidaryti; jokia programa be root negali.";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "Šis elementas priklauso %@ (režimas %o). CleanIt veikia kaip mobile (uid %d) ir negali jo atidaryti; jokia programa be root negali.";
 "iOS %@ isn't supported" = "iOS %@ nepalaikoma";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "CleanIt reikia iOS 26 ar 27. Smėlio dėžės apėjimas, kurį ji naudoja, egzistuoja tik ten, todėl šioje versijoje kiekvienas aplankas lieka uždarytas.\n\niOS 17 ir 18 Cyanide gali naršyti šiuos aplankus.";
 "Cyanide on GitHub" = "Cyanide GitHub";
@@ -1093,6 +1111,7 @@
 "Custom Inspector" = "Pasirinktinis tikrintojas";
 "Custom Inspector…" = "Pasirinktinis tikrintojas…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Pasirinktiniai tikrintojai yra maži JavaScript programos, kurios rodo failo turinį jūsų būdu. Įdėkite po vieną aplanką kiekvienam tikrintojui (manifest.json ir inspect.js) į CleanIt Inspectors aplanką, taip pat pasiekiamą Files programoje. Formatas aprašytas README GitHub.";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Pasirinktiniai tikrintojai yra maži JavaScript programos, kurios rodo failo turinį jūsų būdu. Įdėkite po vieną aplanką kiekvienam tikrintojui (manifest.json ir inspect.js) į CleanIt Inspectors aplanką, taip pat pasiekiamą Files programoje. Formatas aprašytas README GitHub.";
 "Fix the inspector's script, then tap to run it again." = "Pataisykite tikrintojo scenarijų, tada bakstelėkite, kad paleistumėte iš naujo.";
 "From the inspector in %@. Tap a value to copy it." = "Iš tikrintojo %@ . Bakstelėkite reikšmę, kad nukopijuotumėte.";
 "Inspectors" = "Tikrintojai";
@@ -1145,6 +1164,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "Visada pasirinkti: pasirenkama po kiekvieno nuskaitymo ir Pasirinkti viską, kaip podėliai. Pasirinkti rankiniu būdu: renkatės kiekvieną kartą. Tai galite pakeisti vėliau ilgai paspaudę Podėlio valiklyje.\n\nPridėkite tik tai, be ko programa gali apsieiti: viskas, ką ji ten saugo (juodraščiai, atsisiuntimai, prisijungimai), dingsta išvalius.";
 "App Store Icons" = "App Store piktogramos";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "„App Store“ piktogramos: „iOS“ dažnai neleidžia CleanIt nuskaityti kitų programų piktogramų. Įjungus CleanIt jų prašo „Apple“ „App Store“, todėl jūsų programų ID kartu su jūsų regionu ir pageidaujamomis kalbomis siunčiami „Apple“. Programai, įdiegtai per sideload, palaikykite ją nuspaudę ir naudokite „Pasirinkti piktogramą“.";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "„App Store“ piktogramos: „iOS“ dažnai neleidžia CleanIt nuskaityti kitų programų piktogramų. Įjungus CleanIt jų prašo „Apple“ „App Store“, todėl jūsų programų ID kartu su jūsų regionu ir pageidaujamomis kalbomis siunčiami „Apple“. Programai, įdiegtai per sideload, palaikykite ją nuspaudę ir naudokite „Pasirinkti piktogramą“.";
 "Another app is using this file and has locked it. Quit that app and try again." = "Kita programa naudoja šį failą ir jį užrakino. Uždarykite tą programą ir bandykite dar kartą.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "Nepakeista: %@ priklauso tai pačiai SQLite duomenų bazei ir ją naudoja kita programa. Jos failai keičiami tik kartu. Uždarykite tą programą ir bandykite dar kartą.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "Nepakeista: %@ tos pačios SQLite duomenų bazės nepavyko, ir jos failai keičiami tik kartu.";
@@ -1162,6 +1182,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "Shortcuts negali skaityti failų. Įjunkite Leisti Shortcuts skaityti failus CleanIt nustatymuose.";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "Shortcuts negali keisti failų. Įjunkite Leisti Shortcuts keisti failus CleanIt nustatymuose.";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Leisti Shortcuts skaityti ir keisti failus: CleanIt prideda veiksmų į Shortcuts programą. Jie vykdomi neatidarant CleanIt ir neklausiant. Skaitymas leidžia sparčiosioms komandoms ir automatizacijoms rodyti aplankus ir atsargines kopijas bei gauti failus iš bet kurios programos duomenų. Keitimas leidžia joms kopijuoti, perkelti, pervadinti, įrašyti ir trinti failus, valyti programų podėlį, kurti ir atkurti programų atsargines kopijas; trinant ir valant taip pat reikia nustatymo Leisti trinti. Įjunkite juos tik tada, jei vykdote patikimas sparčiąsias komandas: komanda, galinti skaityti failus, gali juos ir išsiųsti bet kur.";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Leisti Shortcuts skaityti ir keisti failus: CleanIt prideda veiksmų į Shortcuts programą. Jie vykdomi neatidarant CleanIt ir neklausiant. Skaitymas leidžia sparčiosioms komandoms ir automatizacijoms rodyti aplankus ir atsargines kopijas bei gauti failus iš bet kurios programos duomenų. Keitimas leidžia joms kopijuoti, perkelti, pervadinti, įrašyti ir trinti failus, valyti programų podėlį, kurti ir atkurti programų atsargines kopijas; trinant ir valant taip pat reikia nustatymo Leisti trinti. Įjunkite juos tik tada, jei vykdote patikimas sparčiąsias komandas: komanda, galinti skaityti failus, gali juos ir išsiųsti bet kur.";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "Pasirinkite ZIP ar Apps Manager .adbk failą, arba aplanką, kuriame yra Documents ar Library.";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "Programa su šiuo identifikatoriumi nerasta. Naudokite Kopijuoti paketo ID Programose ar Podėlio valiklyje, kad jį gautumėte.";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "Šio aplanko negalima perkelti ar pervadinti: jame yra programos ar sistemos duomenys.";
@@ -1176,6 +1197,7 @@
 "Enter three octal digits, like 644 or 755." = "Įveskite tris aštuntainius skaitmenis, pvz. 644 ar 755.";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "Vykdyti leidžia atidaryti aplanką. Tik elemento savininkas gali keisti jo leidimus.";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "Be skaitymo ir rašymo savininkui (ir vykdymo aplankui) programa, kuriai tai priklauso, ir CleanIt gali nebegalėti juo naudotis. Keisti vis tiek?";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "Be skaitymo ir rašymo savininkui (ir vykdymo aplankui) programa, kuriai tai priklauso, ir CleanIt gali nebegalėti juo naudotis. Keisti vis tiek?";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "Šio aplanko leidimų negalima keisti: jame yra programos ar sistemos duomenys.";
 "Only the permissions of files and folders can be changed." = "Galima keisti tik failų ir aplankų leidimus.";
 "The item changed while its permissions were being changed." = "Elementas pasikeitė, kol jo leidimai buvo keičiami.";
@@ -1199,6 +1221,7 @@
 "Release Notes" = "Leidimo pastabos";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Programa nuolat keitė savo failus, kol jie buvo kopijuojami. Uždarykite ją (perbraukite programų perjungiklyje), palaukite akimirką ir bandykite dar kartą";
 "WQ Files Quit Unexpectedly" = "CleanIt netikėtai išsijungė";
+"CleanIt Quit Unexpectedly" = "CleanIt netikėtai išsijungė";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "Paskutinis paleidimas baigėsi avarija. Avarijos ataskaita yra Žurnale. Pasidalijimas ja GitHub problema padeda ištaisyti priežastį.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Pasirinkite programų grupės atsarginę kopiją, pasidalytą iš CleanIt: jos ZIP failą arba išskleistą aplanką.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Jame yra kelios programų grupių atsarginės kopijos (%@). Vietoj to pasirinkite vieną iš šių aplankų.";
@@ -1344,7 +1367,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "Siri Shortcuts paslauga, per kurią veikia hotd0g, atjungė CleanIt, o šio diegimo paraše nėra application-identifier, kurio paslaugai reikia bent iOS 16 ir 17 (TrollStore išsaugo pačio IPA teises, o CleanIt.ipa jo neturi). Įdiekite CleanIt-trollstore.tipa iš leidimo su TrollStore; jūsų duomenys išliks.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "Siri Shortcuts paslauga, per kurią veikia hotd0g, atsako tik programoms, kurias iOS yra užregistravusi, o iOS dar neturi įrašo apie CleanIt (%@). Paleiskite įrenginį iš naujo; įrenginyje su jailbreak ją taip pat užregistruoja uicache.";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "Su hotd0g CleanIt pasiekia programų, plėtinių, foninių procesų ir programų grupių duomenis bei Media, esančius /var/mobile. iOS 18 ir senesnėse versijose prieiga prie Library (/var/mobile/Library) atmetama. Sistemos duomenų, sistemos grupių ir kitų aplankų, esančių /var/containers, pasiekti negalima.";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "Su hotd0g CleanIt pasiekia programų, plėtinių, foninių procesų ir programų grupių duomenis bei Media, esančius /var/mobile. iOS 18 ir senesnėse versijose prieiga prie Library (/var/mobile/Library) atmetama. Sistemos duomenų, sistemos grupių ir kitų aplankų, esančių /var/containers, pasiekti negalima.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri Shortcuts paslauga, per kurią veikia hotd0g, neatsako. Paleiskite įrenginį iš naujo, tada vėl atidarykite CleanIt. Įrenginyje su jailbreak tą patį padaro siriactionsd nutraukimas (pavyzdžiui, su CocoaTop): procesas vėl paleidžiamas užmezgus kitą ryšį.";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri Shortcuts paslauga, per kurią veikia hotd0g, neatsako. Paleiskite įrenginį iš naujo, tada vėl atidarykite CleanIt. Įrenginyje su jailbreak tą patį padaro siriactionsd nutraukimas (pavyzdžiui, su CocoaTop): procesas vėl paleidžiamas užmezgus kitą ryšį.";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "Smėlio dėžės apėjimai: worse_query (autorius @forcequitOS) ir hotd0g (autorius @lost_fnm)";
 "Prefer hotd0g" = "Teikti pirmenybę hotd0g";
 "worse_query only" = "Tik worse_query";
@@ -1362,14 +1387,17 @@
 "%@\n\nSee Log for details." = "%@\n\nIšsamią informaciją žr. Log.";
 "Using worse_query" = "Naudojamas worse_query";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g negalėjo išvardyti aplankų be nešiklio, todėl CleanIt toliau naudoja worse_query, kuris čia jau veikia.";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "hotd0g negalėjo išvardyti aplankų be nešiklio, todėl CleanIt toliau naudoja worse_query, kuris čia jau veikia.";
 "Testing hotd0g" = "Tikrinamas hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Jungiamasi prie Siri Shortcuts ir išvardijami programų aplankai…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pasirinkite bet kurį aplanką, esantį „Mano iPhone“. CleanIt išsaugo hotd0g FileProvider žymę; pats aplankas neskaitomas, nekopijuojamas ir nekeičiamas. Tai kartoti reikia tik tuo atveju, jei išsaugota žymė nustos veikti.";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pasirinkite bet kurį aplanką, esantį „Mano iPhone“. CleanIt išsaugo hotd0g FileProvider žymę; pats aplankas neskaitomas, nekopijuojamas ir nekeičiamas. Tai kartoti reikia tik tuo atveju, jei išsaugota žymė nustos veikti.";
 "Choose Folder" = "Pasirinkti aplanką";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Pasirinktas elementas nepateikė FileProvider žymės. Pasirinkite aplanką, esantį „Mano iPhone“, arba kitą failų teikėją. Išsamią informaciją žr. Log.";
 "hotd0g Still Can't Connect" = "hotd0g vis dar negali prisijungti";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nešiklis išsaugotas, bet hotd0g negalėjo išvardyti aplanko: %@\n\nIšsamią informaciją žr. Log.";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Tikrinti hotd0g: išbando, ar hotd0g gali atidaryti programų aplankus. CleanIt pats nustato hotd0g ir aplanko prašo tik tada, jei nepavyksta.";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "Tikrinti hotd0g: išbando, ar hotd0g gali atidaryti programų aplankus. CleanIt pats nustato hotd0g ir aplanko prašo tik tada, jei nepavyksta.";
 "%@. The previous data was put back.%@" = "%@. Ankstesni duomenys atkurti.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, o atkurti ankstesnių duomenų taip pat nepavyko (%@). Jie yra atsarginėje kopijoje %@; žr. Žurnalą.%@";
 "%@ Some selected backups may still exist." = "%@ Kai kurios pasirinktos atsarginės kopijos vis dar gali egzistuoti.";
@@ -1385,6 +1413,7 @@
 "Flow" = "Srautas";
 "Minimal" = "Minimalus";
 "WQ Files requires iOS 15 or later." = "CleanIt reikia iOS 15 arba naujesnės.";
+"CleanIt requires iOS 15 or later." = "CleanIt reikia iOS 15 arba naujesnės.";
 "no FileProvider carrier" = "nėra FileProvider nešiklio";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "nėra FileProvider nešiklio, o paprastas žymės maršrutas šioje iOS versijoje atmetamas";
 "failed" = "nepavyko";
@@ -1415,6 +1444,7 @@
 "Search this folder and subfolders" = "Ieškoti šiame aplanke ir poaplankiuose";
 "Show in Folder" = "Rodyti aplanke";
 "Update to WQ Files %@" = "Atnaujinti į CleanIt %@";
+"Update to CleanIt %@" = "Atnaujinti į CleanIt %@";
 "Install with TrollStore" = "Įdiegti su TrollStore";
 "Download in Browser" = "Atsisiųsti naršyklėje";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Įdiegti su TrollStore“ reikia TrollStore nustatymuose įjungtos URL schemos; kitaip iOS atidaro programą Didinamasis stiklas. „Atsisiųsti naršyklėje“ išsaugo .tipa failą, kurį galima atidaryti TrollStore.";
@@ -1435,6 +1465,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Negalima pasirinkti aplanko";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "„iOS“ atsisakė atidaryti aplanko parinkiklį: įrankis, kuriuo įdiegta CleanIt, keičia failų pasirinkimo būdą, o šis pakeitimas neveikia su aplankais. Įdiekite CleanIt be šios failų importavimo parinkties arba LiveContainer įjunkite Fix File Import.";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "„iOS“ atsisakė atidaryti aplanko parinkiklį: įrankis, kuriuo įdiegta CleanIt, keičia failų pasirinkimo būdą, o šis pakeitimas neveikia su aplankais. Įdiekite CleanIt be šios failų importavimo parinkties arba LiveContainer įjunkite Fix File Import.";
 "%@ was removed from the Cache Cleaner" = "%@ pašalinta iš Podėlio valiklio";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "Tik skaityti: XML suapvalintų datas iki sekundės. Redaguokite plist rengyklėje.";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Neištrinta: %@ saugo SQLite duomenų bazės %@ pakeitimus, kurių joje dar nėra. Verčiau ištrinkite %@: jos failai ištrinami ir atkuriami kartu.";
@@ -1458,6 +1489,7 @@
 "Windows with unsaved changes stay open." = "Langai su neįrašytais pakeitimais lieka atidaryti.";
 "Restore Windows" = "Atkurti langus";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Atkurti langus: visi atidaryti langai sugrįžta, kai CleanIt paleidžiama iš naujo. Kai išjungta, sugrįžta tik priekinis langas ir tik įjungus „Atidaryti paskutinį aplanką“.";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Atkurti langus: visi atidaryti langai sugrįžta, kai CleanIt paleidžiama iš naujo. Kai išjungta, sugrįžta tik priekinis langas ir tik įjungus „Atidaryti paskutinį aplanką“.";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Neimportuota: %@ liko čia iš ankstesnės SQLite duomenų bazės, pavadintos %@, ir SQLite jį skaitytų kaip importuoto failo dalį. Importuokite failą kitu pavadinimu.";
 "Edit Order…" = "Keisti tvarką…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Įkėlimas nepavyko: ryšys nutrūko. Laikykite CleanIt atidarytą ir ekrane, kol įkėlimas baigsis.";
@@ -1487,11 +1519,13 @@
 "Rename Backup…" = "Pervadinti atsarginę kopiją…";
 "Rename which backup?" = "Kurią atsarginę kopiją pervadinti?";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Pasikeičia tik CleanIt rodomas pavadinimas. Palikite tuščią, kad vėl būtų rodomas pradinis pavadinimas.";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "Pasikeičia tik CleanIt rodomas pavadinimas. Palikite tuščią, kad vėl būtų rodomas pradinis pavadinimas.";
 "Save to Files…" = "Įrašyti į „Failai“…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Praleista: %lu. Šių elementų nepavyko nuskaityti arba tai nuorodos ar specialūs failai.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Tai yra jūsų nuotraukų, muzikos arba skambėjimo tonų bibliotekos dalis. Ištrynus čia, biblioteka gali būti sugadinta. Jei įmanoma, ištrinkite programoje „Photos“ arba „Music“.";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Šio elemento leidimai (režimas %03o) to neleidžia, bet galite juos pakeisti: palieskite ir palaikykite elementą, tada %@ → %@ → %03o.";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Šio elemento leidimai (režimas %03o) neleidžia „CleanIt“ jo atidaryti. „CleanIt“ gali juos pakeisti į %03o ir elementą atidaryti. Programa, kuriai jis priklauso, galėjo juos nustatyti tyčia.";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Šio elemento leidimai (režimas %03o) neleidžia „CleanIt“ jo atidaryti. „CleanIt“ gali juos pakeisti į %03o ir elementą atidaryti. Programa, kuriai jis priklauso, galėjo juos nustatyti tyčia.";
 "Change and Open" = "Pakeisti ir atidaryti";
 "Delete from Photos" = "Ištrinti iš „Photos“";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Ištrynus tik failą, jo įrašas lieka „Photos“. Pasirinkus Ištrinti iš „Photos“, elementas perkeliamas į „Photos“ programos neseniai ištrintus elementus, o „iOS“ failą pašalina maždaug po 30 dienų. Naudojant „iCloud Photos“, jis ištrinamas iš visų jūsų įrenginių.";

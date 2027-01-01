@@ -9,6 +9,7 @@
 "Restore failed" = "Atjaunošana neizdevās";
 "Restore recovery" = "Atjaunošanas atkopšana";
 "WQ Files" = "CleanIt";
+"CleanIt" = "CleanIt";
 "Containers" = "Konteineri";
 "Tools" = "Rīki";
 "App Data" = "Lietotņu dati";
@@ -119,7 +120,9 @@
 "Only regular files can be shared." = "Var kopīgot tikai parastus failus.";
 "Symbolic link" = "Simboliskā saite";
 "WQ Files does not follow symbolic links for viewing, sharing or editing." = "CleanIt neseko simboliskajām saitēm, skatot, kopīgojot vai rediģējot.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing." = "CleanIt neseko simboliskajām saitēm, skatot, kopīgojot vai rediģējot.";
 "WQ Files does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt neseko simboliskajām saitēm, skatot, kopīgojot vai rediģējot. Izmantojiet Kopēt ceļu, lai skaidri atvērtu mērķi.";
+"CleanIt does not follow symbolic links for viewing, sharing or editing. Use Copy Path to open the target explicitly." = "CleanIt neseko simboliskajām saitēm, skatot, kopīgojot vai rediģējot. Izmantojiet Kopēt ceļu, lai skaidri atvērtu mērķi.";
 "Symbolic links are not followed for viewing, sharing or editing." = "Skatot, kopīgojot vai rediģējot, simboliskajām saitēm netiek sekots.";
 "Delete backups?" = "Vai dzēst dublējumus?";
 "Delete backup?" = "Vai dzēst dublējumu?";
@@ -539,8 +542,10 @@
 "Not Now" = "Ne tagad";
 "Start Scan" = "Sākt skenēšanu";
 "To list %@, WQ Files has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep WQ Files open while it scans." = "Lai uzskaitītu %@, CleanIt vienu reizi jāpārbauda visi šīs ierīces faili: %@ faili, %@.\n\nTas nepieciešams tikai pirmajā reizē; vēlākās skenēšanas pārbauda tikai jaunus failus un aizņem dažas sekundes.\n\nSkenēšanas laikā turiet CleanIt atvērtu.";
+"To list %@, CleanIt has to check every file on this device once: %@ files, %@.\n\nThis is only needed the first time; later scans only check new files and take seconds.\n\nKeep CleanIt open while it scans." = "Lai uzskaitītu %@, CleanIt vienu reizi jāpārbauda visi šīs ierīces faili: %@ faili, %@.\n\nTas nepieciešams tikai pirmajā reizē; vēlākās skenēšanas pārbauda tikai jaunus failus un aizņem dažas sekundes.\n\nSkenēšanas laikā turiet CleanIt atvērtu.";
 "Scanning all files" = "Visu failu skenēšana";
 "iOS doesn't let WQ Files list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep WQ Files open. Switching to another app or locking the screen pauses the scan." = "iOS neļauj CleanIt tieši uzskaitīt šīs mapes, tāpēc tas vienu reizi pārbauda visus ierīces failus. Tas ir lēni tikai pirmajā reizē: vēlākās skenēšanas pārbauda tikai jaunus failus.\n\nTuriet CleanIt atvērtu. Pārslēgšanās uz citu lietotni vai ekrāna bloķēšana aptur skenēšanu.";
+"iOS doesn't let CleanIt list these folders directly, so it checks every file on this device once. This is only slow the first time: later scans only check new files.\n\nKeep CleanIt open. Switching to another app or locking the screen pauses the scan." = "iOS neļauj CleanIt tieši uzskaitīt šīs mapes, tāpēc tas vienu reizi pārbauda visus ierīces failus. Tas ir lēni tikai pirmajā reizē: vēlākās skenēšanas pārbauda tikai jaunus failus.\n\nTuriet CleanIt atvērtu. Pārslēgšanās uz citu lietotni vai ekrāna bloķēšana aptur skenēšanu.";
 "Starting…" = "Sākšana…";
 "Hide" = "Paslēpt";
 "Stop Scan" = "Apturēt skenēšanu";
@@ -638,6 +643,7 @@
 "Copy Bundle ID" = "Kopēt pakotnes ID";
 "%@ of data" = "%@ datu";
 "WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt nav App Group, tāpēc tas nevar atvērt citu lietotņu mapes. Parakstiet to atkārtoti ar rīku, kas saglabā App Group tiesības (skatiet README sadaļu Parakstīšana).";
+"CleanIt has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README)." = "CleanIt nav App Group, tāpēc tas nevar atvērt citu lietotņu mapes. Parakstiet to atkārtoti ar rīku, kas saglabā App Group tiesības (skatiet README sadaļu Parakstīšana).";
 "Save in progress" = "Notiek saglabāšana";
 "Wait for the current save to finish before leaving or making more changes." = "Pirms aiziešanas vai citu izmaiņu veikšanas uzgaidiet, līdz pašreizējā saglabāšana ir pabeigta.";
 "Discard changes?" = "Vai atmest izmaiņas?";
@@ -671,6 +677,7 @@
 "the scanned cache targets are incomplete" = "skenētie kešatmiņas mērķi ir nepilnīgi";
 "the app container identity or ancestry is unavailable" = "lietotnes konteinera identitāte vai izcelsme nav pieejama";
 "WQ Files %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
+"CleanIt %@ (%@)\n%@\n\n%@" = "CleanIt %@ (%@)\n%@\n\n%@";
 "0 KB" = "0 KB";
 "Discard" = "Atmest";
 "%@ · %@ · no identifier" = "%@ · %@ · nav identifikatora";
@@ -751,6 +758,7 @@
 "There is no complete backup of %@ to restore." = "Nav pilna %@ dublējuma, ko atjaunot.";
 "Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone." = "Atlasīts: %lu. Atlasītie vienumi un viss to saturs tiks neatgriezeniski dzēsts. Šo darbību nevar atsaukt.";
 "Turn on Allow Deleting on the start screen of WQ Files to delete, clear or clean." = "Lai dzēstu vai tīrītu, CleanIt sākuma ekrānā ieslēdziet Atļaut dzēšanu.";
+"Turn on Allow Deleting on the start screen of CleanIt to delete, clear or clean." = "Lai dzēstu vai tīrītu, CleanIt sākuma ekrānā ieslēdziet Atļaut dzēšanu.";
 
 /* 0.9.1: offloaded apps, Import as Backup, Keep Data Before Restore */
 " · offloaded" = " · noņemts";
@@ -779,7 +787,9 @@
 "Language" = "Valoda";
 "System Default" = "Sistēmas noklusējums";
 "Restart WQ Files" = "Restartēt CleanIt";
+"Restart CleanIt" = "Restartēt CleanIt";
 "The new language is used the next time WQ Files starts." = "Jaunā valoda tiks izmantota nākamajā CleanIt palaišanas reizē.";
+"The new language is used the next time CleanIt starts." = "Jaunā valoda tiks izmantota nākamajā CleanIt palaišanas reizē.";
 "Later" = "Vēlāk";
 "Quit Now" = "Iziet tūlīt";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "Kopijā tika mainītas %lld rindas. Saglabāšana datubāzes ekrānā ieraksta tās lietotnē.";
@@ -825,6 +835,7 @@
 "Continue" = "Turpināt";
 "Continue Anyway" = "Tomēr turpināt";
 "Continue Anyway opens WQ Files as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Tomēr turpināt atver CleanIt pašreizējā stāvoklī: saraksti var būt tukši vai nepareizi, un, pamatojoties uz tiem, neko nevajadzētu atjaunot vai dzēst.";
+"Continue Anyway opens CleanIt as it is: lists may be empty or wrong, and nothing should be restored or deleted based on them." = "Tomēr turpināt atver CleanIt pašreizējā stāvoklī: saraksti var būt tukši vai nepareizi, un, pamatojoties uz tiem, neko nevajadzētu atjaunot vai dzēst.";
 "Continue Anyway?" = "Vai tomēr turpināt?";
 "Copy Original Path" = "Kopēt sākotnējo ceļu";
 "Delete All" = "Dzēst visu";
@@ -852,12 +863,15 @@
 "They can't be found on this device (see Log for the reason)." = "Tos nevar atrast šajā ierīcē (iemeslu skatiet žurnālā).";
 "Try Again" = "Mēģināt vēlreiz";
 "WQ Files can't work properly here" = "CleanIt šeit nevar darboties pareizi";
+"CleanIt can't work properly here" = "CleanIt šeit nevar darboties pareizi";
 "WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt šeit apstājās, nevis parādīja tukšus vai nepareizus sarakstus. Jauna iOS versija var bloķēt tā piekļuvi sandbox; lūdzu, nosūtiet žurnālu kopā ar ierīces un iOS versiju.";
+"CleanIt stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "CleanIt šeit apstājās, nevis parādīja tukšus vai nepareizus sarakstus. Jauna iOS versija var bloķēt tā piekļuvi sandbox; lūdzu, nosūtiet žurnālu kopā ar ierīces un iOS versiju.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ nav pārbaudīta ar šo CleanIt versiju.";
 "iOS version" = "iOS versija";
 "Reset Access Cache" = "Atiestatīt piekļuves kešatmiņu";
 "Reset Access Cache?" = "Vai atiestatīt piekļuves kešatmiņu?";
 "Another app that shares WQ Files' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Cita lietotne, kas koplieto CleanIt App Group (piemēram, ar to pašu rīku parakstīta lietotne), var atstāt kešatmiņas mapi stāvoklī, kas bloķē sandbox piekļuvi. Šī darbība atjauno iepriekšējo stāvokli; nekas netiek dzēsts.";
+"Another app that shares CleanIt' App Group (for example one signed with the same tool) can leave its cache folder in a state that blocks sandbox access. This puts it back; nothing is deleted." = "Cita lietotne, kas koplieto CleanIt App Group (piemēram, ar to pašu rīku parakstīta lietotne), var atstāt kešatmiņas mapi stāvoklī, kas bloķē sandbox piekļuvi. Šī darbība atjauno iepriekšējo stāvokli; nekas netiek dzēsts.";
 "Reset" = "Atiestatīt";
 "Reset failed" = "Atiestatīšana neizdevās";
 "The App Group is missing." = "Trūkst App Group.";
@@ -959,7 +973,9 @@
 "Reopen Last Folder" = "Atkārtoti atvērt pēdējo mapi";
 "Check for Updates" = "Pārbaudīt atjauninājumus";
 "WQ Files %@ is available" = "Pieejams CleanIt %@";
+"CleanIt %@ is available" = "Pieejams CleanIt %@";
 "Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Atkārtoti atvērt pēdējo mapi: CleanIt tiek palaists mapē, kurā atradāties. Pārbaudīt atjauninājumus: divreiz dienā CleanIt nolasa publisko laidienu sarakstu vietnē GitHub un parāda paziņojumu, kad ir pieejama jauna versija; informācija par jūsu ierīci netiek nosūtīta.";
+"Reopen Last Folder: CleanIt starts in the folder you were in. Check for Updates: twice a day CleanIt reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent." = "Atkārtoti atvērt pēdējo mapi: CleanIt tiek palaists mapē, kurā atradāties. Pārbaudīt atjauninājumus: divreiz dienā CleanIt nolasa publisko laidienu sarakstu vietnē GitHub un parāda paziņojumu, kad ir pieejama jauna versija; informācija par jūsu ierīci netiek nosūtīta.";
 "WQ Files has no access to the app's data right now (%@). Nothing was backed up; try again." = "CleanIt pašlaik nav piekļuves lietotnes datiem (%@). Nekas netika dublēts; mēģiniet vēlreiz.";
 "The app's data folder holds neither Documents nor Library, so there is nothing to back up." = "Lietotnes datu mapē nav ne Documents, ne Library, tāpēc nav nekā, ko dublēt.";
 "This backup is empty (it was made while WQ Files had no access to the app). Restoring it would delete the app's data, so nothing was changed." = "Šis dublējums ir tukšs (tas tika izveidots, kad CleanIt nebija piekļuves lietotnei). Tā atjaunošana izdzēstu lietotnes datus, tāpēc nekas netika mainīts.";
@@ -976,12 +992,14 @@
 "New Design" = "Jauns dizains";
 "Troubleshooting" = "Problēmu novēršana";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "Atiestatīt piekļuves kešatmiņu: izmantojiet, ja mapes paliek tukšas vai startēšanas pārbaude ziņo par sandbox piekļuves kļūmi. Tas salabo paša CleanIt kešatmiņas mapi tā App Group; nekas netiek dzēsts.";
+"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs CleanIt' own cache folder in its App Group; nothing is deleted." = "Atiestatīt piekļuves kešatmiņu: izmantojiet, ja mapes paliek tukšas vai startēšanas pārbaude ziņo par sandbox piekļuves kļūmi. Tas salabo paša CleanIt kešatmiņas mapi tā App Group; nekas netiek dzēsts.";
 "Access Cache Reset" = "Piekļuves kešatmiņa atiestatīta";
 "The access cache was repaired. If folders still stay empty, send the Log." = "Piekļuves kešatmiņa ir salabota. Ja mapes joprojām ir tukšas, nosūtiet žurnālu.";
 "Plain Background" = "Vienkāršs fons";
 "Plain Background: a plain black (or white) background instead of the colored one." = "Vienkāršs fons: parasts melns (vai balts) fons krāsainā fona vietā.";
 "No access" = "Nav piekļuves";
 "This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can." = "Šis vienums pieder lietotājam %@ (režīms %o). CleanIt darbojas kā mobile (uid %d) un nevar to atvērt; neviena lietotne bez root tiesībām to nevar.";
+"This item belongs to %@ (mode %o). CleanIt runs as mobile (uid %d) and can't open it; no app without root can." = "Šis vienums pieder lietotājam %@ (režīms %o). CleanIt darbojas kā mobile (uid %d) un nevar to atvērt; neviena lietotne bez root tiesībām to nevar.";
 "iOS %@ isn't supported" = "iOS %@ netiek atbalstīts";
 "WQ Files needs iOS 26 or 27. The sandbox escape it uses only exists there, so on this version every folder stays closed.\n\nOn iOS 17 and 18, Cyanide can browse these folders." = "CleanIt nepieciešama iOS 26 vai 27. Izmantotā sandbox apiešana pastāv tikai šajās versijās, tāpēc šajā versijā visas mapes paliek nepieejamas.\n\niOS 17 un 18 šīs mapes var pārlūkot ar Cyanide.";
 "Cyanide on GitHub" = "Cyanide vietnē GitHub";
@@ -1097,6 +1115,7 @@
 "Custom Inspector" = "Pielāgots inspektors";
 "Custom Inspector…" = "Pielāgots inspektors…";
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Pielāgoti inspektori ir nelielas JavaScript programmas, kas parāda faila saturu jūsu izvēlētā veidā. Ievietojiet katram inspektoram atsevišķu mapi (manifest.json un inspect.js) CleanIt mapē Inspectors, kurai var piekļūt arī lietotnē Faili. Formāts aprakstīts GitHub README.";
+"Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into CleanIt' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Pielāgoti inspektori ir nelielas JavaScript programmas, kas parāda faila saturu jūsu izvēlētā veidā. Ievietojiet katram inspektoram atsevišķu mapi (manifest.json un inspect.js) CleanIt mapē Inspectors, kurai var piekļūt arī lietotnē Faili. Formāts aprakstīts GitHub README.";
 "Fix the inspector's script, then tap to run it again." = "Izlabojiet inspektora skriptu un pieskarieties, lai to palaistu vēlreiz.";
 "From the inspector in %@. Tap a value to copy it." = "No inspektora mapē %@. Pieskarieties vērtībai, lai to kopētu.";
 "Inspectors" = "Inspektori";
@@ -1149,6 +1168,7 @@
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "Vienmēr atlasīt: tas tiek atlasīts pēc katras skenēšanas un ar Atlasīt visu, tāpat kā kešatmiņas. Atlasīt manuāli: jūs to izvēlaties katru reizi. Vēlāk to var mainīt, pieskaroties un turot to kešatmiņas tīrītājā.\n\nPievienojiet tikai to, bez kā lietotne var iztikt: viss, ko tā tur glabā (melnraksti, lejupielādes, pieteikšanās dati), pēc tīrīšanas pazudīs.";
 "App Store Icons" = "App Store ikonas";
 "App Store Icons: iOS often doesn't let WQ Files read other apps' icons. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "App Store ikonas: iOS bieži neļauj CleanIt nolasīt citu lietotņu ikonas. Kad ieslēgts, CleanIt tās pieprasa Apple App Store, nosūtot Apple jūsu lietotņu ID kopā ar jūsu reģionu un vēlamajām valodām. Ar sideload instalētai lietotnei turiet to nospiestu un izmantojiet “Izvēlēties ikonu”.";
+"App Store Icons: iOS often doesn't let CleanIt read other apps' icons. When on, CleanIt asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "App Store ikonas: iOS bieži neļauj CleanIt nolasīt citu lietotņu ikonas. Kad ieslēgts, CleanIt tās pieprasa Apple App Store, nosūtot Apple jūsu lietotņu ID kopā ar jūsu reģionu un vēlamajām valodām. Ar sideload instalētai lietotnei turiet to nospiestu un izmantojiet “Izvēlēties ikonu”.";
 "Another app is using this file and has locked it. Quit that app and try again." = "Cita lietotne izmanto šo failu un ir to bloķējusi. Aizveriet šo lietotni un mēģiniet vēlreiz.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "Nav mainīts: %@ pieder tai pašai SQLite datubāzei, ko izmanto cita lietotne. Tās faili tiek mainīti tikai kopā. Aizveriet šo lietotni un mēģiniet vēlreiz.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "Nav mainīts: tās pašas SQLite datubāzes %@ neizdevās, un tās faili tiek mainīti tikai kopā.";
@@ -1166,6 +1186,7 @@
 "Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "Saīsnes nedrīkst lasīt failus. CleanIt iestatījumos ieslēdziet Atļaut saīsnēm lasīt failus.";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "Saīsnes nedrīkst mainīt failus. CleanIt iestatījumos ieslēdziet Atļaut saīsnēm mainīt failus.";
 "Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Atļaut saīsnēm lasīt un mainīt failus: CleanIt pievieno darbības lietotnei Saīsnes. Tās darbojas, neatverot CleanIt un nejautājot. Lasīšana ļauj saīsnēm un automatizācijām rādīt mapes un dublējumkopijas un iegūt failus no jebkuras lietotnes datiem. Mainīšana ļauj tām kopēt, pārvietot, pārdēvēt, saglabāt un dzēst failus, tīrīt lietotņu kešatmiņu un dublēt un atjaunot lietotnes; dzēšanai un tīrīšanai vajadzīgs arī Atļaut dzēšanu. Ieslēdziet tās tikai tad, ja palaižat saīsnes, kurām uzticaties: saīsne, kas var lasīt failus, var tos arī nosūtīt jebkur.";
+"Allow Shortcuts to Read Files and to Change Files: CleanIt adds actions to the Shortcuts app. They run without opening CleanIt and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "Atļaut saīsnēm lasīt un mainīt failus: CleanIt pievieno darbības lietotnei Saīsnes. Tās darbojas, neatverot CleanIt un nejautājot. Lasīšana ļauj saīsnēm un automatizācijām rādīt mapes un dublējumkopijas un iegūt failus no jebkuras lietotnes datiem. Mainīšana ļauj tām kopēt, pārvietot, pārdēvēt, saglabāt un dzēst failus, tīrīt lietotņu kešatmiņu un dublēt un atjaunot lietotnes; dzēšanai un tīrīšanai vajadzīgs arī Atļaut dzēšanu. Ieslēdziet tās tikai tad, ja palaižat saīsnes, kurām uzticaties: saīsne, kas var lasīt failus, var tos arī nosūtīt jebkur.";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "Izvēlieties ZIP vai Apps Manager .adbk failu vai mapi, kurā ir Documents vai Library.";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "Lietotne ar šo identifikatoru netika atrasta. Lai to iegūtu, sadaļā Lietotnes vai Kešatmiņas tīrītājs izmantojiet Kopēt pakotnes ID.";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "Šo mapi nevar pārvietot vai pārdēvēt: tajā ir lietotnes vai sistēmas dati.";
@@ -1180,6 +1201,7 @@
 "Enter three octal digits, like 644 or 755." = "Ievadiet trīs astotnieka ciparus, piemēram, 644 vai 755.";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "Izpildes atļauja ļauj atvērt mapi. Vienuma atļaujas var mainīt tikai tā īpašnieks.";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "Bez lasīšanas un rakstīšanas atļaujām īpašniekam (un izpildes atļaujas mapei) lietotne, kurai tas pieder, un CleanIt, iespējams, vairs nevarēs to izmantot. Vai tomēr mainīt?";
+"Without read and write for the owner (and execute, for a folder), the app this belongs to and CleanIt may no longer be able to use it. Change anyway?" = "Bez lasīšanas un rakstīšanas atļaujām īpašniekam (un izpildes atļaujas mapei) lietotne, kurai tas pieder, un CleanIt, iespējams, vairs nevarēs to izmantot. Vai tomēr mainīt?";
 "This folder's permissions can't be changed: it holds an app's or the system's data." = "Šīs mapes atļaujas nevar mainīt: tajā ir lietotnes vai sistēmas dati.";
 "Only the permissions of files and folders can be changed." = "Var mainīt tikai failu un mapju atļaujas.";
 "The item changed while its permissions were being changed." = "Vienums mainījās atļauju maiņas laikā.";
@@ -1203,6 +1225,7 @@
 "Release Notes" = "Laidiena piezīmes";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Lietotne kopēšanas laikā turpināja mainīt savus failus. Aizveriet to, aizvelkot prom lietotņu pārslēdzējā, uzgaidiet un mēģiniet vēlreiz.";
 "WQ Files Quit Unexpectedly" = "CleanIt negaidīti aizvērās";
+"CleanIt Quit Unexpectedly" = "CleanIt negaidīti aizvērās";
 "The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "Iepriekšējā palaišanas reizē CleanIt avarēja. Avārijas pārskats ir žurnālā. Pievienojiet to GitHub problēmas ziņojumam, lai palīdzētu novērst cēloni.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Izvēlieties no CleanIt kopīgotu lietotņu grupas dublējumkopiju: ZIP failu vai atspiesto mapi.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Šeit ir vairākas lietotņu grupu dublējumkopijas (%@). Izvēlieties kādu no šīm mapēm.";
@@ -1348,7 +1371,9 @@
 "The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays." = "Siri Shortcuts pakalpojums, caur kuru darbojas hotd0g, ir atslēdzis CleanIt, un šīs instalācijas parakstā nav application-identifier, kas pakalpojumam vajadzīgs vismaz iOS 16 un 17 (TrollStore saglabā paša IPA tiesības, un CleanIt.ipa tā nav). Instalējiet CleanIt-trollstore.tipa no laidiena ar TrollStore; jūsu dati saglabāsies.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "Siri Shortcuts pakalpojums, caur kuru darbojas hotd0g, atbild tikai lietotnēm, kuras iOS ir reģistrējusi, bet iOS vēl nav ieraksta par CleanIt (%@). Restartējiet ierīci; ierīcē ar jailbreak to reģistrē arī uicache.";
 "With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "Ar hotd0g CleanIt piekļūst lietotņu, paplašinājumu, dēmonu un App Group datiem un Media, kas atrodas /var/mobile. iOS 18 un vecākās versijās piekļuve Library (/var/mobile/Library) tiek atteikta. Sistēmas datiem, Sistēmas grupām un citām mapēm, kas atrodas /var/containers, piekļūt nevar.";
+"With hotd0g, CleanIt reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached." = "Ar hotd0g CleanIt piekļūst lietotņu, paplašinājumu, dēmonu un App Group datiem un Media, kas atrodas /var/mobile. iOS 18 un vecākās versijās piekļuve Library (/var/mobile/Library) tiek atteikta. Sistēmas datiem, Sistēmas grupām un citām mapēm, kas atrodas /var/containers, piekļūt nevar.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri Shortcuts pakalpojums, caur kuru darbojas hotd0g, neatbild. Restartējiet ierīci un pēc tam vēlreiz atveriet CleanIt. Ierīcē ar jailbreak to pašu panāk siriactionsd apturēšana (piemēram, ar CocoaTop): tas atkal startē pie nākamā savienojuma.";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open CleanIt again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri Shortcuts pakalpojums, caur kuru darbojas hotd0g, neatbild. Restartējiet ierīci un pēc tam vēlreiz atveriet CleanIt. Ierīcē ar jailbreak to pašu panāk siriactionsd apturēšana (piemēram, ar CocoaTop): tas atkal startē pie nākamā savienojuma.";
 "Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "Sandbox apiešanas metodes: worse_query (autors @forcequitOS) un hotd0g (autors @lost_fnm)";
 "Prefer hotd0g" = "Dot priekšroku hotd0g";
 "worse_query only" = "Tikai worse_query";
@@ -1366,14 +1391,17 @@
 "%@\n\nSee Log for details." = "%@\n\nSkatiet Log.";
 "Using worse_query" = "Tiek izmantots worse_query";
 "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g nevarēja uzskaitīt mapes bez nesēja, tāpēc CleanIt turpina izmantot worse_query, kas šeit jau darbojas.";
+"hotd0g couldn't list the folders without a carrier, so CleanIt keeps using worse_query, which already works here." = "hotd0g nevarēja uzskaitīt mapes bez nesēja, tāpēc CleanIt turpina izmantot worse_query, kas šeit jau darbojas.";
 "Testing hotd0g" = "Notiek hotd0g pārbaude";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Notiek savienošanās ar Siri Shortcuts un lietotņu mapju uzskaitīšana…";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Izvēlieties jebkuru mapi sadaļā “Manā iPhone”. CleanIt saglabā hotd0g FileProvider grāmatzīmi; pati mape netiek lasīta, kopēta vai mainīta. Tas jādara atkārtoti tikai tad, ja saglabātā grāmatzīme pārstās darboties.";
+"Choose any folder under On My iPhone. CleanIt saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Izvēlieties jebkuru mapi sadaļā “Manā iPhone”. CleanIt saglabā hotd0g FileProvider grāmatzīmi; pati mape netiek lasīta, kopēta vai mainīta. Tas jādara atkārtoti tikai tad, ja saglabātā grāmatzīme pārstās darboties.";
 "Choose Folder" = "Izvēlēties mapi";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Atlasītais vienums nesniedza FileProvider grāmatzīmi. Izvēlieties mapi sadaļā “Manā iPhone” vai pie cita failu nodrošinātāja. Skatiet Log.";
 "hotd0g Still Can't Connect" = "hotd0g joprojām nevar izveidot savienojumu";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nesējs ir saglabāts, bet hotd0g nevarēja uzskaitīt mapi: %@\n\nSkatiet Log.";
 "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Pārbaudīt hotd0g: pārbauda, vai hotd0g var atvērt lietotņu mapes. CleanIt pats iestata hotd0g un mapi prasa tikai tad, ja tas neizdodas.";
+"Check hotd0g: tests whether hotd0g can open the app folders. CleanIt sets hotd0g up by itself; only if that fails does it ask for a folder." = "Pārbaudīt hotd0g: pārbauda, vai hotd0g var atvērt lietotņu mapes. CleanIt pats iestata hotd0g un mapi prasa tikai tad, ja tas neizdodas.";
 "%@. The previous data was put back.%@" = "%@. Iepriekšējie dati tika atjaunoti.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, un arī iepriekšējo datu atjaunošana neizdevās (%@). Tie ir dublējumā %@; skatiet Žurnālu.%@";
 "%@ Some selected backups may still exist." = "%@ Daži atlasītie dublējumi joprojām var pastāvēt.";
@@ -1389,6 +1417,7 @@
 "Flow" = "Plūsma";
 "Minimal" = "Minimāls";
 "WQ Files requires iOS 15 or later." = "CleanIt nepieciešama iOS 15 vai jaunāka.";
+"CleanIt requires iOS 15 or later." = "CleanIt nepieciešama iOS 15 vai jaunāka.";
 "no FileProvider carrier" = "nav FileProvider nesēja";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "nav FileProvider nesēja, un vienkāršais grāmatzīmes maršruts šajā iOS versijā tiek noraidīts";
 "failed" = "neizdevās";
@@ -1419,6 +1448,7 @@
 "Search this folder and subfolders" = "Meklēt šajā mapē un apakšmapēs";
 "Show in Folder" = "Rādīt mapē";
 "Update to WQ Files %@" = "Atjaunināt uz CleanIt %@";
+"Update to CleanIt %@" = "Atjaunināt uz CleanIt %@";
 "Install with TrollStore" = "Instalēt ar TrollStore";
 "Download in Browser" = "Lejupielādēt pārlūkā";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Instalēt ar TrollStore” prasa TrollStore iestatījumos ieslēgtu URL shēmu; citādi iOS atver lietotni Lupa. “Lejupielādēt pārlūkā” saglabā .tipa failu atvēršanai TrollStore.";
@@ -1439,6 +1469,7 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Nevar izvēlēties mapi";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS atteicās atvērt mapju atlasītāju: rīks, ar kuru instalēts CleanIt, maina failu izvēles veidu, un šī izmaiņa nedarbojas mapēm. Instalējiet CleanIt bez šīs failu importēšanas opcijas vai LiveContainer ieslēdziet Fix File Import.";
+"iOS refused to open the folder picker: the tool that installed CleanIt changes how files are picked, and that change doesn't work for folders. Install CleanIt without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS atteicās atvērt mapju atlasītāju: rīks, ar kuru instalēts CleanIt, maina failu izvēles veidu, un šī izmaiņa nedarbojas mapēm. Instalējiet CleanIt bez šīs failu importēšanas opcijas vai LiveContainer ieslēdziet Fix File Import.";
 "%@ was removed from the Cache Cleaner" = "%@ tika noņemts no kešatmiņas tīrītāja";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "Tikai lasāms: XML noapaļotu datumus līdz sekundei. Rediģējiet to plist redaktorā.";
 "Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Nav dzēsts: %@ satur SQLite datubāzes %@ izmaiņas, kas tajā vēl nav. Tā vietā dzēsiet %@: tās faili tiek dzēsti un atjaunoti kopā.";
@@ -1462,6 +1493,7 @@
 "Windows with unsaved changes stay open." = "Logi ar nesaglabātām izmaiņām paliek atvērti.";
 "Restore Windows" = "Atjaunot logus";
 "Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Atjaunot logus: visi atvērtie logi atgriežas, kad CleanIt tiek palaists atkal. Ja izslēgts, atgriežas tikai priekšējais logs un tikai ar ieslēgtu “Atkārtoti atvērt pēdējo mapi”.";
+"Restore Windows: all open windows come back when CleanIt starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Atjaunot logus: visi atvērtie logi atgriežas, kad CleanIt tiek palaists atkal. Ja izslēgts, atgriežas tikai priekšējais logs un tikai ar ieslēgtu “Atkārtoti atvērt pēdējo mapi”.";
 "Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Nav importēts: %@ šeit palicis no agrākas SQLite datubāzes ar nosaukumu %@, un SQLite to nolasītu kā importētā faila daļu. Importējiet failu ar citu nosaukumu.";
 "Edit Order…" = "Mainīt secību…";
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Augšupielāde neizdevās: savienojums pārtrūka. Turiet CleanIt atvērtu un ekrānā, līdz augšupielāde beidzas.";
@@ -1491,11 +1523,13 @@
 "Rename Backup…" = "Pārdēvēt dublējumu…";
 "Rename which backup?" = "Kuru dublējumu vēlaties pārdēvēt?";
 "Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Mainās tikai CleanIt redzamais nosaukums. Atstājiet to tukšu, lai atkal rādītu sākotnējo nosaukumu.";
+"Only the name shown in CleanIt changes. Leave it empty to show the original name again." = "Mainās tikai CleanIt redzamais nosaukums. Atstājiet to tukšu, lai atkal rādītu sākotnējo nosaukumu.";
 "Save to Files…" = "Saglabāt lietotnē Faili…";
 "Left out: %lu. These items couldn't be read, or are links or special files." = "Izlaisti: %lu. Šos vienumus nevarēja nolasīt, vai arī tie ir saites vai īpaši faili.";
 "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Šī ir daļa no jūsu fotoattēlu, mūzikas vai zvana signālu bibliotēkas. Dzēšot šeit, bibliotēku var sabojāt. Ja iespējams, izdzēsiet to lietotnē Photos vai Music.";
 "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Šī vienuma atļaujas (režīms %03o) to neļauj, taču varat tās mainīt: pieskarieties vienumam un turiet, pēc tam %@ → %@ → %03o.";
 "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Šī vienuma atļaujas (režīms %03o) neļauj CleanIt to atvērt. CleanIt var tās mainīt uz %03o un vienumu atvērt. Lietotne, kurai tas pieder, iespējams, tās iestatīja apzināti.";
+"This item's permissions (mode %03o) don't let CleanIt open it. CleanIt can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Šī vienuma atļaujas (režīms %03o) neļauj CleanIt to atvērt. CleanIt var tās mainīt uz %03o un vienumu atvērt. Lietotne, kurai tas pieder, iespējams, tās iestatīja apzināti.";
 "Change and Open" = "Mainīt un atvērt";
 "Delete from Photos" = "Dzēst no Photos";
 "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Ja izdzēš tikai failu, tā ieraksts paliek lietotnē Photos. “Dzēst no Photos” tā vietā pārvieto vienumu uz nesen dzēstajiem lietotnē Photos, un iOS noņem failu pēc apmēram 30 dienām. Ja izmantojat iCloud Photos, tas tiek izdzēsts visās jūsu ierīcēs.";
