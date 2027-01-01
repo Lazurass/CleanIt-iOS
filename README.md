@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="assets/logo-rounded.png" alt="CleanIt" width="180">
+</p>
+
+<p align="center">
   <strong>Clean your space. Take control of your files.</strong><br>
   An advanced iOS file manager, app data manager and cache cleaner.
 </p>
