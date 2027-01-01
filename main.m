@@ -47,6 +47,9 @@
 #import "WQCrash.h"
 #import "WQWindows.h"
 #import <AVKit/AVKit.h>
+#import <Photos/Photos.h>
+#import <Contacts/Contacts.h>
+#import <UserNotifications/UserNotifications.h>
 #import <AVFoundation/AVFoundation.h>
 #import <objc/runtime.h>
 #import <sys/mount.h>
@@ -8240,7 +8243,7 @@ static void wq_pass_through_edge_effects(UIView *root)
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.title = WQLocalizedNullable(@"Recently Deleted");
+    self.title = WQVerbatim(@"Trash Bin");
     self.refreshControl = [UIRefreshControl new];
     [self.refreshControl addTarget:self action:@selector(load) forControlEvents:UIControlEventValueChanged];
     [self load];
@@ -8277,6 +8280,14 @@ static NSString *wq_deleted_place(NSString *original)
     dispatch_async(wq_io(), ^{
         NSString *problem = nil;
         NSArray<WQDeletedItem *> *items = wq_recently_deleted_checked(&problem) ?: @[];
+        // Trash Bin auto-empty: backup units older than 30 days go for good.
+        NSMutableSet<NSString *> *expiredUnits = [NSMutableSet set];
+        for (WQDeletedItem *item in items)
+            if (-item.date.timeIntervalSinceNow > 30 * 86400) [expiredUnits addObject:item.unitPath];
+        if (expiredUnits.count && wq_deleting_allowed()) {
+            for (NSString *unit in expiredUnits) { NSString *e = nil; wq_delete_backup(unit, &e); }
+            items = wq_recently_deleted_checked(&problem) ?: @[];
+        }
         NSMutableDictionary *places = [NSMutableDictionary new];
         for (WQDeletedItem *item in items) places[item.originalPath] = wq_deleted_place(item.originalPath);
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -9961,6 +9972,1603 @@ static BOOL gHealthFailed;
 static void wq_apply_design(void);
 static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
 
+// MARK: - CleanIt v2: Photo Swipe + photo cleaners + tools
+static UIColor *wq_cleanit_blue(void) { return [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1]; }
+static void wq_cleanit_history_add(NSString *what, unsigned long long freed)
+{
+    NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
+    NSMutableArray *log = [[d arrayForKey:@"CleanItHistory"] mutableCopy] ?: [NSMutableArray new];
+    [log insertObject:@{@"date": NSDate.date, @"what": what ?: @"", @"freed": @(freed)} atIndex:0];
+    while (log.count > 100) [log removeLastObject];
+    [d setObject:log forKey:@"CleanItHistory"];
+    unsigned long long lifetime = [[d objectForKey:@"CleanItLifetimeFreed"] unsignedLongLongValue] + freed;
+    [d setObject:@(lifetime) forKey:@"CleanItLifetimeFreed"];
+    [d setObject:NSDate.date forKey:kCleanItLastCleanedAtPref];
+    if (freed) [d setInteger:(NSInteger)freed forKey:kCleanItLastCleanedBytesPref];
+}
+static unsigned long long wq_asset_bytes(PHAsset *asset)
+{
+    unsigned long long total = 0;
+    for (PHAssetResource *r in [PHAssetResource assetResourcesForAsset:asset]) {
+        NSNumber *size = nil;
+        @try { size = [r valueForKey:@"fileSize"]; } @catch (__unused NSException *e) {}
+        if ([size isKindOfClass:NSNumber.class]) total += size.unsignedLongLongValue;
+    }
+    return total;
+}
+static void wq_photos_auth(UIViewController *host, void (^ok)(void))
+{
+    [PHPhotoLibrary requestAuthorizationForAccessLevel:PHAccessLevelReadWrite handler:^(PHAuthorizationStatus status) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (status == PHAuthorizationStatusAuthorized || status == PHAuthorizationStatusLimited) { ok(); return; }
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Photos Access Needed"
+                message:@"CleanIt needs access to your photo library for Photo Swipe and photo cleanup. Allow it in Settings → CleanIt → Photos."
+                preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+            [alert addAction:[UIAlertAction actionWithTitle:@"Settings" style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *a) {
+                [UIApplication.sharedApplication openURL:[NSURL URLWithString:UIApplicationOpenSettingsURLString] options:@{} completionHandler:nil];
+            }]];
+            [host presentViewController:alert animated:YES completion:nil];
+        });
+    }];
+}
+static void wq_delete_assets(UIViewController *host, NSArray<PHAsset *> *assets, NSString *what, void (^done)(BOOL))
+{
+    if (!assets.count) { if (done) done(NO); return; }
+    unsigned long long bytes = 0;
+    for (PHAsset *a in assets) bytes += wq_asset_bytes(a);
+    [PHPhotoLibrary.sharedPhotoLibrary performChanges:^{
+        [PHAssetChangeRequest deleteAssets:assets];
+    } completionHandler:^(BOOL ok, NSError *error) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (ok) wq_cleanit_history_add(what, bytes);
+            else if (!(error.domain == PHPhotosErrorDomain && error.code == PHPhotosErrorUserCancelled))
+                wq_alert_kept(host, @"Cannot delete", error.localizedDescription ?: @"unknown error");
+            if (done) done(ok);
+        });
+    }];
+}
+
+
+// Storage snapshots (forecast), lifetime freed, clean score, streak.
+static void wq_cleanit_snapshot_storage(void)
+{
+    unsigned long long freeBytes = 0, totalBytes = 0;
+    wq_cleanit_storage(&freeBytes, &totalBytes);
+    if (!totalBytes) return;
+    NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
+    NSMutableArray *snaps = [[d arrayForKey:@"CleanItStorageSnapshots"] mutableCopy] ?: [NSMutableArray new];
+    NSDictionary *last = snaps.lastObject;
+    NSDate *lastDate = last[@"date"];
+    if ([lastDate isKindOfClass:NSDate.class] && -lastDate.timeIntervalSinceNow < 6 * 3600 &&
+        llabs((long long)freeBytes - (long long)[last[@"free"] unsignedLongLongValue]) < 50 * 1024 * 1024) return;
+    [snaps addObject:@{@"date": NSDate.date, @"free": @(freeBytes), @"total": @(totalBytes)}];
+    while (snaps.count > 120) [snaps removeObjectAtIndex:0];
+    [d setObject:snaps forKey:@"CleanItStorageSnapshots"];
+}
+static NSString *wq_cleanit_forecast_line(void)
+{
+    NSArray *snaps = [NSUserDefaults.standardUserDefaults arrayForKey:@"CleanItStorageSnapshots"] ?: @[];
+    if (snaps.count < 2) return @"Forecast: collecting storage history…";
+    NSDictionary *first = snaps.firstObject, *last = snaps.lastObject;
+    double days = ([last[@"date"] timeIntervalSinceDate:first[@"date"]]) / 86400.0;
+    long long delta = (long long)[last[@"free"] unsignedLongLongValue] - (long long)[first[@"free"] unsignedLongLongValue];
+    if (days < 1) return @"Forecast: collecting storage history…";
+    if (delta >= 0) return @"Forecast: storage is stable or growing freer";
+    double perDay = -(double)delta / days;
+    double daysLeft = perDay > 0 ? (double)[last[@"free"] unsignedLongLongValue] / perDay : 0;
+    if (daysLeft > 3650) return @"Forecast: full in 10+ years at this rate";
+    return [NSString stringWithFormat:@"Forecast: full in ~%d days at this rate", MAX(1, (int)llround(daysLeft))];
+}
+static NSInteger wq_cleanit_streak_days(void)
+{
+    NSArray *log = [NSUserDefaults.standardUserDefaults arrayForKey:@"CleanItHistory"] ?: @[];
+    NSMutableSet<NSString *> *days = [NSMutableSet set];
+    NSDateFormatter *fmt = [NSDateFormatter new]; fmt.dateFormat = @"yyyy-MM-dd";
+    for (NSDictionary *e in log) if ([e[@"date"] isKindOfClass:NSDate.class]) [days addObject:[fmt stringFromDate:e[@"date"]]];
+    NSInteger streak = 0;
+    NSDate *day = NSDate.date;
+    if (![days containsObject:[fmt stringFromDate:day]]) day = [day dateByAddingTimeInterval:-86400];
+    while ([days containsObject:[fmt stringFromDate:day]]) { streak++; day = [day dateByAddingTimeInterval:-86400]; }
+    return streak;
+}
+static NSInteger wq_cleanit_score(unsigned long long freeBytes, unsigned long long totalBytes)
+{
+    if (!totalBytes) return 0;
+    double freeFrac = (double)freeBytes / (double)totalBytes;
+    double score = MIN(1.0, freeFrac / 0.35) * 70.0;
+    NSDate *last = [NSUserDefaults.standardUserDefaults objectForKey:kCleanItLastCleanedAtPref];
+    if ([last isKindOfClass:NSDate.class]) {
+        double age = -last.timeIntervalSinceNow;
+        score += age < 7 * 86400 ? 20 : age < 30 * 86400 ? 12 : 5;
+    }
+    score += MIN(10, wq_cleanit_streak_days() * 2);
+    return MAX(0, MIN(100, (NSInteger)llround(score)));
+}
+static NSString *wq_cleanit_score_line(unsigned long long freeBytes, unsigned long long totalBytes)
+{
+    unsigned long long lifetime = [[NSUserDefaults.standardUserDefaults objectForKey:@"CleanItLifetimeFreed"] unsignedLongLongValue];
+    NSInteger streak = wq_cleanit_streak_days();
+    return [NSString stringWithFormat:@"Clean Score %ld/100%@ · Lifetime freed %@\n%@",
+        (long)wq_cleanit_score(freeBytes, totalBytes),
+        streak > 1 ? [NSString stringWithFormat:@" · %ld-day streak", (long)streak] : @"",
+        wq_size_text(lifetime), wq_cleanit_forecast_line()];
+}
+
+// Review grid: queued deletions, tap to unqueue, confirm/cancel.
+@interface WQCleanItReviewViewController : UICollectionViewController
+@property (nonatomic, strong) NSMutableArray<PHAsset *> *assets;
+@property (nonatomic, copy) void (^onFinish)(BOOL deleted);
+@property (nonatomic, copy) NSString *what;
+@end
+@implementation WQCleanItReviewViewController
+- (instancetype)initWithAssets:(NSArray<PHAsset *> *)assets
+{
+    UICollectionViewFlowLayout *layout = [UICollectionViewFlowLayout new];
+    layout.minimumInteritemSpacing = 2; layout.minimumLineSpacing = 2;
+    if ((self = [super initWithCollectionViewLayout:layout])) {
+        _assets = [assets mutableCopy];
+        self.title = @"Review Delete";
+    }
+    return self;
+}
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    self.collectionView.backgroundColor = UIColor.systemBackgroundColor;
+    [self.collectionView registerClass:UICollectionViewCell.class forCellWithReuseIdentifier:@"c"];
+    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Finish" style:UIBarButtonItemStylePlain target:self action:@selector(finish)];
+    [self refreshTitle];
+}
+- (void)refreshTitle
+{
+    unsigned long long bytes = 0;
+    for (PHAsset *a in _assets) bytes += wq_asset_bytes(a);
+    self.title = [NSString stringWithFormat:@"Delete %lu · %@", (unsigned long)_assets.count, wq_size_text(bytes)];
+}
+- (void)finish
+{
+    if (!_assets.count) { [self.navigationController popViewControllerAnimated:YES]; return; }
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:
+        [NSString stringWithFormat:@"Delete %lu item(s)?", (unsigned long)_assets.count]
+        message:@"They go to Recently Deleted in Photos for 30 days." preferredStyle:UIAlertControllerStyleAlert];
+    __weak typeof(self) weakSelf = self;
+    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Delete" style:UIAlertActionStyleDestructive handler:^(__unused UIAlertAction *a) {
+        typeof(self) me = weakSelf;
+        wq_delete_assets(me, me.assets, me.what ?: @"Photo Swipe", ^(BOOL ok) {
+            if (me.onFinish) me.onFinish(ok);
+            if (ok) [me.navigationController popToRootViewControllerAnimated:YES];
+        });
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+- (NSInteger)collectionView:(UICollectionView *)cv numberOfItemsInSection:(NSInteger)s { (void)cv; (void)s; return (NSInteger)_assets.count; }
+- (UICollectionViewCell *)collectionView:(UICollectionView *)cv cellForItemAtIndexPath:(NSIndexPath *)ip
+{
+    UICollectionViewCell *cell = [cv dequeueReusableCellWithReuseIdentifier:@"c" forIndexPath:ip];
+    for (UIView *v in cell.contentView.subviews) [v removeFromSuperview];
+    UIImageView *iv = [[UIImageView alloc] initWithFrame:cell.contentView.bounds];
+    iv.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    iv.contentMode = UIViewContentModeScaleAspectFill; iv.clipsToBounds = YES;
+    iv.backgroundColor = UIColor.secondarySystemBackgroundColor;
+    [cell.contentView addSubview:iv];
+    UILabel *x = [[UILabel alloc] initWithFrame:CGRectMake(4, 2, 24, 24)];
+    x.text = @"✕"; x.textColor = UIColor.whiteColor; x.font = [UIFont boldSystemFontOfSize:15];
+    x.backgroundColor = [UIColor.systemRedColor colorWithAlphaComponent:0.85];
+    x.textAlignment = NSTextAlignmentCenter; x.layer.cornerRadius = 12; x.clipsToBounds = YES;
+    [cell.contentView addSubview:x];
+    PHAsset *asset = _assets[(NSUInteger)ip.item];
+    cell.tag = ip.item;
+    [PHImageManager.defaultManager requestImageForAsset:asset targetSize:CGSizeMake(300, 300)
+        contentMode:PHImageContentModeAspectFill options:nil resultHandler:^(UIImage *image, NSDictionary *info) {
+            (void)info;
+            if (cell.tag == ip.item && image) iv.image = image;
+        }];
+    return cell;
+}
+- (void)collectionView:(UICollectionView *)cv didSelectItemAtIndexPath:(NSIndexPath *)ip
+{
+    [_assets removeObjectAtIndex:(NSUInteger)ip.item];   // tap = keep it after all
+    [cv reloadData];
+    [self refreshTitle];
+}
+- (CGSize)collectionView:(UICollectionView *)cv layout:(UICollectionViewLayout *)layout sizeForItemAtIndexPath:(NSIndexPath *)ip
+{
+    (void)layout; (void)ip;
+    CGFloat w = (CGRectGetWidth(cv.bounds) - 4) / 3;
+    return CGSizeMake(w, w);
+}
+@end
+
+// Photo Swipe: left = delete queue, right = keep.
+@interface WQCleanItPhotoSwipeViewController : UIViewController
+- (instancetype)initWithVideo:(BOOL)video;
+@end
+@implementation WQCleanItPhotoSwipeViewController {
+    PHFetchResult<PHAsset *> *_fetch;
+    NSUInteger _index;
+    NSMutableArray<PHAsset *> *_queue;
+    NSMutableArray<NSNumber *> *_history;   // 1 = queued, 0 = kept
+    UIImageView *_card;
+    UILabel *_progress, *_overlay, *_meta;
+    CGPoint _start;
+    BOOL _loaded;
+    BOOL _video;
+    UIButton *_play;
+}
+- (instancetype)initWithVideo:(BOOL)video
+{
+    if ((self = [super init])) _video = video;
+    return self;
+}
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    self.title = _video ? @"Video Swipe" : @"Photo Swipe";
+    self.view.backgroundColor = UIColor.systemBackgroundColor;
+    _queue = [NSMutableArray new]; _history = [NSMutableArray new];
+    _progress = [UILabel new]; _progress.textAlignment = NSTextAlignmentCenter;
+    _progress.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
+    _progress.textColor = UIColor.secondaryLabelColor;
+    _meta = [UILabel new]; _meta.textAlignment = NSTextAlignmentCenter;
+    _meta.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
+    _meta.textColor = UIColor.secondaryLabelColor;
+    _card = [UIImageView new];
+    _card.contentMode = UIViewContentModeScaleAspectFill;
+    _card.clipsToBounds = YES; _card.layer.cornerRadius = 24;
+    _card.backgroundColor = UIColor.secondarySystemBackgroundColor;
+    _card.userInteractionEnabled = YES;
+    [_card addGestureRecognizer:[[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(pan:)]];
+    _play = [UIButton buttonWithType:UIButtonTypeSystem];
+    [_play setImage:[UIImage systemImageNamed:@"play.circle.fill"] forState:UIControlStateNormal];
+    _play.tintColor = UIColor.whiteColor;
+    _play.contentHorizontalAlignment = UIControlContentHorizontalAlignmentFill;
+    _play.contentVerticalAlignment = UIControlContentVerticalAlignmentFill;
+    _play.hidden = !_video;
+    [_play addTarget:self action:@selector(playCurrent) forControlEvents:UIControlEventTouchUpInside];
+    [_card addSubview:_play];
+    _overlay = [UILabel new]; _overlay.font = [UIFont boldSystemFontOfSize:34];
+    _overlay.textAlignment = NSTextAlignmentCenter; _overlay.alpha = 0;
+    [_card addSubview:_overlay];
+    UIButton *(^btn)(NSString *, UIColor *, SEL) = ^UIButton *(NSString *title, UIColor *color, SEL sel) {
+        UIButtonConfiguration *cfg = [UIButtonConfiguration filledButtonConfiguration];
+        cfg.title = title; cfg.baseBackgroundColor = color; cfg.cornerStyle = UIButtonConfigurationCornerStyleCapsule;
+        UIButton *b = [UIButton buttonWithConfiguration:cfg primaryAction:nil];
+        [b addTarget:self action:sel forControlEvents:UIControlEventTouchUpInside];
+        return b;
+    };
+    UIStackView *buttons = [[UIStackView alloc] initWithArrangedSubviews:@[
+        btn(@"✕ Delete", UIColor.systemRedColor, @selector(queueCurrent)),
+        btn(@"Undo", UIColor.systemGrayColor, @selector(undo)),
+        btn(@"Keep ✓", UIColor.systemGreenColor, @selector(keepCurrent))]];
+    buttons.axis = UILayoutConstraintAxisHorizontal; buttons.spacing = 12;
+    buttons.distribution = UIStackViewDistributionFillEqually;
+    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[_progress, _card, _meta, buttons]];
+    stack.axis = UILayoutConstraintAxisVertical; stack.spacing = 12;
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.view addSubview:stack];
+    UILayoutGuide *safe = self.view.safeAreaLayoutGuide;
+    [NSLayoutConstraint activateConstraints:@[
+        [stack.topAnchor constraintEqualToAnchor:safe.topAnchor constant:12],
+        [stack.bottomAnchor constraintEqualToAnchor:safe.bottomAnchor constant:-16],
+        [stack.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor constant:16],
+        [stack.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor constant:-16],
+        [_overlay.topAnchor constraintEqualToAnchor:_card.topAnchor constant:24],
+        [_overlay.leadingAnchor constraintEqualToAnchor:_card.leadingAnchor constant:16],
+        [_overlay.trailingAnchor constraintEqualToAnchor:_card.trailingAnchor constant:-16],
+    ]];
+    _play.translatesAutoresizingMaskIntoConstraints = NO;
+    [NSLayoutConstraint activateConstraints:@[
+        [_play.centerXAnchor constraintEqualToAnchor:_card.centerXAnchor],
+        [_play.centerYAnchor constraintEqualToAnchor:_card.centerYAnchor],
+        [_play.widthAnchor constraintEqualToConstant:84],
+        [_play.heightAnchor constraintEqualToConstant:84],
+    ]];
+    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Finish" style:UIBarButtonItemStyleDone target:self action:@selector(finish)];
+    __weak typeof(self) weakSelf = self;
+    wq_photos_auth(self, ^{
+        typeof(self) me = weakSelf; if (!me) return;
+        PHFetchOptions *options = [PHFetchOptions new];
+        options.sortDescriptors = @[[NSSortDescriptor sortDescriptorWithKey:@"creationDate" ascending:NO]];
+        me->_fetch = [PHAsset fetchAssetsWithMediaType:me->_video ? PHAssetMediaTypeVideo : PHAssetMediaTypeImage options:options];
+        me->_loaded = YES;
+        [me showCurrent];
+    });
+}
+- (void)showCurrent
+{
+    _card.transform = CGAffineTransformIdentity; _overlay.alpha = 0;
+    if (!_loaded) { _progress.text = @"Loading…"; return; }
+    if (_index >= _fetch.count) { [self finish]; return; }
+    PHAsset *asset = [_fetch objectAtIndex:_index];
+    _progress.text = [NSString stringWithFormat:@"%lu of %lu · %lu to delete",
+        (unsigned long)(_index + 1), (unsigned long)_fetch.count, (unsigned long)_queue.count];
+    NSString *date = asset.creationDate ? [NSDateFormatter localizedStringFromDate:asset.creationDate
+        dateStyle:NSDateFormatterMediumStyle timeStyle:NSDateFormatterNoStyle] : @"";
+    _meta.text = _video
+        ? [NSString stringWithFormat:@"%@ · %d:%02d · %@", date, (int)asset.duration / 60, (int)asset.duration % 60, wq_size_text(wq_asset_bytes(asset))]
+        : [NSString stringWithFormat:@"%@ · %lux%lu · %@", date,
+            (unsigned long)asset.pixelWidth, (unsigned long)asset.pixelHeight, wq_size_text(wq_asset_bytes(asset))];
+    _card.image = nil;
+    NSUInteger showing = _index;
+    CGFloat scale = UIScreen.mainScreen.scale;
+    CGSize target = CGSizeMake(MAX(600, CGRectGetWidth(self.view.bounds) * scale), 1200);
+    PHImageRequestOptions *opts = [PHImageRequestOptions new];
+    opts.deliveryMode = PHImageRequestOptionsDeliveryModeHighQualityFormat;
+    opts.networkAccessAllowed = YES;
+    __weak typeof(self) weakSelf = self;
+    [PHImageManager.defaultManager requestImageForAsset:asset targetSize:target
+        contentMode:PHImageContentModeAspectFill options:opts resultHandler:^(UIImage *image, NSDictionary *info) {
+            (void)info;
+            typeof(self) me = weakSelf;
+            if (me && me->_index == showing && image) me->_card.image = image;
+        }];
+}
+- (void)advance:(BOOL)queue
+{
+    if (!_loaded || _index >= _fetch.count) return;
+    if (queue) [_queue addObject:[_fetch objectAtIndex:_index]];
+    [_history addObject:@(queue)];
+    _index++;
+    [self showCurrent];
+}
+- (void)playCurrent
+{
+    if (!_loaded || _index >= _fetch.count) return;
+    PHAsset *asset = [_fetch objectAtIndex:_index];
+    PHVideoRequestOptions *opts = [PHVideoRequestOptions new];
+    opts.networkAccessAllowed = YES;
+    __weak typeof(self) weakSelf = self;
+    [PHImageManager.defaultManager requestAVAssetForVideo:asset options:opts
+        resultHandler:^(AVAsset *avAsset, AVAudioMix *mix, NSDictionary *info) {
+            (void)mix; (void)info;
+            dispatch_async(dispatch_get_main_queue(), ^{
+                typeof(self) me = weakSelf; if (!me || !avAsset) return;
+                AVPlayerViewController *player = [AVPlayerViewController new];
+                player.player = [AVPlayer playerWithPlayerItem:[AVPlayerItem playerItemWithAsset:avAsset]];
+                [me presentViewController:player animated:YES completion:^{ [player.player play]; }];
+            });
+        }];
+}
+- (void)queueCurrent { [self advance:YES]; }
+- (void)keepCurrent { [self advance:NO]; }
+- (void)undo
+{
+    if (!_history.count || !_index) return;
+    BOOL wasQueued = _history.lastObject.boolValue;
+    [_history removeLastObject];
+    _index--;
+    if (wasQueued && _queue.count) [_queue removeLastObject];
+    [self showCurrent];
+}
+- (void)pan:(UIPanGestureRecognizer *)pan
+{
+    CGPoint t = [pan translationInView:self.view];
+    if (pan.state == UIGestureRecognizerStateChanged) {
+        _card.transform = CGAffineTransformConcat(CGAffineTransformMakeTranslation(t.x, t.y * 0.3),
+            CGAffineTransformMakeRotation(t.x / 900));
+        _overlay.text = t.x < 0 ? @"DELETE" : @"KEEP";
+        _overlay.textColor = t.x < 0 ? UIColor.systemRedColor : UIColor.systemGreenColor;
+        _overlay.alpha = MIN(1, fabs(t.x) / 90);
+    } else if (pan.state == UIGestureRecognizerStateEnded || pan.state == UIGestureRecognizerStateCancelled) {
+        if (t.x < -90) [self queueCurrent];
+        else if (t.x > 90) [self keepCurrent];
+        else [UIView animateWithDuration:0.25 animations:^{ self->_card.transform = CGAffineTransformIdentity; self->_overlay.alpha = 0; }];
+    }
+}
+- (void)finish
+{
+    if (!_queue.count) {
+        wq_alert_kept(self, self.title, @"Nothing queued for deletion.");
+        return;
+    }
+    WQCleanItReviewViewController *review = [[WQCleanItReviewViewController alloc] initWithAssets:_queue];
+    review.what = self.title;
+    __weak typeof(self) weakSelf = self;
+    review.onFinish = ^(BOOL deleted) { if (deleted) { [weakSelf->_queue removeAllObjects]; } };
+    [self.navigationController pushViewController:review animated:YES];
+}
+@end
+
+// Generic photo grid cleaner (screenshots / videos / duplicates / blurry /
+// bursts / screen recordings / chat albums / live photos).
+typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
+    WQCleanItGridScreenshots, WQCleanItGridBigVideos, WQCleanItGridDuplicates,
+    WQCleanItGridBlurry, WQCleanItGridBursts, WQCleanItGridScreenRecordings,
+    WQCleanItGridChatAlbums, WQCleanItGridLivePhotos,
+    WQCleanItGridSimilar, WQCleanItGridCompressPhotos,
+    WQCleanItGridConvertJPG, WQCleanItGridCompressVideos,
+};
+@interface WQCleanItPhotoGridViewController : UICollectionViewController
+- (instancetype)initWithMode:(WQCleanItGridMode)mode title:(NSString *)title;
+@end
+@implementation WQCleanItPhotoGridViewController {
+    WQCleanItGridMode _mode;
+    NSMutableArray<PHAsset *> *_assets;
+    NSMutableSet<NSString *> *_selected;
+    UILabel *_empty;
+}
+- (instancetype)initWithMode:(WQCleanItGridMode)mode title:(NSString *)title
+{
+    UICollectionViewFlowLayout *layout = [UICollectionViewFlowLayout new];
+    layout.minimumInteritemSpacing = 2; layout.minimumLineSpacing = 2;
+    if ((self = [super initWithCollectionViewLayout:layout])) {
+        _mode = mode; self.title = title;
+        _assets = [NSMutableArray new]; _selected = [NSMutableSet set];
+    }
+    return self;
+}
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    self.collectionView.backgroundColor = UIColor.systemBackgroundColor;
+    [self.collectionView registerClass:UICollectionViewCell.class forCellWithReuseIdentifier:@"c"];
+    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc]
+        initWithTitle:_mode == WQCleanItGridLivePhotos || _mode == WQCleanItGridConvertJPG ? @"Convert"
+            : _mode == WQCleanItGridCompressPhotos || _mode == WQCleanItGridCompressVideos ? @"Compress" : @"Delete"
+        style:UIBarButtonItemStyleDone target:self action:@selector(act)];
+    _empty = [UILabel new];
+    _empty.textAlignment = NSTextAlignmentCenter; _empty.numberOfLines = 0;
+    _empty.textColor = UIColor.secondaryLabelColor;
+    _empty.frame = self.view.bounds; _empty.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    _empty.text = @"Scanning…";
+    [self.view addSubview:_empty];
+    __weak typeof(self) weakSelf = self;
+    wq_photos_auth(self, ^{ [weakSelf scan]; });
+}
+- (PHFetchResult<PHAsset *> *)fetch:(PHAssetMediaType)type subtype:(PHAssetMediaSubtype)subtype
+{
+    PHFetchOptions *options = [PHFetchOptions new];
+    options.sortDescriptors = @[[NSSortDescriptor sortDescriptorWithKey:@"creationDate" ascending:NO]];
+    if (subtype) options.predicate = [NSPredicate predicateWithFormat:@"(mediaSubtypes & %d) != 0", (int)subtype];
+    return [PHAsset fetchAssetsWithMediaType:type options:options];
+}
+- (void)scan
+{
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        NSMutableArray<PHAsset *> *found = [NSMutableArray new];
+        NSMutableSet<NSString *> *preselect = [NSMutableSet set];
+        switch (self->_mode) {
+            case WQCleanItGridScreenshots:
+            case WQCleanItGridScreenRecordings: {
+                BOOL shots = self->_mode == WQCleanItGridScreenshots;
+                PHFetchResult *r = [self fetch:shots ? PHAssetMediaTypeImage : PHAssetMediaTypeVideo
+                    subtype:shots ? PHAssetMediaSubtypePhotoScreenshot : PHAssetMediaSubtypeVideoScreenRecording];
+                for (PHAsset *a in r) [found addObject:a];
+                break;
+            }
+            case WQCleanItGridBigVideos: {
+                for (PHAsset *a in [self fetch:PHAssetMediaTypeVideo subtype:0]) [found addObject:a];
+                [found sortUsingComparator:^NSComparisonResult(PHAsset *a, PHAsset *b) {
+                    unsigned long long x = wq_asset_bytes(a), y = wq_asset_bytes(b);
+                    return x < y ? NSOrderedDescending : x > y ? NSOrderedAscending : NSOrderedSame;
+                }];
+                if (found.count > 200) [found removeObjectsInRange:NSMakeRange(200, found.count - 200)];
+                break;
+            }
+            case WQCleanItGridDuplicates:
+            case WQCleanItGridBursts: {
+                PHFetchOptions *options = [PHFetchOptions new];
+                options.sortDescriptors = @[[NSSortDescriptor sortDescriptorWithKey:@"creationDate" ascending:NO]];
+                options.includeAllBurstAssets = self->_mode == WQCleanItGridBursts;
+                PHFetchResult *r = [PHAsset fetchAssetsWithMediaType:PHAssetMediaTypeImage options:options];
+                NSMutableDictionary<NSString *, NSMutableArray<PHAsset *> *> *groups = [NSMutableDictionary new];
+                for (PHAsset *a in r) {
+                    NSString *key = nil;
+                    if (self->_mode == WQCleanItGridBursts) {
+                        if (!a.burstIdentifier) continue;
+                        key = a.burstIdentifier;
+                    } else {
+                        key = [NSString stringWithFormat:@"%lld-%lux%lu-%llu",
+                            (long long)a.creationDate.timeIntervalSince1970,
+                            (unsigned long)a.pixelWidth, (unsigned long)a.pixelHeight, wq_asset_bytes(a)];
+                    }
+                    if (!groups[key]) groups[key] = [NSMutableArray new];
+                    [groups[key] addObject:a];
+                }
+                for (NSString *key in groups) {
+                    NSArray<PHAsset *> *group = groups[key];
+                    if (group.count < 2) continue;
+                    for (NSUInteger i = 0; i < group.count; i++) {
+                        [found addObject:group[i]];
+                        if (i > 0) [preselect addObject:group[i].localIdentifier];  // keep first
+                    }
+                }
+                break;
+            }
+            case WQCleanItGridBlurry: {
+                // Luminance variance of a 48px thumb; low variance = blurry/flat.
+                PHFetchResult *r = [self fetch:PHAssetMediaTypeImage subtype:0];
+                NSUInteger checked = 0;
+                for (PHAsset *a in r) {
+                    if (++checked > 600) break;
+                    @autoreleasepool {
+                        __block UIImage *thumb = nil;
+                        PHImageRequestOptions *opts = [PHImageRequestOptions new];
+                        opts.synchronous = YES; opts.deliveryMode = PHImageRequestOptionsDeliveryModeFastFormat;
+                        [PHImageManager.defaultManager requestImageForAsset:a targetSize:CGSizeMake(48, 48)
+                            contentMode:PHImageContentModeAspectFill options:opts
+                            resultHandler:^(UIImage *image, NSDictionary *info) { (void)info; thumb = image; }];
+                        CGImageRef cg = thumb.CGImage;
+                        if (!cg) continue;
+                        size_t w = CGImageGetWidth(cg), h = CGImageGetHeight(cg);
+                        if (!w || !h) continue;
+                        NSMutableData *pixels = [NSMutableData dataWithLength:w * h * 4];
+                        CGContextRef ctx = CGBitmapContextCreate(pixels.mutableBytes, w, h, 8, w * 4,
+                            CGColorSpaceCreateDeviceRGB(), (CGBitmapInfo)kCGImageAlphaPremultipliedLast);
+                        if (!ctx) continue;
+                        CGContextDrawImage(ctx, CGRectMake(0, 0, w, h), cg);
+                        CGContextRelease(ctx);
+                        const unsigned char *p = pixels.bytes;
+                        double mean = 0, count = (double)(w * h);
+                        for (size_t i = 0; i < w * h; i++) mean += (p[i*4] + p[i*4+1] + p[i*4+2]) / 3.0;
+                        mean /= count;
+                        double variance = 0;
+                        for (size_t i = 0; i < w * h; i++) {
+                            double lum = (p[i*4] + p[i*4+1] + p[i*4+2]) / 3.0;
+                            variance += (lum - mean) * (lum - mean);
+                        }
+                        if (variance / count < 180) [found addObject:a];
+                    }
+                }
+                break;
+            }
+            case WQCleanItGridChatAlbums: {
+                NSMutableSet<NSString *> *seen = [NSMutableSet set];
+                NSArray<NSNumber *> *types = @[@(PHAssetCollectionTypeAlbum), @(PHAssetCollectionTypeSmartAlbum)];
+                for (NSNumber *type in types) {
+                    PHFetchResult<PHAssetCollection *> *albums =
+                        [PHAssetCollection fetchAssetCollectionsWithType:type.integerValue subtype:PHAssetCollectionSubtypeAny options:nil];
+                    for (PHAssetCollection *album in albums) {
+                        NSString *name = album.localizedTitle.lowercaseString ?: @"";
+                        if (!([name containsString:@"whatsapp"] || [name containsString:@"telegram"] ||
+                              [name containsString:@"download"] || [name containsString:@"instagram"] ||
+                              [name containsString:@"facebook"] || [name containsString:@"snapchat"])) continue;
+                        PHFetchResult<PHAsset *> *r = [PHAsset fetchAssetsInAssetCollection:album options:nil];
+                        for (PHAsset *a in r) if (![seen containsObject:a.localIdentifier]) {
+                            [seen addObject:a.localIdentifier]; [found addObject:a];
+                        }
+                    }
+                }
+                break;
+            }
+            case WQCleanItGridLivePhotos: {
+                PHFetchResult *r = [self fetch:PHAssetMediaTypeImage subtype:PHAssetMediaSubtypePhotoLive];
+                for (PHAsset *a in r) [found addObject:a];
+                break;
+            }
+            case WQCleanItGridCompressPhotos:
+            case WQCleanItGridConvertJPG: {
+                for (PHAsset *a in [self fetch:PHAssetMediaTypeImage subtype:0]) {
+                    if (self->_mode == WQCleanItGridConvertJPG) {
+                        BOOL convertible = NO;
+                        for (PHAssetResource *r in [PHAssetResource assetResourcesForAsset:a]) {
+                            NSString *uti = r.uniformTypeIdentifier.lowercaseString ?: @"";
+                            if ([uti containsString:@"heic"] || [uti containsString:@"heif"] || [uti containsString:@"png"]) convertible = YES;
+                        }
+                        if (!convertible) continue;
+                    } else if (wq_asset_bytes(a) < 1024 * 1024) continue;
+                    [found addObject:a];
+                }
+                [found sortUsingComparator:^NSComparisonResult(PHAsset *a, PHAsset *b) {
+                    unsigned long long x = wq_asset_bytes(a), y = wq_asset_bytes(b);
+                    return x < y ? NSOrderedDescending : x > y ? NSOrderedAscending : NSOrderedSame;
+                }];
+                if (found.count > 300) [found removeObjectsInRange:NSMakeRange(300, found.count - 300)];
+                break;
+            }
+            case WQCleanItGridCompressVideos: {
+                for (PHAsset *a in [self fetch:PHAssetMediaTypeVideo subtype:0])
+                    if (wq_asset_bytes(a) > 10 * 1024 * 1024) [found addObject:a];
+                [found sortUsingComparator:^NSComparisonResult(PHAsset *a, PHAsset *b) {
+                    unsigned long long x = wq_asset_bytes(a), y = wq_asset_bytes(b);
+                    return x < y ? NSOrderedDescending : x > y ? NSOrderedAscending : NSOrderedSame;
+                }];
+                if (found.count > 200) [found removeObjectsInRange:NSMakeRange(200, found.count - 200)];
+                break;
+            }
+            case WQCleanItGridSimilar: {
+                // dHash (9x8) of newest 800; hamming <= 10 groups near-dupes.
+                PHFetchResult *r = [self fetch:PHAssetMediaTypeImage subtype:0];
+                NSMutableArray<PHAsset *> *assets = [NSMutableArray new];
+                NSMutableArray<NSNumber *> *hashes = [NSMutableArray new];
+                NSUInteger checked = 0;
+                for (PHAsset *a in r) {
+                    if (++checked > 800) break;
+                    @autoreleasepool {
+                        __block UIImage *thumb = nil;
+                        PHImageRequestOptions *opts = [PHImageRequestOptions new];
+                        opts.synchronous = YES; opts.deliveryMode = PHImageRequestOptionsDeliveryModeFastFormat;
+                        [PHImageManager.defaultManager requestImageForAsset:a targetSize:CGSizeMake(9, 8)
+                            contentMode:PHImageContentModeAspectFill options:opts
+                            resultHandler:^(UIImage *image, NSDictionary *info) { (void)info; thumb = image; }];
+                        CGImageRef cg = thumb.CGImage;
+                        if (!cg) continue;
+                        unsigned char px[9 * 8 * 4] = {0};
+                        CGContextRef ctx = CGBitmapContextCreate(px, 9, 8, 8, 36,
+                            CGColorSpaceCreateDeviceRGB(), (CGBitmapInfo)kCGImageAlphaPremultipliedLast);
+                        if (!ctx) continue;
+                        CGContextDrawImage(ctx, CGRectMake(0, 0, 9, 8), cg);
+                        CGContextRelease(ctx);
+                        unsigned long long hash = 0;
+                        for (int y = 0; y < 8; y++) for (int x = 0; x < 8; x++) {
+                            int i = (y * 9 + x) * 4, j = i + 4;
+                            int left = px[i] + px[i+1] + px[i+2], right = px[j] + px[j+1] + px[j+2];
+                            hash = (hash << 1) | (left > right ? 1 : 0);
+                        }
+                        [assets addObject:a]; [hashes addObject:@(hash)];
+                    }
+                }
+                NSMutableArray<NSNumber *> *parent = [NSMutableArray new];
+                for (NSUInteger i = 0; i < assets.count; i++) [parent addObject:@(i)];
+                // union-find with path halving via blocks is overkill; simple roots
+                for (NSUInteger i = 0; i < assets.count; i++) {
+                    for (NSUInteger j = i + 1; j < assets.count; j++) {
+                        // Similar shots are usually close in time too.
+                        if (fabs([assets[i].creationDate timeIntervalSinceDate:assets[j].creationDate]) > 7 * 86400) continue;
+                        unsigned long long x = hashes[i].unsignedLongLongValue ^ hashes[j].unsignedLongLongValue;
+                        if (__builtin_popcountll(x) <= 10) {
+                            NSUInteger ri = i; while (parent[ri].unsignedIntegerValue != ri) ri = parent[ri].unsignedIntegerValue;
+                            NSUInteger rj = j; while (parent[rj].unsignedIntegerValue != rj) rj = parent[rj].unsignedIntegerValue;
+                            if (ri != rj) parent[rj] = @(ri);
+                        }
+                    }
+                }
+                NSMutableDictionary<NSNumber *, NSMutableArray<PHAsset *> *> *groups = [NSMutableDictionary new];
+                for (NSUInteger i = 0; i < assets.count; i++) {
+                    NSUInteger root = i; while (parent[root].unsignedIntegerValue != root) root = parent[root].unsignedIntegerValue;
+                    if (!groups[@(root)]) groups[@(root)] = [NSMutableArray new];
+                    [groups[@(root)] addObject:assets[i]];
+                }
+                for (NSNumber *key in groups) {
+                    NSMutableArray<PHAsset *> *group = groups[key];
+                    if (group.count < 2) continue;
+                    // Keep the biggest (best quality) copy.
+                    [group sortUsingComparator:^NSComparisonResult(PHAsset *a, PHAsset *b) {
+                        unsigned long long x = wq_asset_bytes(a), y = wq_asset_bytes(b);
+                        return x < y ? NSOrderedDescending : x > y ? NSOrderedAscending : NSOrderedSame;
+                    }];
+                    for (NSUInteger i = 0; i < group.count; i++) {
+                        [found addObject:group[i]];
+                        if (i > 0) [preselect addObject:group[i].localIdentifier];
+                    }
+                }
+                break;
+            }
+        }
+        dispatch_async(dispatch_get_main_queue(), ^{
+            self->_assets = found;
+            [self->_selected unionSet:preselect];
+            self->_empty.hidden = found.count > 0;
+            self->_empty.text = @"Nothing found. Nice and clean.";
+            [self.collectionView reloadData];
+            [self refreshTitle];
+        });
+    });
+}
+- (void)refreshTitle
+{
+    unsigned long long bytes = 0;
+    for (PHAsset *a in _assets) if ([_selected containsObject:a.localIdentifier]) bytes += wq_asset_bytes(a);
+    self.navigationItem.prompt = [NSString stringWithFormat:@"%lu found · %lu selected · %@",
+        (unsigned long)_assets.count, (unsigned long)_selected.count, wq_size_text(bytes)];
+}
+- (NSArray<PHAsset *> *)selectedAssets
+{
+    NSMutableArray *out = [NSMutableArray new];
+    for (PHAsset *a in _assets) if ([_selected containsObject:a.localIdentifier]) [out addObject:a];
+    return out;
+}
+- (void)act
+{
+    NSArray<PHAsset *> *sel = [self selectedAssets];
+    if (!sel.count) { wq_alert_kept(self, self.title, @"Select items first (tap to select)."); return; }
+    __weak typeof(self) weakSelf = self;
+    if (_mode == WQCleanItGridCompressPhotos || _mode == WQCleanItGridConvertJPG) {
+        BOOL convert = _mode == WQCleanItGridConvertJPG;
+        UIAlertController *sheet = [UIAlertController alertControllerWithTitle:self.title
+            message:convert ? @"Save JPG copies of the selected photos?"
+                            : @"Smaller copies are saved to Photos. Originals are only deleted if you choose Replace."
+            preferredStyle:UIAlertControllerStyleActionSheet];
+        sheet.popoverPresentationController.barButtonItem = self.navigationItem.rightBarButtonItem;
+        NSArray<NSArray *> *presets = convert
+            ? @[@[@"Convert · keep originals", @0.92, @0, @NO], @[@"Convert · replace originals", @0.92, @0, @YES]]
+            : @[@[@"Balanced · max 2048px · keep", @0.8, @2048, @NO],
+                @[@"Small · max 1600px · keep", @0.65, @1600, @NO],
+                @[@"Balanced · replace originals", @0.8, @2048, @YES],
+                @[@"Tiny · max 1200px · replace", @0.5, @1200, @YES]];
+        for (NSArray *preset in presets) {
+            [sheet addAction:[UIAlertAction actionWithTitle:preset[0] style:UIAlertActionStyleDefault
+                handler:^(__unused UIAlertAction *a) {
+                    [weakSelf compressPhotos:sel quality:[preset[1] doubleValue]
+                        maxDimension:[preset[2] doubleValue] replace:[preset[3] boolValue]];
+                }]];
+        }
+        [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+        [self presentViewController:sheet animated:YES completion:nil];
+        return;
+    }
+    if (_mode == WQCleanItGridCompressVideos) {
+        UIAlertController *sheet = [UIAlertController alertControllerWithTitle:@"Video Compressor"
+            message:@"Compressed copies are saved to Photos. Originals are only deleted if you choose Replace."
+            preferredStyle:UIAlertControllerStyleActionSheet];
+        sheet.popoverPresentationController.barButtonItem = self.navigationItem.rightBarButtonItem;
+        NSArray<NSArray *> *presets = @[
+            @[@"1080p · keep originals", AVAssetExportPreset1920x1080, @NO],
+            @[@"720p · keep originals", AVAssetExportPreset1280x720, @NO],
+            @[@"1080p · replace originals", AVAssetExportPreset1920x1080, @YES],
+            @[@"720p · replace originals", AVAssetExportPreset1280x720, @YES],
+        ];
+        for (NSArray *preset in presets) {
+            [sheet addAction:[UIAlertAction actionWithTitle:preset[0] style:UIAlertActionStyleDefault
+                handler:^(__unused UIAlertAction *a) {
+                    [weakSelf compressVideos:sel preset:preset[1] replace:[preset[2] boolValue]];
+                }]];
+        }
+        [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+        [self presentViewController:sheet animated:YES completion:nil];
+        return;
+    }
+    if (_mode == WQCleanItGridLivePhotos) {
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Convert to Still Photos?"
+            message:@"Each Live Photo becomes a normal photo; the original Live Photo is deleted (Recently Deleted for 30 days)."
+            preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:@"Convert" style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *a) {
+            [weakSelf convertLive:sel];
+        }]];
+        [self presentViewController:alert animated:YES completion:nil];
+        return;
+    }
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:
+        [NSString stringWithFormat:@"Delete %lu item(s)?", (unsigned long)sel.count]
+        message:@"They go to Recently Deleted in Photos for 30 days." preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Delete" style:UIAlertActionStyleDestructive handler:^(__unused UIAlertAction *a) {
+        typeof(self) me = weakSelf;
+        wq_delete_assets(me, sel, me.title, ^(BOOL ok) {
+            if (!ok) return;
+            [me->_assets removeObjectsInArray:sel];
+            [me->_selected removeAllObjects];
+            me->_empty.hidden = me->_assets.count > 0;
+            [me.collectionView reloadData]; [me refreshTitle];
+        });
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+- (void)compressPhotos:(NSArray<PHAsset *> *)sel quality:(double)quality maxDimension:(double)maxDim replace:(BOOL)replace
+{
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        NSMutableArray<PHAsset *> *done = [NSMutableArray new];
+        __block unsigned long long saved = 0;
+        dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+        for (PHAsset *asset in sel) {
+            PHImageRequestOptions *opts = [PHImageRequestOptions new];
+            opts.networkAccessAllowed = YES;
+            [PHImageManager.defaultManager requestImageDataAndOrientationForAsset:asset options:opts
+                resultHandler:^(NSData *data, NSString *uti, CGImagePropertyOrientation o, NSDictionary *info) {
+                    (void)uti; (void)o; (void)info;
+                    UIImage *image = data ? [UIImage imageWithData:data] : nil;
+                    if (!image) { dispatch_semaphore_signal(sem); return; }
+                    if (maxDim > 0 && MAX(image.size.width, image.size.height) > maxDim) {
+                        double scale = maxDim / MAX(image.size.width, image.size.height);
+                        CGSize size = CGSizeMake(image.size.width * scale, image.size.height * scale);
+                        UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:size];
+                        image = [renderer imageWithActions:^(__unused UIGraphicsImageRendererContext *ctx) {
+                            [image drawInRect:CGRectMake(0, 0, size.width, size.height)];
+                        }];
+                    }
+                    NSData *jpeg = UIImageJPEGRepresentation(image, (CGFloat)quality);
+                    if (!jpeg) { dispatch_semaphore_signal(sem); return; }
+                    [PHPhotoLibrary.sharedPhotoLibrary performChanges:^{
+                        PHAssetCreationRequest *req = [PHAssetCreationRequest creationRequestForAsset];
+                        [req addResourceWithType:PHAssetResourceTypePhoto data:jpeg options:nil];
+                        req.creationDate = asset.creationDate;
+                        req.location = asset.location;
+                    } completionHandler:^(BOOL ok, NSError *error) {
+                        (void)error;
+                        if (ok) {
+                            @synchronized (done) { [done addObject:asset]; }
+                            unsigned long long before = wq_asset_bytes(asset);
+                            if (before > jpeg.length) saved += before - jpeg.length;
+                        }
+                        dispatch_semaphore_signal(sem);
+                    }];
+                }];
+            dispatch_semaphore_wait(sem, DISPATCH_TIME_FOREVER);
+        }
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) me = weakSelf; if (!me) return;
+            if (!done.count) { wq_alert_kept(me, me.title, @"Nothing was converted."); return; }
+            wq_cleanit_history_add(me.title, saved);
+            if (replace) {
+                wq_delete_assets(me, done, me.title, ^(BOOL ok) {
+                    if (!ok) return;
+                    [me->_assets removeObjectsInArray:done];
+                    [me->_selected removeAllObjects];
+                    [me.collectionView reloadData]; [me refreshTitle];
+                    wq_alert_kept(me, me.title, [NSString stringWithFormat:@"Done. Saved about %@.", wq_size_text(saved)]);
+                });
+            } else {
+                [me->_selected removeAllObjects];
+                [me.collectionView reloadData]; [me refreshTitle];
+                wq_alert_kept(me, me.title, [NSString stringWithFormat:@"Saved %lu copy(ies), about %@ smaller. Originals kept.",
+                    (unsigned long)done.count, wq_size_text(saved)]);
+            }
+        });
+    });
+}
+- (void)compressVideos:(NSArray<PHAsset *> *)sel preset:(NSString *)preset replace:(BOOL)replace
+{
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        NSMutableArray<PHAsset *> *done = [NSMutableArray new];
+        __block unsigned long long saved = 0;
+        dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+        for (PHAsset *asset in sel) {
+            PHVideoRequestOptions *opts = [PHVideoRequestOptions new];
+            opts.networkAccessAllowed = YES;
+            opts.deliveryMode = PHVideoRequestOptionsDeliveryModeHighQualityFormat;
+            [PHImageManager.defaultManager requestAVAssetForVideo:asset options:opts
+                resultHandler:^(AVAsset *avAsset, AVAudioMix *mix, NSDictionary *info) {
+                    (void)mix; (void)info;
+                    if (!avAsset) { dispatch_semaphore_signal(sem); return; }
+                    NSString *usePreset = [AVAssetExportSession exportPresetsCompatibleWithAsset:avAsset] &&
+                        [[AVAssetExportSession exportPresetsCompatibleWithAsset:avAsset] containsObject:preset]
+                        ? preset : AVAssetExportPresetMediumQuality;
+                    AVAssetExportSession *export = [[AVAssetExportSession alloc] initWithAsset:avAsset presetName:usePreset];
+                    NSString *path = [NSTemporaryDirectory() stringByAppendingPathComponent:
+                        [NSString stringWithFormat:@"cleanit-%@.mp4", NSUUID.UUID.UUIDString]];
+                    export.outputURL = [NSURL fileURLWithPath:path];
+                    export.outputFileType = AVFileTypeMPEG4;
+                    export.shouldOptimizeForNetworkUse = YES;
+                    [export exportAsynchronouslyWithCompletionHandler:^{
+                        if (export.status != AVAssetExportStatusCompleted) {
+                            [NSFileManager.defaultManager removeItemAtPath:path error:nil];
+                            dispatch_semaphore_signal(sem); return;
+                        }
+                        unsigned long long outBytes = [[[NSFileManager.defaultManager attributesOfItemAtPath:path error:nil]
+                            objectForKey:NSFileSize] unsignedLongLongValue];
+                        [PHPhotoLibrary.sharedPhotoLibrary performChanges:^{
+                            PHAssetCreationRequest *req = [PHAssetCreationRequest creationRequestForAsset];
+                            [req addResourceWithType:PHAssetResourceTypeVideo fileURL:[NSURL fileURLWithPath:path] options:nil];
+                            req.creationDate = asset.creationDate;
+                            req.location = asset.location;
+                        } completionHandler:^(BOOL ok, NSError *error) {
+                            (void)error;
+                            [NSFileManager.defaultManager removeItemAtPath:path error:nil];
+                            if (ok) {
+                                @synchronized (done) { [done addObject:asset]; }
+                                unsigned long long before = wq_asset_bytes(asset);
+                                if (before > outBytes) saved += before - outBytes;
+                            }
+                            dispatch_semaphore_signal(sem);
+                        }];
+                    }];
+                }];
+            dispatch_semaphore_wait(sem, DISPATCH_TIME_FOREVER);
+        }
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) me = weakSelf; if (!me) return;
+            if (!done.count) { wq_alert_kept(me, @"Video Compressor", @"Nothing was compressed."); return; }
+            wq_cleanit_history_add(@"Video Compressor", saved);
+            if (replace) {
+                wq_delete_assets(me, done, @"Video Compressor", ^(BOOL ok) {
+                    if (!ok) return;
+                    [me->_assets removeObjectsInArray:done];
+                    [me->_selected removeAllObjects];
+                    [me.collectionView reloadData]; [me refreshTitle];
+                    wq_alert_kept(me, @"Video Compressor", [NSString stringWithFormat:@"Done. Saved about %@.", wq_size_text(saved)]);
+                });
+            } else {
+                [me->_selected removeAllObjects];
+                [me.collectionView reloadData]; [me refreshTitle];
+                wq_alert_kept(me, @"Video Compressor", [NSString stringWithFormat:@"Saved %lu copy(ies), about %@ smaller. Originals kept.",
+                    (unsigned long)done.count, wq_size_text(saved)]);
+            }
+        });
+    });
+}
+- (void)convertLive:(NSArray<PHAsset *> *)sel
+{
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        NSMutableArray<PHAsset *> *converted = [NSMutableArray new];
+        dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+        for (PHAsset *asset in sel) {
+            PHImageRequestOptions *opts = [PHImageRequestOptions new];
+            opts.networkAccessAllowed = YES;
+            [PHImageManager.defaultManager requestImageDataAndOrientationForAsset:asset options:opts
+                resultHandler:^(NSData *data, NSString *uti, CGImagePropertyOrientation o, NSDictionary *info) {
+                    (void)uti; (void)o; (void)info;
+                    if (!data) { dispatch_semaphore_signal(sem); return; }
+                    [PHPhotoLibrary.sharedPhotoLibrary performChanges:^{
+                        PHAssetCreationRequest *req = [PHAssetCreationRequest creationRequestForAsset];
+                        [req addResourceWithType:PHAssetResourceTypePhoto data:data options:nil];
+                        req.creationDate = asset.creationDate;
+                        req.location = asset.location;
+                    } completionHandler:^(BOOL ok, NSError *error) {
+                        (void)error;
+                        if (ok) @synchronized (converted) { [converted addObject:asset]; }
+                        dispatch_semaphore_signal(sem);
+                    }];
+                }];
+            dispatch_semaphore_wait(sem, DISPATCH_TIME_FOREVER);
+        }
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) me = weakSelf; if (!me) return;
+            if (!converted.count) { wq_alert_kept(me, @"Live Photos", @"Conversion failed."); return; }
+            wq_delete_assets(me, converted, @"Live Photos to still", ^(BOOL ok) {
+                if (!ok) return;
+                [me->_assets removeObjectsInArray:converted];
+                [me->_selected removeAllObjects];
+                [me.collectionView reloadData]; [me refreshTitle];
+            });
+        });
+    });
+}
+- (NSInteger)collectionView:(UICollectionView *)cv numberOfItemsInSection:(NSInteger)s { (void)cv; (void)s; return (NSInteger)_assets.count; }
+- (UICollectionViewCell *)collectionView:(UICollectionView *)cv cellForItemAtIndexPath:(NSIndexPath *)ip
+{
+    UICollectionViewCell *cell = [cv dequeueReusableCellWithReuseIdentifier:@"c" forIndexPath:ip];
+    for (UIView *v in cell.contentView.subviews) [v removeFromSuperview];
+    PHAsset *asset = _assets[(NSUInteger)ip.item];
+    UIImageView *iv = [[UIImageView alloc] initWithFrame:cell.contentView.bounds];
+    iv.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    iv.contentMode = UIViewContentModeScaleAspectFill; iv.clipsToBounds = YES;
+    iv.backgroundColor = UIColor.secondarySystemBackgroundColor;
+    [cell.contentView addSubview:iv];
+    if ([_selected containsObject:asset.localIdentifier]) {
+        UIView *shade = [[UIView alloc] initWithFrame:cell.contentView.bounds];
+        shade.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+        shade.backgroundColor = [wq_cleanit_blue() colorWithAlphaComponent:0.35];
+        [cell.contentView addSubview:shade];
+        UILabel *check = [[UILabel alloc] initWithFrame:CGRectMake(CGRectGetWidth(cell.bounds) - 28, 4, 24, 24)];
+        check.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
+        check.text = @"✓"; check.textColor = UIColor.whiteColor; check.textAlignment = NSTextAlignmentCenter;
+        check.backgroundColor = wq_cleanit_blue(); check.layer.cornerRadius = 12; check.clipsToBounds = YES;
+        [cell.contentView addSubview:check];
+    }
+    UILabel *size = [[UILabel alloc] initWithFrame:CGRectMake(2, CGRectGetHeight(cell.bounds) - 18, CGRectGetWidth(cell.bounds) - 4, 16)];
+    size.autoresizingMask = UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleWidth;
+    size.font = [UIFont systemFontOfSize:11 weight:UIFontWeightSemibold];
+    size.textColor = UIColor.whiteColor;
+    size.shadowColor = UIColor.blackColor; size.shadowOffset = CGSizeMake(0, 1);
+    unsigned long long bytes = wq_asset_bytes(asset);
+    size.text = asset.mediaType == PHAssetMediaTypeVideo
+        ? [NSString stringWithFormat:@"%@ · %d:%02d", wq_size_text(bytes), (int)asset.duration / 60, (int)asset.duration % 60]
+        : wq_size_text(bytes);
+    [cell.contentView addSubview:size];
+    cell.tag = ip.item;
+    [PHImageManager.defaultManager requestImageForAsset:asset targetSize:CGSizeMake(300, 300)
+        contentMode:PHImageContentModeAspectFill options:nil resultHandler:^(UIImage *image, NSDictionary *info) {
+            (void)info;
+            if (cell.tag == ip.item && image) iv.image = image;
+        }];
+    return cell;
+}
+- (void)collectionView:(UICollectionView *)cv didSelectItemAtIndexPath:(NSIndexPath *)ip
+{
+    PHAsset *asset = _assets[(NSUInteger)ip.item];
+    if ([_selected containsObject:asset.localIdentifier]) [_selected removeObject:asset.localIdentifier];
+    else [_selected addObject:asset.localIdentifier];
+    [cv reloadItemsAtIndexPaths:@[ip]];
+    [self refreshTitle];
+}
+- (CGSize)collectionView:(UICollectionView *)cv layout:(UICollectionViewLayout *)layout sizeForItemAtIndexPath:(NSIndexPath *)ip
+{
+    (void)layout; (void)ip;
+    CGFloat w = (CGRectGetWidth(cv.bounds) - 4) / 3;
+    return CGSizeMake(w, w);
+}
+@end
+
+// Storage ring hero.
+@interface WQCleanItRingView : UIView
+@property (nonatomic) double fraction;
+@property (nonatomic, strong) UILabel *centerLabel, *subLabel;
+@end
+@implementation WQCleanItRingView {
+    CAShapeLayer *_track, *_ring;
+}
+- (instancetype)init
+{
+    if ((self = [super initWithFrame:CGRectZero])) {
+        _track = [CAShapeLayer layer]; _ring = [CAShapeLayer layer];
+        for (CAShapeLayer *layer in @[_track, _ring]) {
+            layer.fillColor = nil; layer.lineWidth = 14; layer.lineCap = kCALineCapRound;
+            [self.layer addSublayer:layer];
+        }
+        _track.strokeColor = [wq_cleanit_blue() colorWithAlphaComponent:0.18].CGColor;
+        _ring.strokeColor = wq_cleanit_blue().CGColor;
+        _centerLabel = [UILabel new]; _centerLabel.textAlignment = NSTextAlignmentCenter;
+        _centerLabel.font = [UIFont systemFontOfSize:26 weight:UIFontWeightBold];
+        _subLabel = [UILabel new]; _subLabel.textAlignment = NSTextAlignmentCenter;
+        _subLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
+        _subLabel.textColor = UIColor.secondaryLabelColor;
+        UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[_centerLabel, _subLabel]];
+        stack.axis = UILayoutConstraintAxisVertical; stack.alignment = UIStackViewAlignmentCenter;
+        stack.translatesAutoresizingMaskIntoConstraints = NO;
+        [self addSubview:stack];
+        [NSLayoutConstraint activateConstraints:@[
+            [stack.centerXAnchor constraintEqualToAnchor:self.centerXAnchor],
+            [stack.centerYAnchor constraintEqualToAnchor:self.centerYAnchor],
+            [self.widthAnchor constraintEqualToConstant:170],
+            [self.heightAnchor constraintEqualToConstant:170],
+        ]];
+    }
+    return self;
+}
+- (void)setFraction:(double)fraction { _fraction = MAX(0, MIN(1, fraction)); [self setNeedsLayout]; }
+- (void)layoutSubviews
+{
+    [super layoutSubviews];
+    CGFloat r = MIN(CGRectGetWidth(self.bounds), CGRectGetHeight(self.bounds)) / 2 - 10;
+    UIBezierPath *path = [UIBezierPath bezierPathWithArcCenter:CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds))
+        radius:r startAngle:-M_PI_2 endAngle:M_PI * 1.5 clockwise:YES];
+    _track.path = path.CGPath; _ring.path = path.CGPath;
+    _ring.strokeEnd = (CGFloat)_fraction;
+}
+@end
+
+
+// IPA/APK + Archive finder: scan accessible containers, delete (backed up
+// to Trash Bin) with confirm.
+@interface WQCleanItFileFinderViewController : UITableViewController
+- (instancetype)initWithExtensions:(NSArray<NSString *> *)extensions title:(NSString *)title;
+@end
+@implementation WQCleanItFileFinderViewController {
+    NSArray<NSString *> *_extensions;
+    NSMutableArray<NSDictionary *> *_files;   // path, size, modified
+    NSMutableSet<NSString *> *_selected;
+    BOOL _loading;
+}
+- (instancetype)initWithExtensions:(NSArray<NSString *> *)extensions title:(NSString *)title
+{
+    if ((self = [super initWithStyle:UITableViewStyleInsetGrouped])) {
+        _extensions = extensions; self.title = title;
+        _files = [NSMutableArray new]; _selected = [NSMutableSet set];
+    }
+    return self;
+}
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Delete"
+        style:UIBarButtonItemStyleDone target:self action:@selector(deleteSelected)];
+    self.navigationItem.rightBarButtonItem.tintColor = UIColor.systemRedColor;
+    [self scan];
+}
+- (void)scan
+{
+    _loading = YES;
+    [self.tableView reloadData];
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        NSMutableArray<NSDictionary *> *found = [NSMutableArray new];
+        NSArray<NSString *> *roots = @[
+            @"/private/var/mobile/Containers/Data/Application",
+            @"/private/var/mobile/Containers/Shared/AppGroup",
+            @"/private/var/mobile/Media/Downloads",
+            NSHomeDirectory(),
+        ];
+        __block NSUInteger visited = 0;
+        void (^walk)(NSString *, int) = nil;
+        __block void (^walkBlock)(NSString *, int);
+        walkBlock = ^(NSString *dir, int depth) {
+            if (depth > 6 || visited > 30000) return;
+            for (NSString *name in wq_list(dir, nil) ?: @[]) {
+                if (++visited > 30000) return;
+                NSString *path = [dir stringByAppendingPathComponent:name];
+                struct stat st;
+                if (!wq_stat(path, &st)) continue;
+                if (S_ISDIR(st.st_mode)) {
+                    NSString *lower = name.lowercaseString;
+                    if ([lower isEqualToString:@"backups"] || [lower isEqualToString:@"appbackups"]) continue;
+                    walkBlock(path, depth + 1);
+                } else if (S_ISREG(st.st_mode) &&
+                           [weakSelf->_extensions containsObject:path.pathExtension.lowercaseString]) {
+                    [found addObject:@{@"path": path, @"size": @((unsigned long long)st.st_size),
+                                       @"modified": [NSDate dateWithTimeIntervalSince1970:st.st_mtime]}];
+                }
+            }
+        };
+        walk = walkBlock;
+        for (NSString *root in roots) walk(root, 0);
+        [found sortUsingComparator:^NSComparisonResult(NSDictionary *a, NSDictionary *b) {
+            unsigned long long x = [a[@"size"] unsignedLongLongValue], y = [b[@"size"] unsignedLongLongValue];
+            return x < y ? NSOrderedDescending : x > y ? NSOrderedAscending : NSOrderedSame;
+        }];
+        if (found.count > 500) [found removeObjectsInRange:NSMakeRange(500, found.count - 500)];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) me = weakSelf; if (!me) return;
+            me->_loading = NO;
+            me->_files = found;
+            [me.tableView reloadData];
+            [me refreshPrompt];
+        });
+    });
+}
+- (void)refreshPrompt
+{
+    unsigned long long bytes = 0;
+    for (NSDictionary *f in _files) if ([_selected containsObject:f[@"path"]]) bytes += [f[@"size"] unsignedLongLongValue];
+    self.navigationItem.prompt = [NSString stringWithFormat:@"%lu found · %lu selected · %@",
+        (unsigned long)_files.count, (unsigned long)_selected.count, wq_size_text(bytes)];
+}
+- (NSInteger)tableView:(UITableView *)tv numberOfRowsInSection:(NSInteger)section
+{ (void)tv; (void)section; return _files.count ? (NSInteger)_files.count : 1; }
+- (NSString *)tableView:(UITableView *)tv titleForFooterInSection:(NSInteger)section
+{ (void)tv; (void)section; return @"Tap to select. Deleted files go to the Trash Bin (backed up) and can be restored for 30 days."; }
+- (UITableViewCell *)tableView:(UITableView *)tv cellForRowAtIndexPath:(NSIndexPath *)ip
+{
+    UITableViewCell *cell = [tv dequeueReusableCellWithIdentifier:@"f"]
+        ?: [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"f"];
+    UIListContentConfiguration *c = [UIListContentConfiguration subtitleCellConfiguration];
+    if (!_files.count) {
+        c.text = _loading ? @"Scanning containers…" : @"Nothing found. Nice and clean.";
+        c.textProperties.color = UIColor.secondaryLabelColor;
+        cell.accessoryType = UITableViewCellAccessoryNone;
+    } else {
+        NSDictionary *f = _files[(NSUInteger)ip.row];
+        c.text = [f[@"path"] lastPathComponent];
+        c.image = [UIImage systemImageNamed:@"doc.zipper"];
+        c.imageProperties.tintColor = wq_cleanit_blue();
+        c.secondaryText = [NSString stringWithFormat:@"%@ · %@\n%@",
+            wq_size_text([f[@"size"] unsignedLongLongValue]),
+            [NSDateFormatter localizedStringFromDate:f[@"modified"] dateStyle:NSDateFormatterMediumStyle timeStyle:NSDateFormatterNoStyle],
+            [f[@"path"] stringByDeletingLastPathComponent]];
+        c.secondaryTextProperties.numberOfLines = 2;
+        c.secondaryTextProperties.lineBreakMode = NSLineBreakByTruncatingMiddle;
+        c.secondaryTextProperties.color = UIColor.secondaryLabelColor;
+        cell.accessoryType = [_selected containsObject:f[@"path"]]
+            ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone;
+    }
+    cell.contentConfiguration = c;
+    return cell;
+}
+- (void)tableView:(UITableView *)tv didSelectRowAtIndexPath:(NSIndexPath *)ip
+{
+    [tv deselectRowAtIndexPath:ip animated:YES];
+    if ((NSUInteger)ip.row >= _files.count) return;
+    NSString *path = _files[(NSUInteger)ip.row][@"path"];
+    if ([_selected containsObject:path]) [_selected removeObject:path]; else [_selected addObject:path];
+    [tv reloadRowsAtIndexPaths:@[ip] withRowAnimation:UITableViewRowAnimationNone];
+    [self refreshPrompt];
+}
+- (void)deleteSelected
+{
+    NSMutableArray<NSDictionary *> *sel = [NSMutableArray new];
+    unsigned long long bytes = 0;
+    for (NSDictionary *f in _files) if ([_selected containsObject:f[@"path"]]) {
+        [sel addObject:f]; bytes += [f[@"size"] unsignedLongLongValue];
+    }
+    if (!sel.count) { wq_alert_kept(self, self.title, @"Select files first (tap to select)."); return; }
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:
+        [NSString stringWithFormat:@"Delete %lu file(s)?", (unsigned long)sel.count]
+        message:[NSString stringWithFormat:@"Frees %@. Files go to the Trash Bin and can be restored for 30 days.", wq_size_text(bytes)]
+        preferredStyle:UIAlertControllerStyleAlert];
+    __weak typeof(self) weakSelf = self;
+    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Delete" style:UIAlertActionStyleDestructive handler:^(__unused UIAlertAction *a) {
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            NSMutableArray<NSString *> *failed = [NSMutableArray new];
+            NSMutableArray<NSDictionary *> *gone = [NSMutableArray new];
+            for (NSDictionary *f in sel) {
+                NSString *error = nil;
+                if (wq_delete(f[@"path"], &error)) [gone addObject:f];
+                else [failed addObject:[NSString stringWithFormat:@"%@: %@", [f[@"path"] lastPathComponent], error ?: @"?"]];
+            }
+            dispatch_async(dispatch_get_main_queue(), ^{
+                typeof(self) me = weakSelf; if (!me) return;
+                [me->_files removeObjectsInArray:gone];
+                [me->_selected removeAllObjects];
+                [me.tableView reloadData]; [me refreshPrompt];
+                if (gone.count) wq_cleanit_history_add(me.title, bytes);
+                if (failed.count) wq_alert_kept(me, @"Not everything was deleted", [failed componentsJoinedByString:@"\n"]);
+            });
+        });
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+@end
+
+// Unused Apps: iOS doesn't expose last-opened times to apps, so this ranks
+// by container activity (newest file change in the app's data) + size,
+// labeled honestly as an estimate.
+@interface WQCleanItUnusedAppsViewController : UITableViewController
+@end
+@implementation WQCleanItUnusedAppsViewController {
+    NSMutableArray<NSDictionary *> *_apps;
+    BOOL _loading;
+}
+- (instancetype)init { return [super initWithStyle:UITableViewStyleInsetGrouped]; }
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    self.title = @"Unused Apps";
+    [self scan];
+}
+- (void)scan
+{
+    _loading = YES;
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        wq_load_display_names();
+        NSMutableArray<NSDictionary *> *apps = [NSMutableArray new];
+        NSString *root = @"/private/var/mobile/Containers/Data/Application";
+        for (NSString *name in wq_list(root, nil) ?: @[]) {
+            NSString *container = [root stringByAppendingPathComponent:name];
+            struct stat st;
+            if (!wq_stat(container, &st) || !S_ISDIR(st.st_mode)) continue;
+            NSString *bundleID = wq_container_label(container);
+            if (!bundleID.length) continue;
+            // Activity estimate: newest mtime among container + Library + Documents.
+            NSTimeInterval newest = st.st_mtime;
+            for (NSString *sub in @[@"Library", @"Documents", @"Library/Caches", @"tmp"]) {
+                struct stat s2;
+                if (wq_stat([container stringByAppendingPathComponent:sub], &s2))
+                    newest = MAX(newest, (NSTimeInterval)s2.st_mtime);
+            }
+            WQTreeCount count = wq_tree_count(container, 20000);
+            [apps addObject:@{@"name": wq_display_name(bundleID) ?: bundleID, @"bundleID": bundleID,
+                              @"activity": [NSDate dateWithTimeIntervalSince1970:newest],
+                              @"size": @(count.bytes), @"limited": @(count.state != WQTreeCountExact)}];
+        }
+        [apps sortUsingComparator:^NSComparisonResult(NSDictionary *a, NSDictionary *b) {
+            return [a[@"activity"] compare:b[@"activity"]];
+        }];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) me = weakSelf; if (!me) return;
+            me->_loading = NO; me->_apps = apps;
+            [me.tableView reloadData];
+        });
+    });
+}
+- (NSInteger)tableView:(UITableView *)tv numberOfRowsInSection:(NSInteger)section
+{ (void)tv; (void)section; return _apps.count ? (NSInteger)_apps.count : 1; }
+- (NSString *)tableView:(UITableView *)tv titleForFooterInSection:(NSInteger)section
+{ (void)tv; (void)section;
+  return @"Estimate only: iOS doesn't share real last-opened times. Ranked by last change in each app's data. Offload in Settings → General → iPhone Storage, or clean its cache in Cache Cleaner."; }
+- (UITableViewCell *)tableView:(UITableView *)tv cellForRowAtIndexPath:(NSIndexPath *)ip
+{
+    UITableViewCell *cell = [tv dequeueReusableCellWithIdentifier:@"u"]
+        ?: [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"u"];
+    UIListContentConfiguration *c = [UIListContentConfiguration subtitleCellConfiguration];
+    if (!_apps.count) {
+        c.text = _loading ? @"Scanning apps…" : @"No apps found.";
+        c.textProperties.color = UIColor.secondaryLabelColor;
+    } else {
+        NSDictionary *app = _apps[(NSUInteger)ip.row];
+        NSDate *activity = app[@"activity"];
+        NSInteger days = (NSInteger)(-activity.timeIntervalSinceNow / 86400);
+        c.text = app[@"name"];
+        c.image = [UIImage systemImageNamed:@"app.badge"];
+        c.imageProperties.tintColor = days > 90 ? UIColor.systemOrangeColor : wq_cleanit_blue();
+        c.secondaryText = [NSString stringWithFormat:@"%@%@ · last activity ~%@%@",
+            [app[@"limited"] boolValue] ? @"at least " : @"", wq_size_text([app[@"size"] unsignedLongLongValue]),
+            days <= 0 ? @"today" : [NSString stringWithFormat:@"%ld day(s) ago", (long)days],
+            days > 90 ? @" · offload candidate" : @""];
+        c.secondaryTextProperties.color = UIColor.secondaryLabelColor;
+    }
+    cell.contentConfiguration = c;
+    cell.accessoryType = UITableViewCellAccessoryNone;
+    return cell;
+}
+- (void)tableView:(UITableView *)tv didSelectRowAtIndexPath:(NSIndexPath *)ip
+{
+    [tv deselectRowAtIndexPath:ip animated:YES];
+    if ((NSUInteger)ip.row >= _apps.count) return;
+    NSDictionary *app = _apps[(NSUInteger)ip.row];
+    wq_alert_kept(self, app[@"name"],
+        [NSString stringWithFormat:@"%@\nData %@. To free it: clean its cache in Cache Cleaner, or offload/delete in Settings → General → iPhone Storage.",
+            app[@"bundleID"], wq_size_text([app[@"size"] unsignedLongLongValue])]);
+}
+@end
+
+// More Tools list: extras + history + reminder + storage map + contacts.
+@interface WQCleanItToolsViewController : UITableViewController
+@end
+@implementation WQCleanItToolsViewController
+- (instancetype)init
+{
+    if ((self = [super initWithStyle:UITableViewStyleInsetGrouped])) self.title = @"Clean Up Tools";
+    return self;
+}
+- (NSArray<NSArray<NSString *> *> *)rows
+{
+    return @[
+        @[@"Photo Swipe", @"rectangle.stack.fill"],
+        @[@"Video Swipe", @"play.rectangle.stack.fill"],
+        @[@"Screenshots", @"camera.viewfinder"],
+        @[@"Screen Recordings", @"record.circle"],
+        @[@"Big Videos", @"video.fill"],
+        @[@"Duplicate Photos", @"square.on.square"],
+        @[@"Similar Photos", @"square.stack.3d.up"],
+        @[@"Blurry Photos", @"eye.slash"],
+        @[@"Burst Cleanup", @"square.stack.3d.up.fill"],
+        @[@"Live Photos → Still", @"livephoto"],
+        @[@"Chat & Download Albums", @"bubble.left.and.bubble.right.fill"],
+        @[@"Photo Compressor", @"arrow.down.right.and.arrow.up.left"],
+        @[@"Video Compressor", @"film.stack"],
+        @[@"HEIC/PNG → JPG", @"photo.badge.arrow.down"],
+        @[@"IPA / APK Finder", @"shippingbox.fill"],
+        @[@"Archive Finder", @"doc.zipper"],
+        @[@"Unused Apps", @"app.badge"],
+        @[@"Trash Bin", @"trash.fill"],
+        @[@"Storage Map", @"chart.pie.fill"],
+        @[@"Duplicate Contacts", @"person.2.fill"],
+        @[@"Cleanup History", @"clock.arrow.circlepath"],
+        @[@"Scheduled Deep Clean", @"calendar.badge.clock"],
+        @[@"Weekly Cleanup Reminder", @"bell.fill"],
+        @[@"Recently Deleted (Photos)", @"trash"],
+    ];
+}
+- (NSInteger)tableView:(UITableView *)tv numberOfRowsInSection:(NSInteger)s { (void)tv; (void)s; return (NSInteger)self.rows.count; }
+- (UITableViewCell *)tableView:(UITableView *)tv cellForRowAtIndexPath:(NSIndexPath *)ip
+{
+    UITableViewCell *cell = [tv dequeueReusableCellWithIdentifier:@"r"]
+        ?: [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"r"];
+    NSArray<NSString *> *row = self.rows[(NSUInteger)ip.row];
+    UIListContentConfiguration *c = cell.defaultContentConfiguration;
+    c.text = row[0];
+    c.image = [UIImage systemImageNamed:row[1]];
+    c.imageProperties.tintColor = wq_cleanit_blue();
+    cell.contentConfiguration = c;
+    cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+    cell.accessoryView = nil;
+    if (ip.row == 21 || ip.row == 22) {
+        UISwitch *toggle = [UISwitch new];
+        toggle.on = [NSUserDefaults.standardUserDefaults boolForKey:ip.row == 21 ? kCleanItAutoCleanPref : @"CleanItWeeklyReminder"];
+        toggle.onTintColor = wq_cleanit_blue();
+        toggle.tag = ip.row;
+        [toggle addTarget:self action:@selector(reminderToggled:) forControlEvents:UIControlEventValueChanged];
+        cell.accessoryView = toggle;
+        cell.accessoryType = UITableViewCellAccessoryNone;
+    }
+    return cell;
+}
+- (void)reminderToggled:(UISwitch *)toggle
+{
+    if (toggle.tag == 21) {   // Scheduled Deep Clean
+        [NSUserDefaults.standardUserDefaults setBool:toggle.on forKey:kCleanItAutoCleanPref];
+        UNUserNotificationCenter *center = UNUserNotificationCenter.currentNotificationCenter;
+        [center removePendingNotificationRequestsWithIdentifiers:@[@"CleanItDeepClean"]];
+        if (!toggle.on) return;
+        [center requestAuthorizationWithOptions:UNAuthorizationOptionAlert | UNAuthorizationOptionSound
+            completionHandler:^(BOOL granted, NSError *error) {
+                (void)error;
+                if (!granted) return;
+                UNMutableNotificationContent *content = [UNMutableNotificationContent new];
+                content.title = @"CleanIt Deep Clean";
+                content.body = @"Weekly deep clean is ready — open CleanIt, it will select everything and ask first.";
+                content.sound = UNNotificationSound.defaultSound;
+                NSDateComponents *when = [NSDateComponents new];
+                when.weekday = 7; when.hour = 18;
+                [center addNotificationRequest:[UNNotificationRequest requestWithIdentifier:@"CleanItDeepClean"
+                    content:content trigger:[UNCalendarNotificationTrigger triggerWithDateMatchingComponents:when repeats:YES]]
+                    withCompletionHandler:nil];
+            }];
+        wq_alert_kept(self, @"Scheduled Deep Clean",
+            @"On: every week CleanIt opens Cache Cleaner with everything selected and asks before deleting. The report lands in Cleanup History.");
+        return;
+    }
+    [NSUserDefaults.standardUserDefaults setBool:toggle.on forKey:@"CleanItWeeklyReminder"];
+    UNUserNotificationCenter *center = UNUserNotificationCenter.currentNotificationCenter;
+    [center removePendingNotificationRequestsWithIdentifiers:@[@"CleanItWeekly"]];
+    if (!toggle.on) return;
+    __weak typeof(self) weakSelf = self;
+    [center requestAuthorizationWithOptions:UNAuthorizationOptionAlert | UNAuthorizationOptionSound
+        completionHandler:^(BOOL granted, NSError *error) {
+            (void)error;
+            dispatch_async(dispatch_get_main_queue(), ^{
+                if (!granted) {
+                    [NSUserDefaults.standardUserDefaults setBool:NO forKey:@"CleanItWeeklyReminder"];
+                    [weakSelf.tableView reloadData];
+                    wq_alert_kept(weakSelf, @"Reminder", @"Notifications are off for CleanIt. Allow them in Settings.");
+                    return;
+                }
+                UNMutableNotificationContent *content = [UNMutableNotificationContent new];
+                content.title = @"CleanIt";
+                content.body = @"Time for a quick cleanup — open CleanIt and tap Quick Scan.";
+                content.sound = UNNotificationSound.defaultSound;
+                NSDateComponents *when = [NSDateComponents new];
+                when.weekday = 7; when.hour = 18;   // Saturday 18:00
+                UNCalendarNotificationTrigger *trigger =
+                    [UNCalendarNotificationTrigger triggerWithDateMatchingComponents:when repeats:YES];
+                [center addNotificationRequest:[UNNotificationRequest requestWithIdentifier:@"CleanItWeekly"
+                    content:content trigger:trigger] withCompletionHandler:nil];
+            });
+        }];
+}
+- (void)pushGrid:(WQCleanItGridMode)mode title:(NSString *)title
+{
+    [self.navigationController pushViewController:
+        [[WQCleanItPhotoGridViewController alloc] initWithMode:mode title:title] animated:YES];
+}
+- (void)tableView:(UITableView *)tv didSelectRowAtIndexPath:(NSIndexPath *)ip
+{
+    [tv deselectRowAtIndexPath:ip animated:YES];
+    switch (ip.row) {
+        case 0: [self.navigationController pushViewController:[[WQCleanItPhotoSwipeViewController alloc] initWithVideo:NO] animated:YES]; break;
+        case 1: [self.navigationController pushViewController:[[WQCleanItPhotoSwipeViewController alloc] initWithVideo:YES] animated:YES]; break;
+        case 2: [self pushGrid:WQCleanItGridScreenshots title:@"Screenshots"]; break;
+        case 3: [self pushGrid:WQCleanItGridScreenRecordings title:@"Screen Recordings"]; break;
+        case 4: [self pushGrid:WQCleanItGridBigVideos title:@"Big Videos"]; break;
+        case 5: [self pushGrid:WQCleanItGridDuplicates title:@"Duplicate Photos"]; break;
+        case 6: [self pushGrid:WQCleanItGridSimilar title:@"Similar Photos"]; break;
+        case 7: [self pushGrid:WQCleanItGridBlurry title:@"Blurry Photos"]; break;
+        case 8: [self pushGrid:WQCleanItGridBursts title:@"Burst Cleanup"]; break;
+        case 9: [self pushGrid:WQCleanItGridLivePhotos title:@"Live Photos"]; break;
+        case 10: [self pushGrid:WQCleanItGridChatAlbums title:@"Chat Albums"]; break;
+        case 11: [self pushGrid:WQCleanItGridCompressPhotos title:@"Photo Compressor"]; break;
+        case 12: [self pushGrid:WQCleanItGridCompressVideos title:@"Video Compressor"]; break;
+        case 13: [self pushGrid:WQCleanItGridConvertJPG title:@"HEIC/PNG → JPG"]; break;
+        case 14: [self.navigationController pushViewController:
+            [[WQCleanItFileFinderViewController alloc] initWithExtensions:@[@"ipa", @"apk", @"tipa", @"xapk", @"apks"]
+                title:@"IPA / APK Finder"] animated:YES]; break;
+        case 15: [self.navigationController pushViewController:
+            [[WQCleanItFileFinderViewController alloc] initWithExtensions:@[@"zip", @"rar", @"7z", @"tar", @"gz", @"xz", @"bz2"]
+                title:@"Archive Finder"] animated:YES]; break;
+        case 16: [self.navigationController pushViewController:[WQCleanItUnusedAppsViewController new] animated:YES]; break;
+        case 17: [self.navigationController pushViewController:[WQRecentlyDeletedViewController new] animated:YES]; break;
+        case 18: [self showStorageMap]; break;
+        case 19: [self showDuplicateContacts]; break;
+        case 20: [self showHistory]; break;
+        case 21: case 22: break;
+        case 23:
+            wq_alert_kept(self, @"Recently Deleted",
+                @"iOS doesn't let apps see or empty Recently Deleted. Open Photos → Albums → Recently Deleted to delete forever and free space now.");
+            break;
+        default: break;
+    }
+}
+- (void)showStorageMap
+{
+    UIViewController *vc = [UIViewController new];
+    vc.title = @"Storage Map";
+    vc.view.backgroundColor = UIColor.systemBackgroundColor;
+    UIStackView *stack = [UIStackView new];
+    stack.axis = UILayoutConstraintAxisVertical; stack.spacing = 14;
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+    [vc.view addSubview:stack];
+    UILayoutGuide *safe = vc.view.safeAreaLayoutGuide;
+    [NSLayoutConstraint activateConstraints:@[
+        [stack.topAnchor constraintEqualToAnchor:safe.topAnchor constant:20],
+        [stack.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor constant:20],
+        [stack.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor constant:-20],
+    ]];
+    UILabel *loading = [UILabel new]; loading.text = @"Measuring…";
+    [stack addArrangedSubview:loading];
+    [self.navigationController pushViewController:vc animated:YES];
+    __weak typeof(self) weakSelf = self;
+    wq_photos_auth(vc, ^{
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            unsigned long long photoBytes = 0, videoBytes = 0;
+            for (PHAsset *a in [PHAsset fetchAssetsWithMediaType:PHAssetMediaTypeImage options:nil]) photoBytes += wq_asset_bytes(a);
+            for (PHAsset *a in [PHAsset fetchAssetsWithMediaType:PHAssetMediaTypeVideo options:nil]) videoBytes += wq_asset_bytes(a);
+            unsigned long long freeBytes = 0, totalBytes = 0;
+            wq_cleanit_storage(&freeBytes, &totalBytes);
+            unsigned long long used = totalBytes > freeBytes ? totalBytes - freeBytes : 0;
+            unsigned long long other = used > photoBytes + videoBytes ? used - photoBytes - videoBytes : 0;
+            dispatch_async(dispatch_get_main_queue(), ^{
+                (void)weakSelf;
+                [loading removeFromSuperview];
+                NSArray<NSArray *> *bars = @[
+                    @[@"Photos", @(photoBytes), UIColor.systemBlueColor],
+                    @[@"Videos", @(videoBytes), UIColor.systemPurpleColor],
+                    @[@"Apps, Cache & Other", @(other), UIColor.systemOrangeColor],
+                    @[@"Free", @(freeBytes), UIColor.systemGreenColor],
+                ];
+                for (NSArray *bar in bars) {
+                    unsigned long long bytes = [bar[1] unsignedLongLongValue];
+                    UILabel *label = [UILabel new];
+                    label.text = [NSString stringWithFormat:@"%@ — %@ (%.0f%%)", bar[0], wq_size_text(bytes),
+                        totalBytes ? 100.0 * (double)bytes / (double)totalBytes : 0];
+                    label.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
+                    UIProgressView *progress = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
+                    progress.progress = totalBytes ? (float)bytes / (float)totalBytes : 0;
+                    progress.progressTintColor = bar[2];
+                    [stack addArrangedSubview:label];
+                    [stack addArrangedSubview:progress];
+                }
+                UILabel *note = [UILabel new];
+                note.numberOfLines = 0;
+                note.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
+                note.textColor = UIColor.secondaryLabelColor;
+                note.text = @"Photos/Videos measured from your library. Apps, cache and system data are grouped — use Cache Cleaner for per-app cache.";
+                [stack addArrangedSubview:note];
+            });
+        });
+    });
+}
+- (void)showHistory
+{
+    UIViewController *vc = [UIViewController new];
+    vc.title = @"Cleanup History";
+    vc.view.backgroundColor = UIColor.systemBackgroundColor;
+    UITextView *text = [[UITextView alloc] initWithFrame:vc.view.bounds];
+    text.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    text.editable = NO; text.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+    NSArray *log = [NSUserDefaults.standardUserDefaults arrayForKey:@"CleanItHistory"] ?: @[];
+    NSMutableString *body = [NSMutableString new];
+    for (NSDictionary *entry in log) {
+        NSDate *date = entry[@"date"];
+        NSString *when = [date isKindOfClass:NSDate.class]
+            ? [NSDateFormatter localizedStringFromDate:date dateStyle:NSDateFormatterMediumStyle timeStyle:NSDateFormatterShortStyle] : @"";
+        [body appendFormat:@"%@\n%@ · freed %@\n\n", when, entry[@"what"] ?: @"",
+            wq_size_text([entry[@"freed"] unsignedLongLongValue])];
+    }
+    text.text = body.length ? body : @"No cleanups yet. Photo Swipe and photo cleaners will log here.";
+    [vc.view addSubview:text];
+    [self.navigationController pushViewController:vc animated:YES];
+}
+- (void)showDuplicateContacts
+{
+    CNContactStore *store = [CNContactStore new];
+    __weak typeof(self) weakSelf = self;
+    [store requestAccessForEntityType:CNEntityTypeContacts completionHandler:^(BOOL granted, NSError *error) {
+        (void)error;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) me = weakSelf; if (!me) return;
+            if (!granted) {
+                wq_alert_kept(me, @"Contacts", @"Allow Contacts access in Settings → CleanIt → Contacts.");
+                return;
+            }
+            dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+                NSArray *keys = @[CNContactGivenNameKey, CNContactFamilyNameKey, CNContactPhoneNumbersKey, CNContactEmailAddressesKey];
+                CNContactFetchRequest *request = [[CNContactFetchRequest alloc] initWithKeysToFetch:keys];
+                NSMutableDictionary<NSString *, NSMutableArray<CNContact *> *> *groups = [NSMutableDictionary new];
+                [store enumerateContactsWithFetchRequest:request error:nil usingBlock:^(CNContact *contact, BOOL *stop) {
+                    (void)stop;
+                    NSString *name = [[NSString stringWithFormat:@"%@ %@", contact.givenName, contact.familyName]
+                        stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet].lowercaseString;
+                    NSString *phone = contact.phoneNumbers.firstObject.value.stringValue ?: @"";
+                    phone = [[phone componentsSeparatedByCharactersInSet:
+                        [NSCharacterSet.decimalDigitCharacterSet invertedSet]] componentsJoinedByString:@""];
+                    NSString *key = phone.length >= 7 ? phone : name;
+                    if (!key.length) return;
+                    if (!groups[key]) groups[key] = [NSMutableArray new];
+                    [groups[key] addObject:contact];
+                }];
+                NSMutableArray<CNContact *> *dupes = [NSMutableArray new];
+                NSMutableString *summary = [NSMutableString new];
+                for (NSString *key in groups) {
+                    NSArray<CNContact *> *group = groups[key];
+                    if (group.count < 2) continue;
+                    [summary appendFormat:@"%@ %@ ×%lu\n", group.firstObject.givenName,
+                        group.firstObject.familyName, (unsigned long)group.count];
+                    for (NSUInteger i = 1; i < group.count; i++) [dupes addObject:group[i]];
+                }
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    if (!dupes.count) { wq_alert_kept(me, @"Duplicate Contacts", @"No duplicates found."); return; }
+                    UIAlertController *alert = [UIAlertController alertControllerWithTitle:
+                        [NSString stringWithFormat:@"Delete %lu duplicate contact(s)?", (unsigned long)dupes.count]
+                        message:[NSString stringWithFormat:@"Keeps the first of each:\n%@", summary]
+                        preferredStyle:UIAlertControllerStyleAlert];
+                    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+                    [alert addAction:[UIAlertAction actionWithTitle:@"Delete Duplicates" style:UIAlertActionStyleDestructive
+                        handler:^(__unused UIAlertAction *a) {
+                            CNSaveRequest *save = [CNSaveRequest new];
+                            for (CNContact *contact in dupes)
+                                [save deleteContact:[contact mutableCopy]];
+                            NSError *saveError = nil;
+                            BOOL ok = [store executeSaveRequest:save error:&saveError];
+                            if (ok) wq_cleanit_history_add(@"Duplicate contacts", 0);
+                            wq_alert_kept(me, @"Duplicate Contacts",
+                                ok ? @"Duplicates deleted." : (saveError.localizedDescription ?: @"Failed."));
+                        }]];
+                    [me presentViewController:alert animated:YES completion:nil];
+                });
+            });
+        });
+    }];
+}
+@end
+
+
 @interface WQPrismHomeViewController : UIViewController
 @end
 
@@ -10610,7 +12218,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     NSString *_availableVersion;
     UILabel *_storageLine;
     UILabel *_lastCleanedLine;
-    UIProgressView *_storageBar;
+    WQCleanItRingView *_ring;
 }
 
 - (instancetype)init
@@ -10727,9 +12335,9 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         [_contentStack.widthAnchor constraintEqualToAnchor:_scroll.frameLayoutGuide.widthAnchor constant:-32],
     ]];
 
-    [self buildHero];
-    [_contentStack setCustomSpacing:20 afterView:_heroView];
     [self buildStorageCard];
+    [self buildCleanUpGrid];
+    [self buildHero];
 
     _homeSections = [UIStackView new];
     [_contentStack addArrangedSubview:_homeSections];
@@ -10753,38 +12361,33 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
 - (void)buildStorageCard
 {
     WQPrismGlassView *glass = [[WQPrismGlassView alloc] initWithRadius:26];
-    UILabel *title = [UILabel new];
-    title.text = WQVerbatim(@"Storage");
-    title.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    _ring = [WQCleanItRingView new];
     _storageLine = [UILabel new];
-    _storageLine.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle2];
-    _storageLine.adjustsFontForContentSizeCategory = YES;
-    _storageBar = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
-    _storageBar.progressTintColor = [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1];
-    _storageBar.trackTintColor = [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:0.18];
+    _storageLine.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    _storageLine.textAlignment = NSTextAlignmentCenter;
     _lastCleanedLine = [UILabel new];
     _lastCleanedLine.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
     _lastCleanedLine.textColor = UIColor.secondaryLabelColor;
     _lastCleanedLine.numberOfLines = 0;
+    _lastCleanedLine.textAlignment = NSTextAlignmentCenter;
     UIButtonConfiguration *cfg = [UIButtonConfiguration filledButtonConfiguration];
     cfg.attributedTitle = WQPrismButtonTitle(WQVerbatim(@"Quick Scan"));
     cfg.image = [UIImage systemImageNamed:@"sparkles"];
     cfg.imagePadding = 5;
     cfg.cornerStyle = UIButtonConfigurationCornerStyleCapsule;
-    cfg.baseBackgroundColor = [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1];
+    cfg.baseBackgroundColor = wq_cleanit_blue();
     __weak typeof(self) weakSelf = self;
     UIButton *scan = [UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(__unused UIAction *a) {
         [weakSelf openTab:2];
     }]];
-    UIStackView *row = [[UIStackView alloc] initWithArrangedSubviews:@[_lastCleanedLine, scan]];
-    row.axis = UILayoutConstraintAxisHorizontal; row.spacing = 12; row.alignment = UIStackViewAlignmentCenter;
-    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[title, _storageLine, _storageBar, row]];
-    stack.axis = UILayoutConstraintAxisVertical; stack.spacing = 8;
+    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[_ring, _storageLine, _lastCleanedLine, scan]];
+    stack.axis = UILayoutConstraintAxisVertical; stack.spacing = 10;
+    stack.alignment = UIStackViewAlignmentCenter;
     stack.translatesAutoresizingMaskIntoConstraints = NO;
     [glass.contentView addSubview:stack];
     [NSLayoutConstraint activateConstraints:@[
-        [stack.topAnchor constraintEqualToAnchor:glass.contentView.topAnchor constant:16],
-        [stack.bottomAnchor constraintEqualToAnchor:glass.contentView.bottomAnchor constant:-16],
+        [stack.topAnchor constraintEqualToAnchor:glass.contentView.topAnchor constant:18],
+        [stack.bottomAnchor constraintEqualToAnchor:glass.contentView.bottomAnchor constant:-18],
         [stack.leadingAnchor constraintEqualToAnchor:glass.contentView.leadingAnchor constant:16],
         [stack.trailingAnchor constraintEqualToAnchor:glass.contentView.trailingAnchor constant:-16],
     ]];
@@ -10792,13 +12395,68 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     [self refreshStorageCard];
 }
 
+- (void)buildCleanUpGrid
+{
+    UIStackView *section = [UIStackView new];
+    section.axis = UILayoutConstraintAxisVertical; section.spacing = 10;
+    [section addArrangedSubview:WQPrismSectionHeaderView(WQVerbatim(@"Clean Up"), nil)];
+    NSArray<NSArray<NSString *> *> *cards = @[
+        @[@"Cache Cleaner", @"sparkles", @"blue", @"Free app cache"],
+        @[@"Photo Swipe", @"rectangle.stack.fill", @"violet", @"Swipe to delete"],
+        @[@"Screenshots", @"camera.viewfinder", @"sky", @"Old screenshots"],
+        @[@"Big Videos", @"video.fill", @"pink", @"Largest first"],
+        @[@"Duplicates", @"square.on.square", @"mint", @"Same photo twice"],
+        @[@"More Tools", @"wrench.and.screwdriver.fill", @"amber", @"Blurry, bursts + more"],
+    ];
+    UIStackView *row = nil;
+    for (NSUInteger i = 0; i < cards.count; i++) {
+        NSArray<NSString *> *t = cards[i];
+        WQPrismCardView *card = [[WQPrismCardView alloc] initWithTitle:WQVerbatim(t[0])
+                                                                  meta:WQVerbatim(t[3])
+                                                                symbol:t[1] tone:t[2] compact:YES];
+        card.tag = 100 + (NSInteger)i;
+        [card addTarget:self action:@selector(openCleanCard:) forControlEvents:UIControlEventTouchUpInside];
+        if (i % 2 == 0) {
+            row = [UIStackView new];
+            row.axis = UILayoutConstraintAxisHorizontal; row.spacing = 10;
+            row.distribution = UIStackViewDistributionFillEqually;
+            [section addArrangedSubview:row];
+        }
+        [row addArrangedSubview:card];
+    }
+    [_contentStack addArrangedSubview:section];
+}
+
+- (void)openCleanCard:(WQPrismCardView *)sender
+{
+    switch (sender.tag - 100) {
+        case 0: [self openTab:2]; break;
+        case 1: [self.navigationController pushViewController:[WQCleanItPhotoSwipeViewController new] animated:YES]; break;
+        case 2: [self.navigationController pushViewController:
+            [[WQCleanItPhotoGridViewController alloc] initWithMode:WQCleanItGridScreenshots title:@"Screenshots"] animated:YES]; break;
+        case 3: [self.navigationController pushViewController:
+            [[WQCleanItPhotoGridViewController alloc] initWithMode:WQCleanItGridBigVideos title:@"Big Videos"] animated:YES]; break;
+        case 4: [self.navigationController pushViewController:
+            [[WQCleanItPhotoGridViewController alloc] initWithMode:WQCleanItGridDuplicates title:@"Duplicate Photos"] animated:YES]; break;
+        default: [self.navigationController pushViewController:[WQCleanItToolsViewController new] animated:YES]; break;
+    }
+}
+
 - (void)refreshStorageCard
 {
     unsigned long long freeBytes = 0, totalBytes = 0;
     wq_cleanit_storage(&freeBytes, &totalBytes);
-    _storageLine.text = totalBytes ? [NSString stringWithFormat:@"%@ free of %@", wq_size_text(freeBytes), wq_size_text(totalBytes)] : @"Storage unavailable";
-    _storageBar.progress = totalBytes ? (float)(totalBytes - freeBytes) / (float)totalBytes : 0;
-    _lastCleanedLine.text = wq_cleanit_last_cleaned_line();
+    double usedFraction = totalBytes ? (double)(totalBytes - freeBytes) / (double)totalBytes : 0;
+    _ring.fraction = usedFraction;
+    _ring.centerLabel.text = totalBytes ? wq_size_text(freeBytes) : @"—";
+    _ring.subLabel.text = @"free";
+    _storageLine.text = totalBytes
+        ? [NSString stringWithFormat:@"%.0f%% used · %@ of %@", usedFraction * 100,
+            wq_size_text(totalBytes - freeBytes), wq_size_text(totalBytes)]
+        : @"Storage unavailable";
+    _lastCleanedLine.text = [NSString stringWithFormat:@"%@\n%@",
+        wq_cleanit_last_cleaned_line(), wq_cleanit_score_line(freeBytes, totalBytes)];
+    wq_cleanit_snapshot_storage();
 }
 
 // Auto Clean (weekly) / Clean on Low Storage (<10% free): checked once per
@@ -10816,6 +12474,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     BOOL due = [d boolForKey:kCleanItAutoCleanPref] &&
         (![last isKindOfClass:NSDate.class] || -last.timeIntervalSinceNow > 7 * 24 * 3600);
     if (!low && !due) return;
+    if (due) wq_cleanit_history_add(@"Scheduled Deep Clean (opened, awaiting confirm)", 0);
     [d setBool:YES forKey:kCleanItAutoCleanPendingPref];
     [self openTab:2];
 }
@@ -10844,7 +12503,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     ]];
 
     UILabel *title = [UILabel new];
-    title.text = WQLocalizedNullable(@"All your containers, in one place.");
+    title.text = WQVerbatim(@"Container Access");
     title.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle2];
     title.adjustsFontForContentSizeCategory = YES;
     title.textColor = UIColor.labelColor;
@@ -10896,7 +12555,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     text.alignment = UIStackViewAlignmentLeading;
     text.spacing = 8;
 
-    WQPrismIconTile *shield = [[WQPrismIconTile alloc] initWithSymbol:@"checkmark.shield.fill" tone:@"mint" size:58];
+    WQPrismIconTile *shield = [[WQPrismIconTile alloc] initWithSymbol:@"checkmark.shield.fill" tone:@"blue" size:44];
     [shield setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
 
     UIStackView *row = [[UIStackView alloc] initWithArrangedSubviews:@[text, shield]];
@@ -11233,17 +12892,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/Lazurass"] options:@{} completionHandler:nil];
     }]];
 
-    UIButtonConfiguration *xcfg = [UIButtonConfiguration plainButtonConfiguration];
-    xcfg.title = @"@_kolbicz";
-    xcfg.image = [UIImage systemImageNamed:@"at"];
-    xcfg.imagePadding = 4;
-    xcfg.buttonSize = UIButtonConfigurationSizeSmall;
-    xcfg.baseForegroundColor = UIColor.secondaryLabelColor;
-    UIButton *x = [UIButton buttonWithConfiguration:xcfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://x.com/_kolbicz"] options:@{} completionHandler:nil];
-    }]];
-
-    UIStackView *links = [[UIStackView alloc] initWithArrangedSubviews:@[github, x]];
+    UIStackView *links = [[UIStackView alloc] initWithArrangedSubviews:@[github]];
     links.axis = UILayoutConstraintAxisHorizontal;
     links.spacing = 12;
     links.alignment = UIStackViewAlignmentCenter;
@@ -12181,8 +13830,14 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
     logo.clipsToBounds = YES;
     [logo.widthAnchor constraintEqualToConstant:112].active = YES;
     [logo.heightAnchor constraintEqualToConstant:112].active = YES;
-    [stack addArrangedSubview:logo];
-    [logo.centerXAnchor constraintEqualToAnchor:stack.centerXAnchor].active = YES;
+    UIView *logoWrap = [UIView new];
+    [logoWrap addSubview:logo];
+    [NSLayoutConstraint activateConstraints:@[
+        [logo.centerXAnchor constraintEqualToAnchor:logoWrap.centerXAnchor],
+        [logo.topAnchor constraintEqualToAnchor:logoWrap.topAnchor],
+        [logo.bottomAnchor constraintEqualToAnchor:logoWrap.bottomAnchor],
+    ]];
+    [stack addArrangedSubview:logoWrap];
 
     UILabel *name = [UILabel new];
     name.text = @"CleanIt";
@@ -12244,10 +13899,17 @@ static void wq_check_hotdog(UIViewController *host, UIView *source, void (^check
     pfp.layer.cornerRadius = 44;
     pfp.clipsToBounds = YES;
     pfp.tintColor = [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1];
-    [pfp.widthAnchor constraintEqualToConstant:88].active = YES;
-    [pfp.heightAnchor constraintEqualToConstant:88].active = YES;
-    [stack addArrangedSubview:pfp];
-    [pfp.centerXAnchor constraintEqualToAnchor:stack.centerXAnchor].active = YES;
+    [pfp.widthAnchor constraintEqualToConstant:84].active = YES;
+    [pfp.heightAnchor constraintEqualToConstant:84].active = YES;
+    pfp.layer.cornerRadius = 42;
+    UIView *pfpWrap = [UIView new];
+    [pfpWrap addSubview:pfp];
+    [NSLayoutConstraint activateConstraints:@[
+        [pfp.centerXAnchor constraintEqualToAnchor:pfpWrap.centerXAnchor],
+        [pfp.topAnchor constraintEqualToAnchor:pfpWrap.topAnchor],
+        [pfp.bottomAnchor constraintEqualToAnchor:pfpWrap.bottomAnchor],
+    ]];
+    [stack addArrangedSubview:pfpWrap];
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         NSData *data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"https://github.com/Lazurass.png?size=176"]];
         UIImage *image = data ? [UIImage imageWithData:data] : nil;
@@ -13974,8 +15636,8 @@ UITabBarController *wq_windows_testing_tabs(BOOL atLaunch)
     UIView *footer = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320, 128)];
     UILabel *by = [UILabel new];
     NSDictionary *info = NSBundle.mainBundle.infoDictionary;
-    by.text = WQLocalizedFormat(@"WQ Files %@ (%@) by kolbicz",
-               info[@"CFBundleShortVersionString"] ?: @"?", wq_app_build_tag());
+    (void)info;
+    by.text = wq_app_version_line();
     by.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
     by.textColor = UIColor.secondaryLabelColor;
 
@@ -13991,8 +15653,7 @@ UITabBarController *wq_windows_testing_tabs(BOOL atLaunch)
         }]];
     };
     UIStackView *links = [[UIStackView alloc] initWithArrangedSubviews:@[
-        link(@"GitHub", @"chevron.left.forwardslash.chevron.right", @"https://github.com/kolbicz"),
-        link(@"@_kolbicz", @"at", @"https://x.com/_kolbicz"),
+        link(@"Lazurass", @"chevron.left.forwardslash.chevron.right", @"https://github.com/Lazurass"),
     ]];
     links.spacing = 12;
 

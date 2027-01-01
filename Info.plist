@@ -130,8 +130,10 @@
 	<string>15.0</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Wi-Fi Sharing lets browsers on your network open the folder you share.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>CleanIt needs this to find and delete duplicate contacts when you ask.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>CleanIt needs this to delete photos and videos from Photos when you choose Delete from Photos.</string>
+	<string>CleanIt needs this for Photo Swipe and photo cleanup: it shows your photos so you can choose what to delete.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
