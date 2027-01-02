@@ -1536,3 +1536,14 @@
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "CleanIt 在您的照片图库中找不到此项目。它可能已隐藏、已在“照片”App 的“最近删除”中，或者属于另一张照片，例如实况照片。";
 "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "要从“照片”中删除，CleanIt 需要完全访问您的照片图库。您可以在“设置”App 的 CleanIt → 照片 中允许。";
 "hotd0g works on this device." = "hotd0g 可在此设备上使用。";
+"Clean caches with CleanIt" = "Clean caches with CleanIt";
+"Clean with CleanIt" = "Clean with CleanIt";
+"Cleans every app cache with CleanIt and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in CleanIt." = "Cleans every app cache with CleanIt and gives the number of bytes freed. Needs 允许快捷指令更改文件 and 允许删除 in CleanIt.";
+"Free ${gigabytes} GB with CleanIt" = "Free ${gigabytes} GB with CleanIt";
+"Free Space with CleanIt" = "Free Space with CleanIt";
+"Gigabytes" = "Gigabytes";
+"How many gigabytes to free." = "How many gigabytes to free.";
+"Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted." = "Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted.";
+"Opens CleanIt and gives free space, total space and the space CleanIt has freed in total." = "Opens CleanIt and gives free space, total space and the space CleanIt has freed in total.";
+"Scan Storage with CleanIt" = "Scan Storage with CleanIt";
+"Scan storage with CleanIt" = "Scan storage with CleanIt";

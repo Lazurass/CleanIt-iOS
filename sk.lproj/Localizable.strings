@@ -1536,3 +1536,14 @@
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "CleanIt túto položku vo vašej knižnici fotiek nenašiel. Môže byť skrytá, už medzi Nedávno vymazanými v aplikácii Fotky alebo súčasťou inej fotky, napríklad Live Photo.";
 "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Na mazanie z Fotiek potrebuje CleanIt úplný prístup k vašej knižnici fotiek. Povoliť ho môžete v aplikácii Nastavenia v časti CleanIt → Fotky.";
 "hotd0g works on this device." = "hotd0g na tomto zariadení funguje.";
+"Clean caches with CleanIt" = "Clean caches with CleanIt";
+"Clean with CleanIt" = "Clean with CleanIt";
+"Cleans every app cache with CleanIt and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in CleanIt." = "Cleans every app cache with CleanIt and gives the number of bytes freed. Needs Povoliť Skratkám meniť súbory and Povoliť odstraňovanie in CleanIt.";
+"Free ${gigabytes} GB with CleanIt" = "Free ${gigabytes} GB with CleanIt";
+"Free Space with CleanIt" = "Free Space with CleanIt";
+"Gigabytes" = "Gigabytes";
+"How many gigabytes to free." = "How many gigabytes to free.";
+"Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted." = "Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted.";
+"Opens CleanIt and gives free space, total space and the space CleanIt has freed in total." = "Opens CleanIt and gives free space, total space and the space CleanIt has freed in total.";
+"Scan Storage with CleanIt" = "Scan Storage with CleanIt";
+"Scan storage with CleanIt" = "Scan storage with CleanIt";

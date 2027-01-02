@@ -1536,3 +1536,14 @@
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "CleanIt ไม่พบรายการนี้ในคลังรูปภาพของคุณ รายการอาจถูกซ่อนไว้ อยู่ใน “ที่เพิ่งลบ” ในแอปรูปภาพแล้ว หรือเป็นส่วนหนึ่งของรูปภาพอื่น เช่น Live Photo";
 "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "ในการลบออกจากแอปรูปภาพ CleanIt ต้องเข้าถึงคลังรูปภาพของคุณได้ทั้งหมด คุณอนุญาตได้ในแอปการตั้งค่า ที่ CleanIt → รูปภาพ";
 "hotd0g works on this device." = "hotd0g ทำงานบนอุปกรณ์นี้";
+"Clean caches with CleanIt" = "Clean caches with CleanIt";
+"Clean with CleanIt" = "Clean with CleanIt";
+"Cleans every app cache with CleanIt and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in CleanIt." = "Cleans every app cache with CleanIt and gives the number of bytes freed. Needs อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์ and อนุญาตให้ลบ in CleanIt.";
+"Free ${gigabytes} GB with CleanIt" = "Free ${gigabytes} GB with CleanIt";
+"Free Space with CleanIt" = "Free Space with CleanIt";
+"Gigabytes" = "Gigabytes";
+"How many gigabytes to free." = "How many gigabytes to free.";
+"Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted." = "Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted.";
+"Opens CleanIt and gives free space, total space and the space CleanIt has freed in total." = "Opens CleanIt and gives free space, total space and the space CleanIt has freed in total.";
+"Scan Storage with CleanIt" = "Scan Storage with CleanIt";
+"Scan storage with CleanIt" = "Scan storage with CleanIt";
