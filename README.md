@@ -48,7 +48,7 @@ other apps' bundles, so apps show a placeholder (see App Store Icons below).
 `/private/var/mobile/Containers` and `/private/var/mobile/Media`. Folders
 under `/private/var/mobile/Library` are refused there: `Logs/CrashReporter`
 on every iOS 15 to 18 device tested, and all of Library on iOS 18.7.8
-([#98](https://github.com/kolbicz/CleanIt/issues/98)). iOS 27 opens them,
+([#98](https://github.com/kolbicz/WQFiles/issues/98)). iOS 27 opens them,
 except some on iOS 27.2.1 (see the table below).
 The container parents can
 be listed directly after hotd0g grants them, so App Data, Extension Data,
@@ -93,7 +93,7 @@ hotd0g was tested with a free certificate, and with TrollStore Lite using
 CleanIt-trollstore.tipa (CleanIt.ipa has no application-identifier, which
 hotd0g needs at least on iOS 16 and 17). Users have also reported CleanIt
 working on iOS 26.5, 26.7.3, 27.2 and 27.3 beta 1, and with hotd0g on 27.3
-and 27.3.1 (iPhone 13 mini, inside LiveContainer, [#120](https://github.com/kolbicz/CleanIt/issues/120))
+and 27.3.1 (iPhone 13 mini, inside LiveContainer, [#120](https://github.com/kolbicz/WQFiles/issues/120))
 and 27.4 beta 1. On iOS 27.3 beta 2 or later,
 and on iOS 15 to 18, hotd0g is used; see [Access routes](#access-routes) for
 its signing requirements.
@@ -119,7 +119,7 @@ there, and CleanIt shows a notice instead of scanning.
   belongs to root. Files that belong to mobile can open, but iOS's sandbox
   refuses changes to them whatever their permissions say; reported for
   `com.apple.geod` on iPadOS 27.3.1
-  ([#146](https://github.com/kolbicz/CleanIt/issues/146)).
+  ([#146](https://github.com/kolbicz/WQFiles/issues/146)).
 - **System Groups**: the parent cannot be listed on 27.0.1, so known container
   names are tried one by one; tap **+** to try another name. Covers the
   MobileGestalt cache and the configuration-profiles (Supervision) folder.
@@ -190,7 +190,7 @@ hotd0g's two primitives (PhotosFileProvider path traversal and LocalStorage
 | `/private/var/mobile` | yes | the mobile home itself; Documents, tmp and anything else mobile-owned |
 | `/private/var/mobile/Containers` | yes | app data, extension data, internal daemons, app groups |
 | `/private/var/mobile/Media` | yes | DCIM, PhotoData, Books, downloads |
-| `/private/var/mobile/Library` | iOS 27 only (refused on iOS 15 to 18); from iOS 27.2, `Caches` and `Preferences` refuse their own grant, so CleanIt opens them with the grant for Library; a few files there stay read-only, such as `com.apple.springboard.plist` ([#101](https://github.com/kolbicz/CleanIt/issues/101)) | Mail, Messages, Safari, Notes, Preferences, caches, Mobile Documents |
+| `/private/var/mobile/Library` | iOS 27 only (refused on iOS 15 to 18); from iOS 27.2, `Caches` and `Preferences` refuse their own grant, so CleanIt opens them with the grant for Library; a few files there stay read-only, such as `com.apple.springboard.plist` ([#101](https://github.com/kolbicz/WQFiles/issues/101)) | Mail, Messages, Safari, Notes, Preferences, caches, Mobile Documents |
 | `/private/var/containers/Bundle/Application` | **no** | app bundles (`Info.plist`, `Assets.car`, icon PNGs) |
 | `/private/var/containers/Data/System` | **no** | System Data |
 | `/private/var/containers/Shared/SystemGroup` | **no** | system groups, including lsd's icon cache |
@@ -542,7 +542,7 @@ builds a shortcut that cleans the apps you choose, by tap or every night.
   opening CleanIt and without asking. A shortcut that can read files can also
   send them anywhere, such as an app's login data to a website, so turn the
   switches on only if you run shortcuts you trust. Up to 0.9.40, reading was
-  always allowed ([#85](https://github.com/kolbicz/CleanIt/issues/85)).
+  always allowed ([#85](https://github.com/kolbicz/WQFiles/issues/85)).
 - The actions follow the app's rules: deleted files go to Recently Deleted, a
   replaced file is kept in Backups, Copy and Save File give "Name 2" for a
   name that is taken, and Move, Rename and New Folder refuse it. Container
@@ -559,7 +559,7 @@ builds a shortcut that cleans the apps you choose, by tap or every night.
 
 ## Custom inspectors
 
-Small JavaScript programs that show a file's contents your way ([#45](https://github.com/kolbicz/CleanIt/issues/45)).
+Small JavaScript programs that show a file's contents your way ([#45](https://github.com/kolbicz/WQFiles/issues/45)).
 CleanIt ships only the runtime; the inspectors are yours. Long-press a file →
 **Open As → Custom Inspector…**. When one inspector matches the file's
 extension it opens directly, otherwise you pick one.
@@ -717,7 +717,7 @@ and only change what you understand.
   build number and uses hotd0g automatically, as on iOS 15 to 18; no setting
   needs changing. hotd0g needs a FileProvider carrier on iOS 27 (see
   [Signing: hotd0g](#signing-hotd0g-ios-161718)). Users report
-  it working on 27.3 and 27.3.1 ([#120](https://github.com/kolbicz/CleanIt/issues/120))
+  it working on 27.3 and 27.3.1 ([#120](https://github.com/kolbicz/WQFiles/issues/120))
   and on 27.4 beta 1: if no folder opens, restart the device, and if it still
   fails, please open an issue with the Log.
 
@@ -732,7 +732,7 @@ and only change what you understand.
   installed: put on the device directly over USB with `ios-deploy` or
   `ideviceinstaller`, iOS doesn't hand a picked folder back to the app, while
   picking a file still works. Seen on iOS 27.2.1
-  ([#72](https://github.com/kolbicz/CleanIt/issues/72)). Install with
+  ([#72](https://github.com/kolbicz/WQFiles/issues/72)). Install with
   AltStore, SideStore or another tool from
   [Signing](#signing-the-app-group) instead, or zip the folder and pick the
   ZIP with **File**.
@@ -772,7 +772,7 @@ and only change what you understand.
     default (its IDs look like `app.black2545.jasper7513`): re-sign with
     **Match provisioning identifier** turned on. iOS then installs CleanIt as
     a new app next to the old one, so export what you keep in it first
-    ([#95](https://github.com/kolbicz/CleanIt/issues/95)).
+    ([#95](https://github.com/kolbicz/WQFiles/issues/95)).
   - `LaunchServices record: no`: iOS hasn't registered CleanIt yet, for
     example right after a TrollStore install or a jailbreak. Restart the
     device; on a jailbroken device `uicache` registers it too.
@@ -826,9 +826,9 @@ and only change what you understand.
 ## Install with AltStore, SideStore or FlekStore
 
 <h3 align="center">
-<a href="https://altdirect.app/?url=https://raw.githubusercontent.com/kolbicz/CleanIt/main/source.json"><img src="https://altdirect.app/assets/png/AltSource_Blue.png" width="200"></a>
+<a href="https://altdirect.app/?url=https://raw.githubusercontent.com/Lazurass/CleanIt-iOS/main/source.json"><img src="https://altdirect.app/assets/png/AltSource_Blue.png" width="200"></a>
 &nbsp;
-<a href="https://github.com/kolbicz/CleanIt/releases/latest/download/CleanIt.ipa"><img src="https://altdirect.app/assets/png/Download_Blue.png" width="200"></a>
+<a href="https://github.com/Lazurass/CleanIt-iOS/releases/download/v1.0/CleanIt-v1.0.ipa"><img src="https://altdirect.app/assets/png/Download_Blue.png" width="200"></a>
 &nbsp;
 <a href="https://flekstore.com/CleanIt"><img src="screenshots/flekstore-badge.png" width="200" alt="Install from FlekSt0re"></a>
 </h3>
@@ -837,10 +837,10 @@ Tap **Add AltSource** on your iPhone to add the source in AltStore, SideStore,
 LiveContainer and others (via [AltDirect](https://altdirect.app)), or add it by hand:
 
 ```
-https://raw.githubusercontent.com/kolbicz/CleanIt/main/source.json
+https://raw.githubusercontent.com/Lazurass/CleanIt-iOS/main/source.json
 ```
 
-Or download `CleanIt.ipa` from [Releases](https://github.com/kolbicz/CleanIt/releases) and sign it yourself.
+Or download the CleanIt IPA from [Releases](https://github.com/Lazurass/CleanIt-iOS/releases) and sign it yourself.
 With TrollStore or TrollStore Lite, install `CleanIt-trollstore.tipa` instead.
 
 **[Sideload CleanIt properly](docs/sideloading.md)** compares the tools
@@ -933,7 +933,7 @@ Shortcuts app reads, so the build needs a full Xcode, not only the Command
 Line Tools. The build fails if an action is missing from that metadata.
 
 iOS 27 goes by the SDK the binary names
-([#111](https://github.com/kolbicz/CleanIt/pull/111)). On the iPhone Duo's
+([#111](https://github.com/kolbicz/WQFiles/pull/111)). On the iPhone Duo's
 open screen an app built with SDK 26 runs in a phone-sized window with black
 bars, one built with SDK 27.0 still leaves a strip on the right for the status
 bar, and only SDK 27.1 or later fills the screen. Built with an older Xcode,
@@ -1015,13 +1015,13 @@ welcome.
 - Container enumeration with `fsgetpath`: from
   [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus.
 - Simplified Chinese translation: [iosrxwy](https://github.com/iosrxwy)
-  ([#38](https://github.com/kolbicz/CleanIt/pull/38)).
+  ([#38](https://github.com/kolbicz/WQFiles/pull/38)).
 - Arabic translation: [hfip](https://github.com/hfip)
-  ([#39](https://github.com/kolbicz/CleanIt/issues/39)).
+  ([#39](https://github.com/kolbicz/WQFiles/issues/39)).
 - Korean translation: [hooray804](https://github.com/hooray804)
 - Russian translation: [Reinascape](https://github.com/Reinascape)
-  ([#40](https://github.com/kolbicz/CleanIt/pull/40)).
+  ([#40](https://github.com/kolbicz/WQFiles/pull/40)).
 - Vietnamese translation: [romlayvn-93](https://github.com/romlayvn-93)
-  ([#62](https://github.com/kolbicz/CleanIt/pull/62)).
+  ([#62](https://github.com/kolbicz/WQFiles/pull/62)).
 
 CleanIt is GPL-3.0-or-later (see `LICENSE`).
