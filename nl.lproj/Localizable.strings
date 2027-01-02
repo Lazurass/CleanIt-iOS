@@ -1536,3 +1536,14 @@
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "CleanIt kon dit niet vinden in je fotobibliotheek. Misschien is het verborgen, staat het al in 'Recent verwijderd' in de Foto's-app of hoort het bij een andere foto, zoals een Live Photo.";
 "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Om uit Foto's te verwijderen, heeft CleanIt volledige toegang tot je fotobibliotheek nodig. Je kunt dit toestaan in de Instellingen-app, onder CleanIt → Foto's.";
 "hotd0g works on this device." = "hotd0g werkt op dit apparaat.";
+"Clean caches with CleanIt" = "Clean caches with CleanIt";
+"Clean with CleanIt" = "Clean with CleanIt";
+"Cleans every app cache with CleanIt and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in CleanIt." = "Cleans every app cache with CleanIt and gives the number of bytes freed. Needs Opdrachten toestaan bestanden te wijzigen and Verwijderen toestaan in CleanIt.";
+"Free ${gigabytes} GB with CleanIt" = "Free ${gigabytes} GB with CleanIt";
+"Free Space with CleanIt" = "Free Space with CleanIt";
+"Gigabytes" = "Gigabytes";
+"How many gigabytes to free." = "How many gigabytes to free.";
+"Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted." = "Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted.";
+"Opens CleanIt and gives free space, total space and the space CleanIt has freed in total." = "Opens CleanIt and gives free space, total space and the space CleanIt has freed in total.";
+"Scan Storage with CleanIt" = "Scan Storage with CleanIt";
+"Scan storage with CleanIt" = "Scan storage with CleanIt";

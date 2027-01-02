@@ -1532,3 +1532,14 @@
 "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "CleanIt nerado šio elemento jūsų nuotraukų bibliotekoje. Jis gali būti paslėptas, jau perkeltas į „Photos“ programos neseniai ištrintus elementus arba būti kitos nuotraukos, pvz., „Live Photo“, dalis.";
 "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Kad galėtų trinti iš „Photos“, CleanIt reikia visos prieigos prie jūsų nuotraukų bibliotekos. Ją galite leisti programoje „Settings“, dalyje CleanIt → Photos.";
 "hotd0g works on this device." = "hotd0g šiame įrenginyje veikia.";
+"Clean caches with CleanIt" = "Clean caches with CleanIt";
+"Clean with CleanIt" = "Clean with CleanIt";
+"Cleans every app cache with CleanIt and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in CleanIt." = "Cleans every app cache with CleanIt and gives the number of bytes freed. Needs Leisti Shortcuts keisti failus and Leisti trinti in CleanIt.";
+"Free ${gigabytes} GB with CleanIt" = "Free ${gigabytes} GB with CleanIt";
+"Free Space with CleanIt" = "Free Space with CleanIt";
+"Gigabytes" = "Gigabytes";
+"How many gigabytes to free." = "How many gigabytes to free.";
+"Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted." = "Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted.";
+"Opens CleanIt and gives free space, total space and the space CleanIt has freed in total." = "Opens CleanIt and gives free space, total space and the space CleanIt has freed in total.";
+"Scan Storage with CleanIt" = "Scan Storage with CleanIt";
+"Scan storage with CleanIt" = "Scan storage with CleanIt";
