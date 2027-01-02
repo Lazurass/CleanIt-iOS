@@ -15,6 +15,7 @@
 
 import AppIntents
 import Foundation
+@_weakLinked import ActivityKit
 
 // App Intents exist from iOS 16; on iOS 15 WQ Files runs without the
 // Shortcuts actions (build.sh weak-links AppIntents for that).
@@ -344,4 +345,142 @@ struct WQRestoreBackupIntent: AppIntent {
         let result = try await wqRun { wq_shortcut_restore_backup(backup) }
         return .result(value: result.path ?? "")
     }
+}
+
+// MARK: - CleanIt actions (Clean / Scan / Free Space)
+
+@available(iOS 16.0, *)
+struct CleanItCleanIntent: AppIntent {
+    static let title: LocalizedStringResource = "Clean with CleanIt"
+    static let description = IntentDescription(
+        "Cleans every app cache with CleanIt and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in CleanIt.",
+        categoryName: "CleanIt")
+    static let openAppWhenRun = false
+
+    static var parameterSummary: some ParameterSummary { Summary("Clean caches with CleanIt") }
+
+    func perform() async throws -> some IntentResult & ReturnsValue<Int> {
+        let result = try await wqRun { wq_shortcut_clean_all_caches() }
+        return .result(value: Int(clamping: result.bytes))
+    }
+}
+
+@available(iOS 16.0, *)
+struct CleanItScanIntent: AppIntent {
+    static let title: LocalizedStringResource = "Scan Storage with CleanIt"
+    static let description = IntentDescription(
+        "Opens CleanIt and gives free space, total space and the space CleanIt has freed in total.",
+        categoryName: "CleanIt")
+    static let openAppWhenRun = true
+
+    static var parameterSummary: some ParameterSummary { Summary("Scan storage with CleanIt") }
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        _ = try await wqRun { wq_shortcut_queue_scan() }
+        let result = try await wqRun { wq_shortcut_storage_report() }
+        return .result(value: result.text ?? "")
+    }
+}
+
+@available(iOS 16.0, *)
+struct CleanItFreeSpaceIntent: AppIntent {
+    static let title: LocalizedStringResource = "Free Space with CleanIt"
+    static let description = IntentDescription(
+        "Opens CleanIt Free Space for the target size. You review the safest deletes before anything is deleted.",
+        categoryName: "CleanIt")
+    static let openAppWhenRun = true
+
+    @Parameter(title: "Gigabytes", description: "How many gigabytes to free.", default: 5.0)
+    var gigabytes: Double
+
+    static var parameterSummary: some ParameterSummary { Summary("Free \(\.$gigabytes) GB with CleanIt") }
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let gigabytes = self.gigabytes
+        let result = try await wqRun { wq_shortcut_queue_free_space(gigabytes) }
+        return .result(value: result.text ?? "")
+    }
+}
+
+@available(iOS 16.0, *)
+struct CleanItShortcutsProvider: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(intent: CleanItCleanIntent(),
+                    phrases: ["Clean with \(.applicationName)", "Clean my caches with \(.applicationName)"],
+                    shortTitle: "Clean", systemImageName: "trash.fill")
+        AppShortcut(intent: CleanItScanIntent(),
+                    phrases: ["Scan storage with \(.applicationName)", "How much space is free with \(.applicationName)"],
+                    shortTitle: "Scan Storage", systemImageName: "chart.pie.fill")
+        AppShortcut(intent: CleanItFreeSpaceIntent(),
+                    phrases: ["Free space with \(.applicationName)"],
+                    shortTitle: "Free Space", systemImageName: "gauge.with.needle")
+    }
+}
+
+// MARK: - Live Activity (cleaning progress, Dynamic Island / Lock Screen)
+// The attributes type is duplicated in CleanItWidgets.swift (the widget
+// extension renders it); keep both definitions identical.
+
+@available(iOS 16.2, *)
+struct CleanItActivityAttributes: ActivityAttributes {
+    struct ContentState: Codable, Hashable {
+        var progress: Double
+        var detail: String
+    }
+    var title: String
+}
+
+@available(iOS 16.2, *)
+private final class CleanItLiveActivityManager {
+    static let shared = CleanItLiveActivityManager()
+    private var activity: Activity<CleanItActivityAttributes>?
+
+    func start(title: String) {
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        end(detail: "")
+        let attributes = CleanItActivityAttributes(title: title)
+        let state = CleanItActivityAttributes.ContentState(progress: 0, detail: "Scanning…")
+        activity = try? Activity.request(
+            attributes: attributes,
+            content: ActivityContent(state: state, staleDate: Date().addingTimeInterval(3600)),
+            pushType: nil)
+    }
+
+    func update(progress: Double, detail: String) {
+        guard let activity else { return }
+        let state = CleanItActivityAttributes.ContentState(
+            progress: min(1, max(0, progress)), detail: detail)
+        Task { await activity.update(ActivityContent(state: state, staleDate: Date().addingTimeInterval(3600))) }
+    }
+
+    func end(detail: String) {
+        guard let activity else { return }
+        self.activity = nil
+        let state = CleanItActivityAttributes.ContentState(progress: 1, detail: detail)
+        Task {
+            await activity.end(ActivityContent(state: state, staleDate: nil),
+                               dismissalPolicy: .after(Date().addingTimeInterval(30)))
+        }
+    }
+}
+
+@_cdecl("wq_live_activity_start_c")
+func wqLiveActivityStart(_ title: UnsafePointer<CChar>) {
+    guard #available(iOS 16.2, *) else { return }
+    let title = String(cString: title)
+    DispatchQueue.main.async { CleanItLiveActivityManager.shared.start(title: title) }
+}
+
+@_cdecl("wq_live_activity_update_c")
+func wqLiveActivityUpdate(_ progress: Double, _ detail: UnsafePointer<CChar>) {
+    guard #available(iOS 16.2, *) else { return }
+    let detail = String(cString: detail)
+    DispatchQueue.main.async { CleanItLiveActivityManager.shared.update(progress: progress, detail: detail) }
+}
+
+@_cdecl("wq_live_activity_end_c")
+func wqLiveActivityEnd(_ detail: UnsafePointer<CChar>) {
+    guard #available(iOS 16.2, *) else { return }
+    let detail = String(cString: detail)
+    DispatchQueue.main.async { CleanItLiveActivityManager.shared.end(detail: detail) }
 }

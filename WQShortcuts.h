@@ -25,6 +25,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy, nullable) NSString *path;              // the item made, moved or renamed
 @property (nonatomic, copy, nullable) NSArray<NSString *> *paths;  // List Folder, List App Backups
 @property (nonatomic) unsigned long long bytes;                    // Clean Caches: bytes freed
+@property (nonatomic, copy, nullable) NSString *text;               // Scan Storage report
 @end
 
 // Settings → Allow Shortcuts to Change Files (off until the user turns it on).
@@ -87,5 +88,11 @@ WQShortcutResult *_Nullable wq_shortcut_refusal(BOOL deleting);
 // also take data to where the Files app shows it (Copy, Move, the backups).
 WQShortcutResult *_Nullable wq_shortcut_read_refusal(void);
 WQShortcutResult *wq_shortcut_failure(NSString *_Nullable message);
+
+// CleanIt actions: storage report (reading, no gate), and pending actions
+// the app runs when a shortcut opens it (Free Space / Scan screens).
+WQShortcutResult *wq_shortcut_storage_report(void);
+WQShortcutResult *wq_shortcut_queue_free_space(double gigabytes);
+WQShortcutResult *wq_shortcut_queue_scan(void);
 
 NS_ASSUME_NONNULL_END

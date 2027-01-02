@@ -227,6 +227,28 @@ if [[ -n "$BUILD_COMMIT" ]]; then
     /usr/libexec/PlistBuddy -c "Add :WQBuildCommit string $BUILD_COMMIT" "$APP/Info.plist" >/dev/null
 fi
 plutil -convert binary1 "$APP/Info.plist"
+# Live Activity widget extension (Dynamic Island / Lock Screen cleaning
+# progress, iOS 16.2+). Built like Xcode's app-extension product: SwiftUI
+# WidgetBundle entered through _NSExtensionMain, embedded in PlugIns and
+# signed before the app so the app's seal covers it. No entitlements: the
+# activity content is handed over by the system, no App Group is read.
+# A signer that strips extensions loses only the Live Activity; the app
+# checks areActivitiesEnabled and carries on without it.
+WIDGETS="$APP/PlugIns/CleanItWidgets.appex"
+mkdir -p "$WIDGETS"
+xcrun --sdk iphoneos swiftc -target "arm64-apple-ios16.2" -sdk "$SDK" \
+    -module-name WQFiles -parse-as-library -application-extension -O \
+    -swift-version 5 -warnings-as-errors -module-cache-path "$OUT/ModuleCache" \
+    -Xlinker -e -Xlinker _NSExtensionMain \
+    -framework WidgetKit -framework SwiftUI -framework ActivityKit \
+    CleanItWidgets.swift -o "$WIDGETS/CleanItWidgets"
+[[ -x "$WIDGETS/CleanItWidgets" ]] || fail "swiftc wrote no widget extension executable"
+cp CleanItWidgets-Info.plist "$WIDGETS/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $EXPECTED_VERSION" "$WIDGETS/Info.plist" >/dev/null
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $EXPECTED_BUILD" "$WIDGETS/Info.plist" >/dev/null
+/usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $EXPECTED_BUNDLE_ID.widgets" "$WIDGETS/Info.plist" >/dev/null
+plutil -convert binary1 "$WIDGETS/Info.plist"
+codesign -f -s - --generate-entitlement-der "$WIDGETS"
 codesign -f -s - --generate-entitlement-der --entitlements "$ENTITLEMENTS" "$APP"
 
 validate_app() {
@@ -236,6 +258,8 @@ validate_app() {
         fail "packaged CFBundleExecutable does not match the built executable"
     [[ -f "$app_path/Info.plist" ]] || fail "missing Info.plist in $app_path"
     [[ -f "$app_path/Metadata.appintents/extract.actionsdata" ]] || fail "missing Shortcuts metadata in $app_path"
+    [[ -x "$app_path/PlugIns/CleanItWidgets.appex/CleanItWidgets" ]] || fail "missing Live Activity widget extension in $app_path"
+    [[ -f "$app_path/PlugIns/CleanItWidgets.appex/Info.plist" ]] || fail "missing widget extension Info.plist in $app_path"
     check_shortcut_actions "$app_path"
     [[ "$(plist_value CFBundleIdentifier "$app_path/Info.plist")" == "$EXPECTED_BUNDLE_ID" ]] || \
         fail "bundle identifier does not match source metadata"

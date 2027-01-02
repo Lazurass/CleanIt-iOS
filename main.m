@@ -9756,7 +9756,7 @@ static void wq_check_for_update(void (^show)(NSString *version))
     NSURLSessionConfiguration *config = NSURLSessionConfiguration.ephemeralSessionConfiguration;
     config.timeoutIntervalForRequest = 15;
     config.HTTPCookieStorage = nil;
-    NSURL *url = [NSURL URLWithString:@"https://raw.githubusercontent.com/kolbicz/WQFiles/main/source.json"];
+    NSURL *url = [NSURL URLWithString:@"https://raw.githubusercontent.com/Lazurass/CleanIt-iOS/main/source.json"];
     config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;   // never an answer kept from before
     config.URLCache = nil;
     NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
@@ -9919,6 +9919,15 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
 static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSString *path));
 
 // MARK: - CleanIt v2: Photo Swipe + photo cleaners + tools
+// Live Activity (Dynamic Island / Lock Screen) bridge, implemented in
+// WQShortcuts.swift (ActivityKit, iOS 16.1+; no-ops below that or when the
+// widget extension was stripped by a signer).
+extern void wq_live_activity_start_c(const char *title);
+extern void wq_live_activity_update_c(double progress, const char *detail);
+extern void wq_live_activity_end_c(const char *detail);
+static void wq_live_activity_start(NSString *title) { wq_live_activity_start_c(title.UTF8String ?: "CleanIt"); }
+static void wq_live_activity_update(double progress, NSString *detail) { wq_live_activity_update_c(progress, detail.UTF8String ?: ""); }
+static void wq_live_activity_end(NSString *detail) { wq_live_activity_end_c(detail.UTF8String ?: ""); }
 static UIColor *wq_cleanit_blue(void) { return [UIColor colorWithRed:0.04 green:0.42 blue:1.0 alpha:1]; }
 static void wq_cleanit_history_add(NSString *what, unsigned long long freed)
 {
@@ -10061,6 +10070,35 @@ static void wq_cleanit_check_storage_alert(void)
     [UNUserNotificationCenter.currentNotificationCenter
         addNotificationRequest:[UNNotificationRequest requestWithIdentifier:@"CleanItStorageAlert"
             content:content trigger:nil] withCompletionHandler:nil];
+}
+
+// Weekly report notification: summary body is rebuilt at every launch and
+// when the toggle changes, then scheduled for Saturday 18:00 weekly.
+static void wq_cleanit_refresh_weekly_report(void)
+{
+    NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
+    UNUserNotificationCenter *center = UNUserNotificationCenter.currentNotificationCenter;
+    [center removePendingNotificationRequestsWithIdentifiers:@[@"CleanItWeeklyReport"]];
+    if (![d boolForKey:@"CleanItWeeklyReport"]) return;
+    unsigned long long freedWeek = 0;
+    for (NSDictionary *e in [d arrayForKey:@"CleanItHistory"] ?: @[]) {
+        NSDate *when = e[@"date"];
+        if ([when isKindOfClass:NSDate.class] && -when.timeIntervalSinceNow < 7 * 86400)
+            freedWeek += [e[@"freed"] unsignedLongLongValue];
+    }
+    unsigned long long freeBytes = 0, totalBytes = 0;
+    wq_cleanit_storage(&freeBytes, &totalBytes);
+    UNMutableNotificationContent *content = [UNMutableNotificationContent new];
+    content.title = @"CleanIt weekly report";
+    content.body = [NSString stringWithFormat:@"Freed %@ this week. Clean Score %ld/100, %@ free of %@. Tap for a quick cleanup.",
+        wq_size_text(freedWeek), (long)wq_cleanit_score(freeBytes, totalBytes),
+        wq_size_text(freeBytes), wq_size_text(totalBytes)];
+    content.sound = UNNotificationSound.defaultSound;
+    NSDateComponents *when = [NSDateComponents new];
+    when.weekday = 7; when.hour = 18;   // Saturday 18:00
+    [center addNotificationRequest:[UNNotificationRequest requestWithIdentifier:@"CleanItWeeklyReport"
+        content:content trigger:[UNCalendarNotificationTrigger triggerWithDateMatchingComponents:when repeats:YES]]
+        withCompletionHandler:nil];
 }
 
 // One-tap shareable cleanup report: text + image card.
@@ -10388,7 +10426,7 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
     WQCleanItGridBlurry, WQCleanItGridBursts, WQCleanItGridScreenRecordings,
     WQCleanItGridChatAlbums, WQCleanItGridLivePhotos,
     WQCleanItGridSimilar, WQCleanItGridCompressPhotos,
-    WQCleanItGridConvertJPG, WQCleanItGridCompressVideos,
+    WQCleanItGridConvertJPG, WQCleanItGridCompressVideos, WQCleanItGridDarkBlank,
 };
 @interface WQCleanItPhotoGridViewController : UICollectionViewController
 - (instancetype)initWithMode:(WQCleanItGridMode)mode title:(NSString *)title;
@@ -10437,6 +10475,7 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
 }
 - (void)scan
 {
+    wq_live_activity_start(self.title ?: @"CleanIt scan");
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         NSMutableArray<PHAsset *> *found = [NSMutableArray new];
         NSMutableSet<NSString *> *preselect = [NSMutableSet set];
@@ -10488,12 +10527,16 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
                 }
                 break;
             }
-            case WQCleanItGridBlurry: {
+            case WQCleanItGridBlurry:
+            case WQCleanItGridDarkBlank: {
                 // Luminance variance of a 48px thumb; low variance = blurry/flat.
                 PHFetchResult *r = [self fetch:PHAssetMediaTypeImage subtype:0];
                 NSUInteger checked = 0;
                 for (PHAsset *a in r) {
                     if (++checked > 600) break;
+                    if (checked % 50 == 0)
+                        wq_live_activity_update(MIN(1.0, (double)checked / 600.0),
+                            [NSString stringWithFormat:@"Checked %lu photos", (unsigned long)checked]);
                     @autoreleasepool {
                         __block UIImage *thumb = nil;
                         PHImageRequestOptions *opts = [PHImageRequestOptions new];
@@ -10520,7 +10563,14 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
                             double lum = (p[i*4] + p[i*4+1] + p[i*4+2]) / 3.0;
                             variance += (lum - mean) * (lum - mean);
                         }
-                        if (variance / count < 180) [found addObject:a];
+                        double var = variance / count;
+                        if (self->_mode == WQCleanItGridDarkBlank) {
+                            // Near-black frames, or flat blank (white/black) shots.
+                            if (mean < 18 || (var < 40 && (mean > 235 || mean < 30))) {
+                                [found addObject:a];
+                                [preselect addObject:a.localIdentifier];
+                            }
+                        } else if (var < 180) [found addObject:a];
                     }
                 }
                 break;
@@ -10649,6 +10699,7 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
             }
         }
         dispatch_async(dispatch_get_main_queue(), ^{
+            wq_live_activity_end([NSString stringWithFormat:@"%lu found", (unsigned long)found.count]);
             self->_assets = found;
             [self->_selected unionSet:preselect];
             self->_empty.hidden = found.count > 0;
@@ -11365,6 +11416,204 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
 }
 @end
 
+
+// Free Space mode: pick a target, CleanIt queues the safest deletes first
+// (screenshots, screen recordings, duplicate extras, then oldest big videos
+// and large photos; favorites are never queued) until the target is met,
+// then shows the review grid. Nothing deletes without review + confirm.
+static void wq_cleanit_free_space_run(UIViewController *host, double targetGB)
+{
+    unsigned long long target = (unsigned long long)(targetGB * 1000.0 * 1000.0 * 1000.0);
+    wq_live_activity_start(@"Free Space");
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        NSMutableArray<PHAsset *> *queue = [NSMutableArray new];
+        NSMutableSet<NSString *> *seen = [NSMutableSet set];
+        __block unsigned long long total = 0;
+        void (^consider)(PHAsset *) = ^(PHAsset *a) {
+            if (total >= target || !a || a.isFavorite) return;
+            if ([seen containsObject:a.localIdentifier]) return;
+            [seen addObject:a.localIdentifier];
+            [queue addObject:a];
+            total += wq_asset_bytes(a);
+        };
+        PHFetchOptions *oldest = [PHFetchOptions new];
+        oldest.sortDescriptors = @[[NSSortDescriptor sortDescriptorWithKey:@"creationDate" ascending:YES]];
+        // 1) Screenshots, oldest first.
+        PHFetchOptions *shotOpts = [oldest copy];
+        shotOpts.predicate = [NSPredicate predicateWithFormat:@"(mediaSubtypes & %d) != 0",
+            (int)PHAssetMediaSubtypePhotoScreenshot];
+        for (PHAsset *a in [PHAsset fetchAssetsWithMediaType:PHAssetMediaTypeImage options:shotOpts]) consider(a);
+        wq_live_activity_update(0.25, [NSString stringWithFormat:@"Queued %@", wq_size_text(total)]);
+        // 2) Screen recordings, oldest first.
+        PHFetchOptions *recOpts = [oldest copy];
+        recOpts.predicate = [NSPredicate predicateWithFormat:@"(mediaSubtypes & %d) != 0",
+            (int)PHAssetMediaSubtypeVideoScreenRecording];
+        for (PHAsset *a in [PHAsset fetchAssetsWithMediaType:PHAssetMediaTypeVideo options:recOpts]) consider(a);
+        // 3) Duplicate extras (keep the first of each identical group).
+        if (total < target) {
+            NSMutableDictionary<NSString *, NSNumber *> *counts = [NSMutableDictionary new];
+            for (PHAsset *a in [PHAsset fetchAssetsWithMediaType:PHAssetMediaTypeImage options:oldest]) {
+                NSString *key = [NSString stringWithFormat:@"%lld-%lux%lu-%llu",
+                    (long long)a.creationDate.timeIntervalSince1970,
+                    (unsigned long)a.pixelWidth, (unsigned long)a.pixelHeight, wq_asset_bytes(a)];
+                NSUInteger n = counts[key].unsignedIntegerValue + 1;
+                counts[key] = @(n);
+                if (n > 1) consider(a);
+                if (total >= target) break;
+            }
+        }
+        wq_live_activity_update(0.6, [NSString stringWithFormat:@"Queued %@", wq_size_text(total)]);
+        // 4) Oldest big videos, then oldest large photos.
+        if (total < target)
+            for (PHAsset *a in [PHAsset fetchAssetsWithMediaType:PHAssetMediaTypeVideo options:oldest]) {
+                if (wq_asset_bytes(a) > 100 * 1024 * 1024) consider(a);
+                if (total >= target) break;
+            }
+        if (total < target)
+            for (PHAsset *a in [PHAsset fetchAssetsWithMediaType:PHAssetMediaTypeImage options:oldest]) {
+                if (wq_asset_bytes(a) > 10 * 1024 * 1024) consider(a);
+                if (total >= target) break;
+            }
+        dispatch_async(dispatch_get_main_queue(), ^{
+            wq_live_activity_end([NSString stringWithFormat:@"%@ queued for review", wq_size_text(total)]);
+            if (!queue.count) {
+                wq_alert_kept(host, @"Free Space", @"Nothing safe to queue. Try Photo Swipe or Big Videos.");
+                return;
+            }
+            NSString *message = total >= target
+                ? [NSString stringWithFormat:@"Queued %lu safest item(s) = %@. Tap any item in review to keep it, then Finish to confirm.",
+                    (unsigned long)queue.count, wq_size_text(total)]
+                : [NSString stringWithFormat:@"Only %@ of safe items found (target %@). Tap any item in review to keep it, then Finish to confirm.",
+                    wq_size_text(total), wq_size_text(target)];
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Free Space"
+                message:message preferredStyle:UIAlertControllerStyleAlert];
+            __weak UIViewController *weakHost = host;
+            [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+            [alert addAction:[UIAlertAction actionWithTitle:@"Review" style:UIAlertActionStyleDefault
+                handler:^(__unused UIAlertAction *a) {
+                    WQCleanItReviewViewController *review =
+                        [[WQCleanItReviewViewController alloc] initWithAssets:queue];
+                    review.what = @"Free Space";
+                    UIViewController *h = weakHost;
+                    if (h.navigationController)
+                        [h.navigationController pushViewController:review animated:YES];
+                    else
+                        [h presentViewController:[[UINavigationController alloc]
+                            initWithRootViewController:review] animated:YES completion:nil];
+                }]];
+            [host presentViewController:alert animated:YES completion:nil];
+        });
+    });
+}
+static void wq_cleanit_free_space(UIViewController *host, double targetGB)
+{
+    if (targetGB > 0) {
+        wq_photos_auth(host, ^{ wq_cleanit_free_space_run(host, targetGB); });
+        return;
+    }
+    UIAlertController *sheet = [UIAlertController alertControllerWithTitle:@"Free Space"
+        message:@"How much do you need? CleanIt queues the safest deletes first; you review before anything is deleted."
+        preferredStyle:UIAlertControllerStyleActionSheet];
+    sheet.popoverPresentationController.sourceView = host.view;
+    sheet.popoverPresentationController.sourceRect =
+        CGRectMake(CGRectGetMidX(host.view.bounds), CGRectGetMidY(host.view.bounds), 1, 1);
+    __weak UIViewController *weakHost = host;
+    for (NSNumber *gb in @[@1, @5, @10, @20]) {
+        [sheet addAction:[UIAlertAction
+            actionWithTitle:[NSString stringWithFormat:@"Free %@ GB", gb]
+            style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *a) {
+                UIViewController *h = weakHost;
+                if (h) wq_photos_auth(h, ^{ wq_cleanit_free_space_run(h, gb.doubleValue); });
+            }]];
+    }
+    [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [host presentViewController:sheet animated:YES completion:nil];
+}
+
+// iCloud vs on this iPhone: samples the newest items and checks which ones
+// are actually downloaded (local thumbnail with network off), then estimates
+// the split for the whole library. Labeled as an estimate in the UI.
+static void wq_cleanit_show_icloud_local(UIViewController *host)
+{
+    UIViewController *vc = [UIViewController new];
+    vc.title = @"iCloud vs This iPhone";
+    vc.view.backgroundColor = UIColor.systemBackgroundColor;
+    UILabel *label = [UILabel new];
+    label.numberOfLines = 0;
+    label.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+    label.text = @"Checking your library…";
+    label.translatesAutoresizingMaskIntoConstraints = NO;
+    [vc.view addSubview:label];
+    UILayoutGuide *safe = vc.view.safeAreaLayoutGuide;
+    [NSLayoutConstraint activateConstraints:@[
+        [label.topAnchor constraintEqualToAnchor:safe.topAnchor constant:20],
+        [label.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor constant:20],
+        [label.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor constant:-20],
+    ]];
+    if (host.navigationController) [host.navigationController pushViewController:vc animated:YES];
+    else [host presentViewController:[[UINavigationController alloc] initWithRootViewController:vc]
+                             animated:YES completion:nil];
+    wq_live_activity_start(@"iCloud vs This iPhone");
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        PHFetchOptions *opts = [PHFetchOptions new];
+        opts.sortDescriptors = @[[NSSortDescriptor sortDescriptorWithKey:@"creationDate" ascending:NO]];
+        PHFetchResult<PHAsset *> *images = [PHAsset fetchAssetsWithMediaType:PHAssetMediaTypeImage options:opts];
+        PHFetchResult<PHAsset *> *videos = [PHAsset fetchAssetsWithMediaType:PHAssetMediaTypeVideo options:opts];
+        unsigned long long imageBytes = 0, videoBytes = 0;
+        for (PHAsset *a in images) imageBytes += wq_asset_bytes(a);
+        for (PHAsset *a in videos) videoBytes += wq_asset_bytes(a);
+        NSUInteger sampled = 0, local = 0;
+        NSMutableArray<PHAsset *> *sample = [NSMutableArray new];
+        for (PHAsset *a in images) { if (sample.count >= 300) break; [sample addObject:a]; }
+        for (PHAsset *a in videos) { if (sample.count >= 400) break; [sample addObject:a]; }
+        for (PHAsset *a in sample) {
+            @autoreleasepool {
+                __block BOOL got = NO;
+                PHImageRequestOptions *req = [PHImageRequestOptions new];
+                req.synchronous = YES;
+                req.networkAccessAllowed = NO;
+                req.deliveryMode = PHImageRequestOptionsDeliveryModeFastFormat;
+                req.resizeMode = PHImageRequestOptionsResizeModeFast;
+                [PHImageManager.defaultManager requestImageForAsset:a targetSize:CGSizeMake(64, 64)
+                    contentMode:PHImageContentModeAspectFill options:req
+                    resultHandler:^(UIImage *image, NSDictionary *info) {
+                        (void)info;
+                        got = image != nil;
+                    }];
+                sampled++;
+                if (got) local++;
+                if (sampled % 50 == 0)
+                    wq_live_activity_update(sample.count ? (double)sampled / (double)sample.count : 1,
+                        [NSString stringWithFormat:@"Checked %lu items", (unsigned long)sampled]);
+            }
+        }
+        double localFrac = sampled ? (double)local / (double)sampled : 0;
+        unsigned long long totalBytes = imageBytes + videoBytes;
+        unsigned long long localBytes = (unsigned long long)(totalBytes * localFrac);
+        unsigned long long cloudBytes = totalBytes > localBytes ? totalBytes - localBytes : 0;
+        unsigned long long freeBytes = 0, deviceTotal = 0;
+        wq_cleanit_storage(&freeBytes, &deviceTotal);
+        NSString *text = [NSString stringWithFormat:
+            @"Photos: %lu · %@\nVideos: %lu · %@\n\n"
+            @"Estimated on this iPhone: %@ (%d%% of sampled items downloaded)\n"
+            @"Estimated iCloud-only: %@\n\n"
+            @"Device free: %@ of %@\n\n"
+            @"Estimate from checking your newest %lu items without downloading anything. "
+            @"Deleting iCloud-only items frees iCloud space, not much device space; "
+            @"deleting downloaded items frees both. Recently Deleted keeps space for 30 days.",
+            (unsigned long)images.count, wq_size_text(imageBytes),
+            (unsigned long)videos.count, wq_size_text(videoBytes),
+            wq_size_text(localBytes), (int)llround(localFrac * 100),
+            wq_size_text(cloudBytes),
+            wq_size_text(freeBytes), wq_size_text(deviceTotal),
+            (unsigned long)sampled];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            wq_live_activity_end(@"Done");
+            label.text = text;
+        });
+    });
+}
+
 // More Tools list: extras + history + reminder + storage map + contacts.
 @interface WQCleanItToolsViewController : UITableViewController
 @end
@@ -11421,6 +11670,10 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
         @[@"Log & Temp Cleaner", @"doc.text"],
         @[@"Download Folder Cleaner", @"arrow.down.circle"],
         @[@"Share Cleanup Report", @"square.and.arrow.up"],
+        @[@"Free Space Mode", @"gauge.with.needle"],
+        @[@"Dark / Blank Photos", @"moon.fill"],
+        @[@"iCloud vs This iPhone", @"icloud.fill"],
+        @[@"Weekly Report", @"chart.bar.doc.horizontal.fill"],
     ];
 }
 - (NSInteger)tableView:(UITableView *)tv numberOfRowsInSection:(NSInteger)s { (void)tv; (void)s; return (NSInteger)self.rows.count; }
@@ -11448,9 +11701,10 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
     cell.contentView.clipsToBounds = YES;
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     cell.accessoryView = nil;
-    if (ip.row == 21 || ip.row == 22) {
+    if (ip.row == 21 || ip.row == 22 || ip.row == 39) {
         UISwitch *toggle = [UISwitch new];
-        toggle.on = [NSUserDefaults.standardUserDefaults boolForKey:ip.row == 21 ? kCleanItAutoCleanPref : @"CleanItWeeklyReminder"];
+        toggle.on = [NSUserDefaults.standardUserDefaults boolForKey:ip.row == 21 ? kCleanItAutoCleanPref
+            : ip.row == 22 ? @"CleanItWeeklyReminder" : @"CleanItWeeklyReport"];
         toggle.onTintColor = wq_cleanit_blue();
         toggle.tag = ip.row;
         [toggle addTarget:self action:@selector(reminderToggled:) forControlEvents:UIControlEventValueChanged];
@@ -11461,6 +11715,28 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
 }
 - (void)reminderToggled:(UISwitch *)toggle
 {
+    if (toggle.tag == 39) {   // Weekly Report
+        [NSUserDefaults.standardUserDefaults setBool:toggle.on forKey:@"CleanItWeeklyReport"];
+        if (!toggle.on) { wq_cleanit_refresh_weekly_report(); return; }
+        __weak typeof(self) weakSelf = self;
+        [UNUserNotificationCenter.currentNotificationCenter
+            requestAuthorizationWithOptions:UNAuthorizationOptionAlert | UNAuthorizationOptionSound
+            completionHandler:^(BOOL granted, NSError *error) {
+                (void)error;
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    if (!granted) {
+                        [NSUserDefaults.standardUserDefaults setBool:NO forKey:@"CleanItWeeklyReport"];
+                        [weakSelf.tableView reloadData];
+                        wq_alert_kept(weakSelf, @"Weekly Report", @"Notifications are off for CleanIt. Allow them in Settings.");
+                        return;
+                    }
+                    wq_cleanit_refresh_weekly_report();
+                    wq_alert_kept(weakSelf, @"Weekly Report",
+                        @"On: every Saturday 18:00 CleanIt sends your weekly freed space, Clean Score and free space.");
+                });
+            }];
+        return;
+    }
     if (toggle.tag == 21) {   // Scheduled Deep Clean
         [NSUserDefaults.standardUserDefaults setBool:toggle.on forKey:kCleanItAutoCleanPref];
         UNUserNotificationCenter *center = UNUserNotificationCenter.currentNotificationCenter;
@@ -11572,6 +11848,14 @@ typedef NS_ENUM(NSInteger, WQCleanItGridMode) {
         case 34: [self.navigationController pushViewController:
             [[WQCleanItFileFinderViewController alloc] initWithMode:3 title:@"Download Folder Cleaner"] animated:YES]; break;
         case 35: wq_cleanit_share_report(self); break;
+        case 36: wq_cleanit_free_space(self, 0); break;
+        case 37: [self pushGrid:WQCleanItGridDarkBlank title:@"Dark / Blank Photos"]; break;
+        case 38: {
+            __weak typeof(self) weakSelf = self;
+            wq_photos_auth(self, ^{ if (weakSelf) wq_cleanit_show_icloud_local(weakSelf); });
+            break;
+        }
+        case 39: break;
         default: break;
     }
 }
@@ -16284,6 +16568,25 @@ static BOOL wq_crashed_last_run_take(void);
     }
 }
 
+// Shortcut actions (Free Space / Scan) hand work to the app through
+// NSUserDefaults and open it; run the pending action once we're active.
+- (void)sceneDidBecomeActive:(UIScene *)scene
+{
+    (void)scene;
+    NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
+    NSString *pending = [d stringForKey:@"CleanItPendingAction"];
+    if (!pending.length) return;
+    [d removeObjectForKey:@"CleanItPendingAction"];
+    double gb = [d doubleForKey:@"CleanItPendingFreeSpaceGB"];
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.6 * NSEC_PER_SEC)),
+        dispatch_get_main_queue(), ^{
+            UIViewController *top = wq_top_view_controller();
+            if (!top) return;
+            if ([pending isEqualToString:@"freeSpace"]) wq_cleanit_free_space(top, gb);
+            else if ([pending isEqualToString:@"scan"]) wq_cleanit_show_icloud_local(top);
+        });
+}
+
 // A theme's accent colors the whole window (the iPad's floating tab bar only
 // follows the window); without one, the system default stays.
 - (void)applyThemeTint
@@ -16575,6 +16878,7 @@ static BOOL wq_full_scan_has_background_time(void)
     (void)application;
     (void)options;
     wq_cleanit_check_storage_alert();
+    wq_cleanit_refresh_weekly_report();
     return YES;
 }
 

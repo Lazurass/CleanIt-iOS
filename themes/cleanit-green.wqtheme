@@ -1,0 +1,56 @@
+{
+  "name": "CleanIt Green",
+  "author": "Lazurass",
+  "dark": {
+    "background": [
+      "#02180E",
+      "#06402A"
+    ],
+    "glows": [],
+    "accent": "#3DFF9E",
+    "card": "#07331F",
+    "plain": "#041F13"
+  },
+  "light": {
+    "background": [
+      "#E6FFF2",
+      "#C6F5DC"
+    ],
+    "glows": [],
+    "accent": "#0A9D58"
+  },
+  "tiles": {
+    "blue": [
+      "#6FFFC0",
+      "#0A9D58"
+    ],
+    "sky": [
+      "#6FFFC0",
+      "#0A9D58"
+    ],
+    "violet": [
+      "#6FFFC0",
+      "#0A9D58"
+    ],
+    "indigo": [
+      "#6FFFC0",
+      "#0A9D58"
+    ],
+    "mint": [
+      "#6FFFC0",
+      "#0A9D58"
+    ],
+    "orange": [
+      "#6FFFC0",
+      "#0A9D58"
+    ],
+    "amber": [
+      "#6FFFC0",
+      "#0A9D58"
+    ],
+    "pink": [
+      "#6FFFC0",
+      "#0A9D58"
+    ]
+  }
+}

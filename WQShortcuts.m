@@ -341,3 +341,45 @@ WQShortcutResult *wq_shortcut_delete(NSString *pathText)
         return ok ? wq_shortcut_done(path) : wq_shortcut_failure(error);
     });
 }
+
+
+// MARK: - CleanIt shortcut actions
+static NSString *wq_shortcut_size_text(unsigned long long bytes)
+{
+    return [NSByteCountFormatter stringFromByteCount:(long long)bytes
+                                          countStyle:NSByteCountFormatterCountStyleFile];
+}
+WQShortcutResult *wq_shortcut_storage_report(void)
+{
+    NSDictionary *attrs = [NSFileManager.defaultManager
+        attributesOfFileSystemForPath:NSHomeDirectory() error:nil];
+    unsigned long long freeBytes = [attrs[NSFileSystemFreeSize] unsignedLongLongValue];
+    unsigned long long totalBytes = [attrs[NSFileSystemSize] unsignedLongLongValue];
+    unsigned long long lifetime = [[NSUserDefaults.standardUserDefaults
+        objectForKey:@"CleanItLifetimeFreed"] unsignedLongLongValue];
+    WQShortcutResult *result = [WQShortcutResult new];
+    result.ok = YES;
+    result.bytes = freeBytes;
+    result.text = [NSString stringWithFormat:@"%@ free of %@. CleanIt has freed %@ in total.",
+        wq_shortcut_size_text(freeBytes), wq_shortcut_size_text(totalBytes),
+        wq_shortcut_size_text(lifetime)];
+    return result;
+}
+WQShortcutResult *wq_shortcut_queue_free_space(double gigabytes)
+{
+    NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
+    [d setObject:@"freeSpace" forKey:@"CleanItPendingAction"];
+    [d setDouble:gigabytes forKey:@"CleanItPendingFreeSpaceGB"];
+    WQShortcutResult *result = [WQShortcutResult new];
+    result.ok = YES;
+    result.text = @"Opening CleanIt Free Space. Review the safest deletes before anything is deleted.";
+    return result;
+}
+WQShortcutResult *wq_shortcut_queue_scan(void)
+{
+    [NSUserDefaults.standardUserDefaults setObject:@"scan" forKey:@"CleanItPendingAction"];
+    WQShortcutResult *result = [WQShortcutResult new];
+    result.ok = YES;
+    result.text = @"Opening CleanIt storage scan.";
+    return result;
+}

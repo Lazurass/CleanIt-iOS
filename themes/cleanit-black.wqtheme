@@ -1,0 +1,56 @@
+{
+  "name": "CleanIt Black",
+  "author": "Lazurass",
+  "dark": {
+    "background": [
+      "#000000",
+      "#0A0A0C"
+    ],
+    "glows": [],
+    "accent": "#FFFFFF",
+    "card": "#17171B",
+    "plain": "#000000"
+  },
+  "light": {
+    "background": [
+      "#F5F5F7",
+      "#E4E4EA"
+    ],
+    "glows": [],
+    "accent": "#111114"
+  },
+  "tiles": {
+    "blue": [
+      "#8E8E96",
+      "#1C1C21"
+    ],
+    "sky": [
+      "#8E8E96",
+      "#1C1C21"
+    ],
+    "violet": [
+      "#8E8E96",
+      "#1C1C21"
+    ],
+    "indigo": [
+      "#8E8E96",
+      "#1C1C21"
+    ],
+    "mint": [
+      "#8E8E96",
+      "#1C1C21"
+    ],
+    "orange": [
+      "#8E8E96",
+      "#1C1C21"
+    ],
+    "amber": [
+      "#8E8E96",
+      "#1C1C21"
+    ],
+    "pink": [
+      "#8E8E96",
+      "#1C1C21"
+    ]
+  }
+}

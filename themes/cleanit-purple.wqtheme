@@ -1,0 +1,56 @@
+{
+  "name": "CleanIt Purple",
+  "author": "Lazurass",
+  "dark": {
+    "background": [
+      "#160826",
+      "#34105E"
+    ],
+    "glows": [],
+    "accent": "#B388FF",
+    "card": "#2A1450",
+    "plain": "#1B0B33"
+  },
+  "light": {
+    "background": [
+      "#F3EAFE",
+      "#DECFFF"
+    ],
+    "glows": [],
+    "accent": "#7C3AED"
+  },
+  "tiles": {
+    "blue": [
+      "#C4A6FF",
+      "#7C3AED"
+    ],
+    "sky": [
+      "#C4A6FF",
+      "#7C3AED"
+    ],
+    "violet": [
+      "#C4A6FF",
+      "#7C3AED"
+    ],
+    "indigo": [
+      "#C4A6FF",
+      "#7C3AED"
+    ],
+    "mint": [
+      "#C4A6FF",
+      "#7C3AED"
+    ],
+    "orange": [
+      "#C4A6FF",
+      "#7C3AED"
+    ],
+    "amber": [
+      "#C4A6FF",
+      "#7C3AED"
+    ],
+    "pink": [
+      "#C4A6FF",
+      "#7C3AED"
+    ]
+  }
+}
